@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。
 
-## 当前收录（54 个条目 = 环境 30 + 应用 24）
+## 当前收录（55 个条目 = 环境 30 + 应用 25）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用（面向完整使用场景：整合包、直播源包、服务包）。市场内按类别过滤，默认展示「环境」。
 
@@ -75,6 +75,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | J2ME Loader | `j2me-loader` | 1.9.0 | **apk**（系统安装；J2ME（Java ME）模拟器，JAR/JAD 小游戏运行器，上游 nikita36078/J2ME-Loader Apache-2.0 允许再分发；platforms=android，abis=全四 ABI） | `packages/j2me-loader-1.9.0.apk` |
 | FCEmu NES 模拟器 | `nostalgia-nes` | 1.5.1 | **apk**（系统安装；FC/NES 红白机模拟器，上游 huzongyao/NostalgiaLite v1.5.1 的 appnes（仓库开源、未声明 LICENSE，存档分发版权归上游）；platforms=android，abis=arm64-v8a+armeabi-v7a+x86） | `packages/nostalgia-nes-1.5.1.apk` |
 | NES.emu 汉化版 | `nesemu-cn` | 1.5.56 | **apk**（系统安装；Imagine 引擎高精度 FC/NES 模拟器中文汉化版，汉化源头已失传、存档收录（原作 Robert Broglia/plusalpha 商业软件，版权归原作，个人学习用途）；platforms=android，abis=全四 ABI） | `packages/nesemu-cn-1.5.56.apk` |
+| JL-Mod（J2ME 3D 增强版） | `jl-mod` | 0.87.1 | **apk**（系统安装；J2ME Loader 活跃增强分支，M3G/JSR-184 3D 游戏渲染，包名与原版不同可共存，上游 woesss/JL-Mod Apache-2.0，取 continuous 2026-04-11 构建 universal 包；platforms=android，abis=全四 ABI） | `packages/jl-mod-0.87.1-universal.apk` |
 
 ### 引擎类条目版本要点
 

@@ -1226,6 +1226,34 @@
       "platforms": [
         "android"
       ]
+    },
+    {
+      "id": "jl-mod",
+      "name": "JL-Mod（J2ME 3D 增强版）",
+      "author": "woesss",
+      "desc": "J2ME Loader 的活跃增强分支（独立桌面应用，Apache-2.0 开源）：在原版基础上新增 M3G/JSR-184 3D 游戏渲染、OpenGL 支持等大量改进，可玩 3D Java 游戏；包名与原版不同、可共存互不干扰。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "0.87.1",
+      "type": "apk",
+      "category": "app",
+      "pkg": "ru.woesss.j2meloader",
+      "size": 10202187,
+      "url": "packages/jl-mod-0.87.1-universal.apk",
+      "icon": "icons/jl-mod.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "272e0f0af5489cb5c54911c10da145b2",
+      "changelog": "首录：JL-Mod continuous 构建 0.87.1-260411-f723a19（versionCode 48，包名 ru.woesss.j2meloader，上游 woesss/JL-Mod＝J2ME Loader 非官方活跃分支，Apache-2.0 允许再分发；取 continuous 滚动线 2026-04-11 构建，比 2024-07 的 stable 0.87.1 新）。universal 包全四 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），包体 10.2MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（160f8f77…f09cc5）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
     }
   ]
 }
