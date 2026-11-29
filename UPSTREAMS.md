@@ -11,6 +11,7 @@
 | `jl-mod` | [woesss/JL-Mod](https://github.com/woesss/JL-Mod)（J2ME Loader 活跃增强 fork，M3G 3D 支持） | **continuous 滚动线 2026-04-11 构建** `0.87.1-260411-f723a19`（versionCode 48，universal 包）；刻意不取 2024-07 的 stable 0.87.1——该 fork 活跃主线在 continuous，比 stable 新 9 个月 | sha256 `160f8f77…f09cc5`（与上游 Release digest 一致） | Apache-2.0，明确允许再分发；包名 `ru.woesss.j2meloader` 与原版不同、双开共存 |
 | `nostalgia-nes` | [huzongyao/NostalgiaLite](https://github.com/huzongyao/NostalgiaLite) | v1.5.1（2026-05-13 stable release）的 `appnes` 资产 | sha256 `c6d54843…b11eae`（与上游 Release digest 一致） | 仓库开源可读但**未声明 LICENSE**——存档分发、版权归上游，条目已注明；同 release 尚有 appgbc/appgg 未收录 |
 | `nesemu-cn` | **无上游（本地孤品）**：来源百度网盘 `nesemu汉化版最新版1.5.56中文版.apk`，汉化作者佚名、源头已失传 | 1.5.56（versionCode 16010556） | md5 `0f8f8eae…c2a557`（本地文件入库，无上游可对账，md5 即锚点） | 原作 Robert Broglia / plusalpha 的**商业软件汉化修改版**（Imagine 引擎）——存档收录、版权归原作、个人学习用途，条目已如实标注；性质与已下架的 `mtmanager` 同类，如需停分发加 `delisted: true`（包保留仓内） |
+| `lemuroid` | [Swordfish90/Lemuroid](https://github.com/Swordfish90/Lemuroid)（Libretro 全平台模拟器前端，4568 星，自带 Android TV 形态） | 1.17.0（2026-04-21 stable release，当时最新）的 free-dynamic 官方资产 | sha256 `d44cfa0c…d88e51`（与上游 Release digest 一致） | GPL-3.0，允许再分发（源码可得性由上游仓库链接满足）；与 DsPlayer 本体零代码耦合（type=apk 系统安装），无许可传染 |
 
 ## 维护约定
 

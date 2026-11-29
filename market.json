@@ -1254,6 +1254,34 @@
       "platforms": [
         "android"
       ]
+    },
+    {
+      "id": "lemuroid",
+      "name": "Lemuroid 全平台模拟器",
+      "author": "Swordfish90",
+      "desc": "开源全能模拟器前端（独立桌面应用，GPL-3.0，基于 Libretro 内核聚合）：一个应用通玩 FC/NES、SFC、GB/GBC/GBA、MD、NDS、PSP、PS1、N64 等数十种平台，自动识别 ROM、统一手柄映射与即时存档。自带 Android TV 形态，电视盒子遥控可用。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "1.17.0",
+      "type": "apk",
+      "category": "app",
+      "pkg": "com.swordfish.lemuroid",
+      "size": 11985230,
+      "url": "packages/lemuroid-1.17.0.apk",
+      "icon": "icons/lemuroid.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "85d3670906a2c21620801a4b2341288b",
+      "changelog": "首录：Lemuroid 1.17.0（versionCode 252，包名 com.swordfish.lemuroid，上游 Swordfish90/Lemuroid，GPL-3.0 允许再分发、源码见上游仓库）。free-dynamic 官方发布资产，全四 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），自带 leanback TV 形态；包体 12MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（d44cfa0c…d88e51）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
     }
   ]
 }
