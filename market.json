@@ -1198,6 +1198,34 @@
       "platforms": [
         "android"
       ]
+    },
+    {
+      "id": "nesemu-cn",
+      "name": "NES.emu 汉化版",
+      "author": "Robert Broglia（原作）· 汉化佚名",
+      "desc": "高精度 FC/NES 红白机模拟器 NES.emu（Imagine 引擎）的中文汉化版（独立桌面应用）：精确模拟、存档/读档、金手指、蓝牙手柄、快进慢放。汉化源头已失传（无上游可考），本条目为存档收录；原软件版权归 Robert Broglia / plusalpha，仅供个人学习存档使用。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "1.5.56",
+      "type": "apk",
+      "category": "app",
+      "pkg": "com.explusalpha.NesEmu",
+      "size": 4142718,
+      "url": "packages/nesemu-cn-1.5.56.apk",
+      "icon": "icons/nesemu-cn.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "0f8f8eae9db84e966cc7f1bb19c2a557",
+      "changelog": "首录：NES.emu 汉化版 1.5.56（versionCode 16010556，包名 com.explusalpha.NesEmu，原作 Robert Broglia 的 Imagine 引擎商业模拟器，汉化修改版、汉化源头已失传；存档收录，版权归原作，个人学习用途）。全四 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），minSdk 9 兼容极老设备，包体 4.1MB 走 packages/ 常规分发。本地文件入库，无上游 Release 可对账（md5 见索引）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
     }
   ]
 }
