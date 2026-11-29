@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-29",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1143,6 +1143,34 @@
       ],
       "minApp": "1.1.8",
       "category": "env"
+    },
+    {
+      "id": "j2me-loader",
+      "name": "J2ME Loader",
+      "author": "nikita36078",
+      "desc": "Android 平台 J2ME（Java ME）模拟器（独立桌面应用，Apache-2.0 开源）：在手机上运行 JAR/JAD 格式的 Java 小游戏与小程序，支持虚拟键盘、屏幕缩放、多实例、蓝牙等。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "1.9.0",
+      "type": "apk",
+      "category": "app",
+      "pkg": "ru.playsoftware.j2meloader",
+      "size": 11291311,
+      "url": "packages/j2me-loader-1.9.0.apk",
+      "icon": "icons/j2me-loader.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "310ac060fdc1d8af378c0fc616ba1eab",
+      "changelog": "首录：J2ME Loader 1.9.0-open（versionCode 102，包名 ru.playsoftware.j2meloader，上游 nikita36078/J2ME-Loader，Apache-2.0 允许再分发）。全 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），包体 11.3MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（32f0cf81…c85c96）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
     }
   ]
 }

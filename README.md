@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。
 
-## 当前收录（51 个条目 = 环境 30 + 应用 21）
+## 当前收录（52 个条目 = 环境 30 + 应用 22）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用（面向完整使用场景：整合包、直播源包、服务包）。市场内按类别过滤，默认展示「环境」。
 
@@ -72,6 +72,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | FileBrowser 文件管理器（32 位设备） | `filebrowser-arm32` | 2.63.25 | import（zip；platforms=android；abis=armeabi-v7a，独立版本线） | `packages/filebrowser-arm32-2.63.25.zip` |
 | Clash Meta 代理内核 | `clash-meta` | 1.19.32 | import（zip；binary 运行时服务；platforms=android） | `packages/clash-meta-1.19.32.zip` |
 | Docker 虚拟机（QEMU/arm64） | `docker-vm` | 1.1.1 | **apk**（系统安装；独立 VM 应用 applicationId `com.dsplayer.vm`；platforms=android，abis=arm64-v8a）**大体积走 GitHub Release 分发** | `docker-vm-1.1.1.apk`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/docker-vm-1.1.1/docker-vm-1.1.1.apk)） |
+| J2ME Loader | `j2me-loader` | 1.9.0 | **apk**（系统安装；J2ME（Java ME）模拟器，JAR/JAD 小游戏运行器，上游 nikita36078/J2ME-Loader Apache-2.0 允许再分发；platforms=android，abis=全四 ABI） | `packages/j2me-loader-1.9.0.apk` |
 
 ### 引擎类条目版本要点
 
