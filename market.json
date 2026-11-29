@@ -1304,6 +1304,28 @@
         "android",
         "win32"
       ]
+    },
+    {
+      "id": "j2me-games",
+      "name": "J2ME 经典游戏合集",
+      "author": "hjdhnx",
+      "desc": "J2ME（Java 手机）游戏资源包（应用类）：18 款经典诺基亚时代游戏（跑跑卡丁车、涂鸦跳跃、百战天虫2、神庙逃亡2、倚天屠龙、武林传、宠物王国、DNF 同人等）。安装后自动落 /sdcard/dsplayer/game/j2me/，配 J2ME Loader 或 JL-Mod 模拟器游玩（模拟器内把游戏目录指到该路径即可）。已剔除非游戏工具（浏览器/阅读器/模拟器）与存档垃圾，乱码文件名已按 manifest 修复（跑跑卡丁车/地下城勇士之天帷巨兽）。需本体 ≥0.9.7。素材来自网络收集存档，版权归原作者。Windows 桌面端落 appSupport/sdcard/dsplayer/game/j2me/。",
+      "version": "1.0.0",
+      "type": "source",
+      "category": "app",
+      "size": 16977345,
+      "url": "packages/j2me-games-1.0.0.zip",
+      "icon": "icons/j2me-games.png",
+      "tags": [
+        "游戏",
+        "应用"
+      ],
+      "md5": "b2458d284eda3bbf7b4b65a6c7f475ca",
+      "changelog": "首录：18 款去重 J2ME 游戏（来源：j2megame.zip，22 jar 内容级 md5 去重无重复；剔 UC/欧朋浏览器、Anyview 阅读器、Nescube 模拟器等非游戏工具与下载站说明 txt；PPKDCDCB_N73/dxctwjs_w958c 两乱码名经 MANIFEST.MF 查明修复为跑跑卡丁车/地下城勇士之天帷巨兽）。包形态 = source 资源包（source.json target=dsplayer），安装即落 sdcard/dsplayer/game/j2me/。素材为网络收集存档，版权归各游戏厂商。",
+      "platforms": [
+        "android",
+        "win32"
+      ]
     }
   ]
 }

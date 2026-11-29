@@ -13,6 +13,7 @@
 | `nesemu-cn` | **无上游（本地孤品）**：来源百度网盘 `nesemu汉化版最新版1.5.56中文版.apk`，汉化作者佚名、源头已失传 | 1.5.56（versionCode 16010556） | md5 `0f8f8eae…c2a557`（本地文件入库，无上游可对账，md5 即锚点） | 原作 Robert Broglia / plusalpha 的**商业软件汉化修改版**（Imagine 引擎）——存档收录、版权归原作、个人学习用途，条目已如实标注；性质与已下架的 `mtmanager` 同类，如需停分发加 `delisted: true`（包保留仓内） |
 | `lemuroid` | [Swordfish90/Lemuroid](https://github.com/Swordfish90/Lemuroid)（Libretro 全平台模拟器前端，4568 星，自带 Android TV 形态） | 1.17.0（2026-04-21 stable release，当时最新）的 free-dynamic 官方资产 | sha256 `d44cfa0c…d88e51`（与上游 Release digest 一致） | GPL-3.0，允许再分发（源码可得性由上游仓库链接满足）；与 DsPlayer 本体零代码耦合（type=apk 系统安装），无许可传染 |
 | `nes-games` | **无上游（自组资源包）**：素材 = 用户网盘收集的 `fcgame.zip`（170合一合集，204 文件）+ `rom-nes.7z`（分类 ROM 库，263 文件）；自组装 | 1.0.0：两包合并 → 内容级 md5 去重（433→285）→ 剔 .sav/.ss* 存档垃圾 → 按类型 11 目录（角色94/智力64/桌面30/射击28/其它15/合集24/动作10/格斗8/竞速8/冒险3/音乐1） | md5 `cdee00d0…7ce3a34`（自组包，入库时锁定） | 游戏文件（ROM）版权归各游戏厂商——网络收集存档性质，条目已注明；形态 = source 资源包（source.json target=dsplayer），安装落 /sdcard/dsplayer/game/nes/，可经「导入管理」反向清理 |
+| `j2me-games` | **无上游（自组资源包）**：素材 = 用户收集的 `j2megame.zip`（22 jar，来源线索 = 包内下载站说明 `j2mecloud.ddns.net:3092`，站点已不可考）；自组装 | 1.0.0：剔非游戏工具（UC/欧朋浏览器、Anyview 阅读器、Nescube 模拟器）与下载站 txt → md5 去重无重复 → 乱码名按 MANIFEST.MF 修复（PPKDCDCB_N73→跑跑卡丁车、dxctwjs_w958c→地下城勇士之天帷巨兽）→ 18 款平铺一层 | md5 `b2458d28…f475ca`（自组包，入库时锁定） | 游戏文件（JAR）版权归各游戏厂商——网络收集存档性质，条目已注明；形态 = source 资源包（source.json target=dsplayer），安装落 /sdcard/dsplayer/game/j2me/，配 J2ME Loader / JL-Mod 游玩 |
 
 ## 维护约定
 

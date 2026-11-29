@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（57 个条目 = 环境 30 + 应用 27）
+## 当前收录（58 个条目 = 环境 30 + 应用 28）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用（面向完整使用场景：整合包、直播源包、服务包）。市场内按类别过滤，默认展示「环境」。
 
@@ -78,6 +78,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | JL-Mod（J2ME 3D 增强版） | `jl-mod` | 0.87.1 | **apk**（系统安装；J2ME Loader 活跃增强分支，M3G/JSR-184 3D 游戏渲染，包名与原版不同可共存，上游 woesss/JL-Mod Apache-2.0，取 continuous 2026-04-11 构建 universal 包；platforms=android，abis=全四 ABI） | `packages/jl-mod-0.87.1-universal.apk` |
 | Lemuroid 全平台模拟器 | `lemuroid` | 1.17.0 | **apk**（系统安装；Libretro 全能模拟器前端，FC/SFC/GBA/NDS/PSP/PS1 等数十平台，自带 Android TV 形态，上游 Swordfish90/Lemuroid GPL-3.0 允许再分发；platforms=android，abis=全四 ABI） | `packages/lemuroid-1.17.0.apk` |
 | NES 经典游戏合集 | `nes-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/nes/，285 款去重 ROM 按类型 11 目录，配 FCEmu/NES.emu/Lemuroid 游玩，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/nes-games-1.0.0.zip` |
+| J2ME 经典游戏合集 | `j2me-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/j2me/，18 款经典诺基亚时代游戏，配 J2ME Loader/JL-Mod 游玩，已剔非游戏工具、乱码名按 manifest 修复，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/j2me-games-1.0.0.zip` |
 
 ### 引擎类条目版本要点
 
