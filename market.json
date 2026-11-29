@@ -1171,6 +1171,33 @@
       "platforms": [
         "android"
       ]
+    },
+    {
+      "id": "nostalgia-nes",
+      "name": "FCEmu NES 模拟器",
+      "author": "huzongyao",
+      "desc": "Android 平台 FC/NES 红白机模拟器（独立桌面应用，上游 NostalgiaLite 的 appnes 形态）：运行 .nes/.fc ROM，支持虚拟手柄、蓝牙手柄、金手指、存档/读档、快速存档与加速。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "1.5.1",
+      "type": "apk",
+      "category": "app",
+      "pkg": "nostalgia.appnes",
+      "size": 4127932,
+      "url": "packages/nostalgia-nes-1.5.1.apk",
+      "icon": "icons/nostalgia-nes.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "f5365bc657297c0f20433c3081f4fcf9",
+      "changelog": "首录：FCEmu 1.5.1（versionCode 1501，包名 nostalgia.appnes，上游 huzongyao/NostalgiaLite v1.5.1 的 appnes 资产；上游仓库开源但未声明 LICENSE，存档分发、版权归上游）。ABI 三档（arm64-v8a/armeabi-v7a/x86，无 x86_64），包体 4.1MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（c6d54843…b11eae）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
     }
   ]
 }
