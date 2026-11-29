@@ -1282,6 +1282,28 @@
       "platforms": [
         "android"
       ]
+    },
+    {
+      "id": "nes-games",
+      "name": "NES 经典游戏合集",
+      "author": "hjdhnx",
+      "desc": "FC/NES 游戏资源包（应用类）：285 款去重经典游戏 ROM，按类型分 11 个目录（角色/智力/桌面/射击/动作/格斗/竞速/冒险/音乐/其它/合集）。安装后自动落 /sdcard/dsplayer/game/nes/，可直接被 FCEmu、NES.emu、Lemuroid 等模拟器扫描游玩（模拟器内把 ROM 路径指到该目录即可）。需本体 ≥0.9.7（target=dsplayer 目录树解压）。游戏文件来自网络收集存档，版权归原作者。Windows 桌面端落 appSupport/sdcard/dsplayer/game/nes/。",
+      "version": "1.0.0",
+      "type": "source",
+      "category": "app",
+      "size": 36618731,
+      "url": "packages/nes-games-1.0.0.zip",
+      "icon": "icons/nes-games.png",
+      "tags": [
+        "游戏",
+        "应用"
+      ],
+      "md5": "cdee00d0fe5b635a12b628d2c7ce3a34",
+      "changelog": "首录：285 款去重 FC/NES 游戏 ROM（来源：fcgame.zip 170合一合集 + rom-nes.7z 分类 ROM 库两包合并，内容级 md5 去重 433→285，剔除存档/快照垃圾文件，按类型 11 目录组织）。包形态 = source 资源包（source.json target=dsplayer），安装即落 sdcard/dsplayer/game/nes/，卸载可经「导入管理」反向清理。素材为网络收集存档，版权归各游戏厂商。",
+      "platforms": [
+        "android",
+        "win32"
+      ]
     }
   ]
 }
