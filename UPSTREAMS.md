@@ -1,0 +1,19 @@
+# 第三方资产溯源表（UPSTREAMS）
+
+> 登记市场内收录的第三方应用/资产的原始出处、取样版本与取舍理由、完整性校验值与收录性质。
+> **新上架第三方条目时必须同步在此补一行**（由来可追溯的唯一权威记录，market.json 的 changelog 只存摘要）。
+
+## 模拟器家族（2026-11-29 首批收录）
+
+| id | 上游 | 取样版本 | 完整性校验 | 许可/收录性质 |
+|---|---|---|---|---|
+| `j2me-loader` | [nikita36078/J2ME-Loader](https://github.com/nikita36078/J2ME-Loader) | 1.9.0（2026-11-27 stable release，当时最新） | sha256 `32f0cf81…c85c96`（与上游 Release digest 一致） | Apache-2.0，明确允许再分发 |
+| `jl-mod` | [woesss/JL-Mod](https://github.com/woesss/JL-Mod)（J2ME Loader 活跃增强 fork，M3G 3D 支持） | **continuous 滚动线 2026-04-11 构建** `0.87.1-260411-f723a19`（versionCode 48，universal 包）；刻意不取 2024-07 的 stable 0.87.1——该 fork 活跃主线在 continuous，比 stable 新 9 个月 | sha256 `160f8f77…f09cc5`（与上游 Release digest 一致） | Apache-2.0，明确允许再分发；包名 `ru.woesss.j2meloader` 与原版不同、双开共存 |
+| `nostalgia-nes` | [huzongyao/NostalgiaLite](https://github.com/huzongyao/NostalgiaLite) | v1.5.1（2026-05-13 stable release）的 `appnes` 资产 | sha256 `c6d54843…b11eae`（与上游 Release digest 一致） | 仓库开源可读但**未声明 LICENSE**——存档分发、版权归上游，条目已注明；同 release 尚有 appgbc/appgg 未收录 |
+| `nesemu-cn` | **无上游（本地孤品）**：来源百度网盘 `nesemu汉化版最新版1.5.56中文版.apk`，汉化作者佚名、源头已失传 | 1.5.56（versionCode 16010556） | md5 `0f8f8eae…c2a557`（本地文件入库，无上游可对账，md5 即锚点） | 原作 Robert Broglia / plusalpha 的**商业软件汉化修改版**（Imagine 引擎）——存档收录、版权归原作、个人学习用途，条目已如实标注；性质与已下架的 `mtmanager` 同类，如需停分发加 `delisted: true`（包保留仓内） |
+
+## 维护约定
+
+- **版本取舍原则**：上游活跃线优先——stable 线已停更时取 continuous/nightly 滚动线的最新构建（JL-Mod 实例），仓内留存的是**固定快照**（md5/sha256 锁定）；上游滚动 tag 更新后本仓文件不自动跟，追新版需重新拉取入库并更新本表。
+- **收录性质分级**：① 明确开源许可（Apache-2.0 等）→ 常规分发；② 开源无 LICENSE 声明 → 存档分发＋注明版权归上游；③ 专有软件修改版/孤品 → 存档＋明确标注版权归原作＋个人用途限定（并保留随时 delisted 的选项）。
+- 完整性校验值一律以本表 + `market.json` md5 字段双记录为准。
