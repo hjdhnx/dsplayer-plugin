@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-02T14:57:59+08:00",
+  "updatedAt": "2026-12-02T15:51:35+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -610,14 +610,14 @@
       "id": "ra-tts",
       "name": "Edge 朗读 TTS 服务",
       "author": "wxxxcxx / hjdhnx",
-      "desc": "微软 Edge 朗读 TTS 转发服务（来源 github.com/wxxxcxx/ms-ra-forwarder，fork server/ 核心单文件抽取版，零 node_modules）：微软神经网络音色 318 个（zh-CN-XiaoxiaoNeural 等），提供 /api/text-to-speech 与 /api/ra（旧版 ms-ra-forwarder 兼容）双端点。安装后自动创建「Edge 朗读 TTS」服务（需先装 nodejs 运行时插件，Windows 侧为 nodejs-win），默认端口 38080。启动后 DsPlayer 阅读 → 设置 → 朗读引擎切「网络」并导入音色包，URL 填 http://127.0.0.1:38080/api/text-to-speech?voice=zh-CN-XiaoxiaoNeural&rate={{speakSpeedPct}}&volume=100&pitch=0&text={{speakText}}（voice 可换 /api/voices 列表内任意音色；网络朗读引擎随新版本体提供）。仅供学习参考，请勿商用。",
-      "version": "0.1.3",
+      "desc": "微软 Edge 朗读 TTS 转发服务（来源 github.com/wxxxcxx/ms-ra-forwarder，fork server/ 核心单文件抽取版，零 node_modules）：微软神经网络音色 318 个（zh-CN-XiaoxiaoNeural 等），提供 /api/text-to-speech 与 /api/ra（旧版兼容）双端点。安装后自动创建「Edge 朗读 TTS」服务（需先装 nodejs 运行时插件，Windows 侧为 nodejs-win），默认端口 38080。启动后 DsPlayer 阅读 → 设置 → 朗读引擎切「网络」并导入音色包，URL 填 http://127.0.0.1:38080/api/text-to-speech?voice=zh-CN-XiaoxiaoNeural&rate={{speakSpeedPct}}&volume=100&pitch=0&text={{speakText}}（voice 可换 /api/voices 列表内任意音色；网络朗读引擎随新版本体提供）。仅供学习参考，请勿商用。",
+      "version": "0.2.0",
       "type": "server",
       "category": "app",
-      "url": "packages/ra-tts-0.1.3.zip",
-      "size": 104316,
-      "md5": "ed8fe13c0163b50658d2e7de2a42c8e0",
-      "changelog": "0.1.3：音色包模板语速改 {{speakSpeedPct}} 变量（SSML 百分比偏移，随壳子 UI 语速滑块 0.5–5.0x 自动换算，1.5x→+50），此前模板 rate 写死 0 致语速调节无效。",
+      "url": "packages/ra-tts-0.2.0.zip",
+      "size": 104835,
+      "md5": "15b0990cd158eb002188a0382b0530b5",
+      "changelog": "v0.2.0：补齐包内版本元信息，修复插件市场识别不到更新的问题。此前包里没有 package.json、server.json 也缺 version 字段，市场侧读不到已装版本（显示「已安装」但版本未知、无法判断是否有新版）。本版新增 ra-tts/package.json（version=0.2.0，main=ra-server.cjs），并在 server.json 补 version/serviceId/healthType 三字段；配合本体 2026-12-02 的 server 更新判定修复（安装时落盘 manifest 副本 `.dsplayer-server.json` + 缺记录回落读 package.json），升级一次后市场即可正常显示版本号与更新提示。功能与 0.1.3 完全一致（无代码改动）。",
       "tags": [
         "服务",
         "朗读"
