@@ -19,7 +19,7 @@
 
 | id | 上游 | 取样版本 | 完整性校验 | 许可/收录性质 |
 |---|---|---|---|---|
-| `iptv-service` | [akiralereal/iptv](https://github.com/akiralereal/iptv)（自托管 IPTV 直播源聚合分发，81 个抓取模块） | 5.3.0（用户提供的第三方精简包 `iptv-service-5.3.0.zip` 为基线，该包已裁 puppeteer、台标调色板重压、去公告短片） | md5 `498de31d…a35657`（本包入库时锁定；上游 GPL-3.0 源码即许可锚点） | **GPL-3.0-only**：随包 `LICENSE` 全文 + `SOURCE-NOTICE.txt`（修改点逐条列明：esbuild 单文件 bundle、import.meta.url 资源重定向、dsp-start 数据外置、裁剪文档/CI/logo-remote；业务逻辑零改动）；`server` 形态独立进程执行，与本体无代码链接；源码可得性由上游仓库 + 打包脚本说明满足 |
+| `iptv-service` | [akiralereal/iptv](https://github.com/akiralereal/iptv)（自托管 IPTV 直播源聚合分发，80 个抓取模块） | **5.4.1**（上游 tag `v5.4.1` 源码直出；1.0.0 曾以用户提供的 5.3.0 第三方精简包为基线，1.1.0 起改为上游源码构建） | md5 `5e2a000d…cd625d`（本包入库时锁定；上游 GPL-3.0 源码即许可锚点） | **GPL-3.0-only**：随包 `LICENSE` 全文 + `SOURCE-NOTICE.txt`（修改点逐条列明：esbuild 单文件 bundle、import.meta.url 资源重定向、puppeteer 静态 import→运行时懒加载、dsp-start 数据外置、图片 256 色重压、裁 scripts/assets-fetched/Resources/logo-remote；**业务逻辑零改动**）；`server` 形态独立进程执行，与本体无代码链接；源码可得性由上游仓库 + 主仓 `tools/iptv_pack/`（补丁与打包脚本留档）满足 |
 
 ## 维护约定
 
