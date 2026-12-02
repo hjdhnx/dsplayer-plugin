@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-02T15:51:35+08:00",
+  "updatedAt": "2026-12-02T21:20:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -408,17 +408,17 @@
       "name": "QJS 爬虫引擎",
       "author": "hjdhnx",
       "desc": "本地 JS 爬虫源执行引擎（自研 QuickJS + C 扩展核心）：drpy2（type=3 的 .js 源与 sdcard spider/js 本地源）与 drpy3 新源（声明式/wasm 形态，sdcard spider/dr3）统一由本插件执行——drpy3 源不再需要单独的 fjs 插件。",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "type": "import",
-      "size": 3136982,
-      "url": "packages/qjs-1.0.6.apk",
+      "size": 3137234,
+      "url": "packages/qjs-1.0.7.apk",
       "icon": "icons/qjs.png",
       "tags": [
         "引擎"
       ],
-      "md5": "c9b2f2eb8a58229d67e397c98c89cd69",
+      "md5": "00e3c7d274a6bd6a182209e8d25604f9",
       "category": "env",
-      "changelog": "so 升级（qjs_ultra build-20261030-0eac497）：①setTimeout/setInterval 定时器回调与前台等待互锁——async 源里 await 链挂在定时器回调上不再永不 settle（drpy3 异步源实锤）；②cheerio 临时链式对象 UAF 修复（$(...).find(...).attr() 一类即用即弃链式写法随机崩溃/脏值）。ABI 零变化（67 导出闸门过，覆盖升级即得修复）。注：引擎同期新增的 JSON5 全局（官方完整 parse/stringify）为编译期可选模块，本包未启用，后续按需出包。",
+      "changelog": "1.0.7：so 升级（qjs_ultra CI build-20261202-b56f358）——cheerio.load() 返回的 $ 补齐 .text() 方法（R21）。此前 `body&&Text` 特判会在原生层抛 not a function，靠 drpy3 的 JS 兜底绕行；现走原生实现，默认模板（tab_text/list_text 全是 body&&Text）的 CMS 源选集名不再依赖兜底路径，性能与一致性提升。ABI 零变化（67 导出逐条对齐，覆盖升级即得）。含 1.0.6 全部修复（timer 回调互锁 / cheerio 链式 UAF）。",
       "abis": [
         "arm64-v8a"
       ],
@@ -431,17 +431,17 @@
       "name": "QJS 爬虫引擎（32 位设备）",
       "author": "hjdhnx",
       "desc": "本地 JS 爬虫源执行引擎的 32 位（armeabi-v7a）构建，供 32 位安卓设备/老电视使用——drpy2 与 drpy3 源统一由本插件执行；64 位设备请装「QJS 爬虫引擎」。与 64 位包符号级 ABI 契约一致（67 导出全对齐），宿主侧含 NaN-boxing 值编组兼容。",
-      "version": "1.0.0",
+      "version": "1.0.7",
       "type": "import",
-      "size": 2703741,
-      "url": "packages/qjs-arm32-1.0.0.apk",
+      "size": 2733236,
+      "url": "packages/qjs-arm32-1.0.7.apk",
       "icon": "icons/qjs.png",
       "tags": [
         "引擎"
       ],
-      "md5": "6184819e6baea714b781cee8db467353",
+      "md5": "04ed38ebac062937dcb848fb8d0c5be3",
       "category": "env",
-      "changelog": "首版（arm32 架构补位包，版本独立线）：so 取 qjs_ultra CI build-20261010-e2cfa2d 的 armeabi-v7a 产物（sha256 67e520f2…，含 1.0.5 的 qjs_update_stack_top 与随后的后台泵栈基线刷新）。需 DsPlayer 0.9.10（重发版 build 93+，含 32 位壳架构门 + qjs 值编组位宽兼容）。",
+      "changelog": "1.0.7（首次与主线同版本号）：so 取 qjs_ultra CI build-20261202-b56f358 的 armeabi-v7a 产物，与 64 位包同源同功能——补齐 cheerio.load() 的 .text()（R21）+ 1.0.6 线的 timer 回调互锁 / cheerio 链式 UAF 修复；ABI 67 导出逐条对齐。包内只含 v7a so。需 DsPlayer 0.9.10+（32 位壳架构门 + qjs 值编组位宽兼容）。此前的 1.0.0 是独立版本线首版（so 取 build-20261010-e2cfa2d），本次起两线版本号对齐便于识别。",
       "abis": [
         "armeabi-v7a"
       ],
@@ -455,16 +455,16 @@
       "name": "QJS 爬虫引擎（Windows）",
       "author": "hjdhnx",
       "desc": "quickjs_bridge.dll（Windows x64）——驱动 drpy2/drpy3/cat 三类 JS 源与编程调试 js 通道。自 0.9.5 起 release 本体不再内置引擎 dll，按需安装本插件；dll 与本体 Dart FFI 紧耦合，加载报符号缺失时请升级本体后重装。",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "type": "import",
-      "size": 2731604,
-      "url": "packages/qjs-win-1.0.6.zip",
+      "size": 2761794,
+      "url": "packages/qjs-win-1.0.7.zip",
       "icon": "icons/qjs.png",
       "tags": [
         "引擎"
       ],
-      "changelog": "Windows dll WebAssembly 根修（qjs_ultra build-20261010-e2cfa2d）：MinGW LTO 常量传播破坏 wasm3 错误码指针比较，最小 wasm 模块实例化即报 function lookup failed（PC 央视频等 wasm 解密源全灭，Android 正常）；另累计 1.0.3–1.0.5 三轮 so 修复（cheerio 补齐/模块装载 NUL 终结符/isolate 线程迁移假爆栈）。ABI 零变化，已装 1.0.0 直接覆盖升级即得全部修复。",
-      "md5": "bf6892bfdab973823d52494b956bcd4e",
+      "changelog": "1.0.7：dll 重编（qjs_ultra CI build-20261202-b56f358，MinGW x64）——补齐 cheerio.load() 返回的 $ 的 .text()（R21）：Windows 桌面此前遇到 `body&&Text` 一律走 drpy3 的 JS 兜底，现走原生实现（默认模板 CMS 源选集名直接受益）。同时补齐 16 个此前缺失的导出符号（Promise 状态机 qjs_get_promise_state/result/settle_pending、BigInt、Date、qjs_request_interrupt/clear_interrupt、qjs_update_stack_top 栈基线刷新等）——**Windows 端此前的 dll 是 10-23 旧引擎，长期跑在缺这些能力的版本上**，本次一次性对齐。ABI 67 导出逐条校验通过。",
+      "md5": "3f6848bc2ea013e377d339761f9e7f1f",
       "platforms": [
         "win32"
       ],
