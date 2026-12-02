@@ -15,6 +15,12 @@
 | `nes-games` | **无上游（自组资源包）**：素材 = 用户网盘收集的 `fcgame.zip`（170合一合集，204 文件）+ `rom-nes.7z`（分类 ROM 库，263 文件）；自组装 | 1.0.0：两包合并 → 内容级 md5 去重（433→285）→ 剔 .sav/.ss* 存档垃圾 → 按类型 11 目录（角色94/智力64/桌面30/射击28/其它15/合集24/动作10/格斗8/竞速8/冒险3/音乐1） | md5 `cdee00d0…7ce3a34`（自组包，入库时锁定） | 游戏文件（ROM）版权归各游戏厂商——网络收集存档性质，条目已注明；形态 = source 资源包（source.json target=dsplayer），安装落 /sdcard/dsplayer/game/nes/，可经「导入管理」反向清理 |
 | `j2me-games` | **无上游（自组资源包）**：素材 = 用户收集的 `j2megame.zip`（22 jar，来源线索 = 包内下载站说明 `j2mecloud.ddns.net:3092`，站点已不可考）；自组装 | 1.0.0：剔非游戏工具（UC/欧朋浏览器、Anyview 阅读器、Nescube 模拟器）与下载站 txt → md5 去重无重复 → 乱码名按 MANIFEST.MF 修复（PPKDCDCB_N73→跑跑卡丁车、dxctwjs_w958c→地下城勇士之天帷巨兽）→ 18 款平铺一层 | md5 `b2458d28…f475ca`（自组包，入库时锁定） | 游戏文件（JAR）版权归各游戏厂商——网络收集存档性质，条目已注明；形态 = source 资源包（source.json target=dsplayer），安装落 /sdcard/dsplayer/game/j2me/，配 J2ME Loader / JL-Mod 游玩 |
 
+## 服务与资源包（2026-12-02 起）
+
+| id | 上游 | 取样版本 | 完整性校验 | 许可/收录性质 |
+|---|---|---|---|---|
+| `iptv-service` | [akiralereal/iptv](https://github.com/akiralereal/iptv)（自托管 IPTV 直播源聚合分发，81 个抓取模块） | 5.3.0（用户提供的第三方精简包 `iptv-service-5.3.0.zip` 为基线，该包已裁 puppeteer、台标调色板重压、去公告短片） | md5 `498de31d…a35657`（本包入库时锁定；上游 GPL-3.0 源码即许可锚点） | **GPL-3.0-only**：随包 `LICENSE` 全文 + `SOURCE-NOTICE.txt`（修改点逐条列明：esbuild 单文件 bundle、import.meta.url 资源重定向、dsp-start 数据外置、裁剪文档/CI/logo-remote；业务逻辑零改动）；`server` 形态独立进程执行，与本体无代码链接；源码可得性由上游仓库 + 打包脚本说明满足 |
+
 ## 维护约定
 
 - **版本取舍原则**：上游活跃线优先——stable 线已停更时取 continuous/nightly 滚动线的最新构建（JL-Mod 实例），仓内留存的是**固定快照**（md5/sha256 锁定）；上游滚动 tag 更新后本仓文件不自动跟，追新版需重新拉取入库并更新本表。

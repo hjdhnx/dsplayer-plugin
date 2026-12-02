@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-02T08:00:28+08:00",
+  "updatedAt": "2026-12-02T08:50:20+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1322,6 +1322,29 @@
       ],
       "md5": "b2458d284eda3bbf7b4b65a6c7f475ca",
       "changelog": "首录：18 款去重 J2ME 游戏（来源：j2megame.zip，22 jar 内容级 md5 去重无重复；剔 UC/欧朋浏览器、Anyview 阅读器、Nescube 模拟器等非游戏工具与下载站说明 txt；PPKDCDCB_N73/dxctwjs_w958c 两乱码名经 MANIFEST.MF 查明修复为跑跑卡丁车/地下城勇士之天帷巨兽）。包形态 = source 资源包（source.json target=dsplayer），安装即落 sdcard/dsplayer/game/j2me/。素材为网络收集存档，版权归各游戏厂商。",
+      "platforms": [
+        "android",
+        "win32"
+      ]
+    },
+    {
+      "id": "iptv-service",
+      "name": "iPTV 直播源管理服务",
+      "author": "akiralereal",
+      "desc": "自托管 IPTV 直播源聚合与分发服务（来源 github.com/akiralereal/iptv v5.3.0，GPL-3.0，源码与修改说明见包内 SOURCE-NOTICE.txt）。聚合 81 个抓取模块（央卫视/省市县台/咪咕/海外/广播）+ 自定义订阅，统一输出 m3u / txt / XMLTV 节目单，自带 Web 管理台与网页播放器。本版为单文件 bundle 形态（零 node_modules）：解压 22MB→12MB、zip 8.9MB→6.8MB，启动更快。安装后自动创建「iPTV 直播源管理」服务并自启（需先装 nodejs 运行时插件），首次抓取约 1~2 分钟，之后管理台 http://127.0.0.1:1905/admin 、播放器订阅填 http://127.0.0.1:1905/interface.m3u 、节目单填 http://127.0.0.1:1905/playback.xml 。默认游客模式（咪咕 540p），管理台填免费账号可 720p。数据写入 server/node/iptv-data（覆盖更新不丢）。网页抓取类频道需自行装 puppeteer + Chromium，本包已裁剪。",
+      "version": "1.0.0",
+      "type": "server",
+      "category": "app",
+      "url": "packages/iptv-1.0.0.zip",
+      "size": 6833901,
+      "md5": "498de31d2b3c5e7ec65d6d581ea35657",
+      "changelog": "首个版本：akiralereal/iptv 5.3.0 的 DsPlayer 市场打包版。单文件 bundle——esbuild 把 app.js 与 node-fetch/undici/proxy-chain/socks/qrcode 全部内联为 2.1MB 的 app.bundle.mjs，node_modules 从 7MB/40 包降到 0；构建期把 19 处 import.meta.url 重定向为「包根+原文件相对路径」的等价 file URL，web/logo-pack/抓取模块 json+py 资源按原目录树加载（台标 624 张含中文名实测 200）。启动包装器把数据目录外置到 server/node/iptv-data，覆盖更新不丢配置；保留 runtime/chromium 与 FFmpeg 的可选探测。裁剪上游文档/CI/logo-remote（运行时零引用）。本地隔离目录实测：admin/interface.m3u(215KB/816频道/60分组)/playback.xml(5.5MB)/txt/player/player-assets/中文台标 全端点 200。",
+      "tags": [
+        "服务",
+        "直播",
+        "EPG"
+      ],
+      "icon": "icons/iptv2.png",
       "platforms": [
         "android",
         "win32"
