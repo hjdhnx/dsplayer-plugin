@@ -53,7 +53,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 |---|---|---|---|---|
 | ~~插件整合包~~ | `bundle` | 1.1.0 | **apk**（系统安装；platforms=android）**⚠️ 已下架**（`delisted: true`——包内子插件版本落后市场单包，qjs 1.0.1/现 1.0.5、ijk 1.0.0/现 1.0.2、mediaProxy 1.1.0/现 1.2.2、php 1.3.1/现 1.3.2，建议直接装各单包；条目与包保留在仓库不删除，去标记即可恢复上架） | `packages/bundle-1.1.0.apk` |
 | ~~IPTV 直播源（CCSH 采集）~~ | `iptv-ccsh` | 1.1.0 | **live**（直播源包；platforms=android+win32）**⚠️ 已下架**（`delisted: true`——源站卡顿体验不佳，推荐沙盒自建 ysp 直播服务；条目与包保留在仓库，去标记即可恢复上架） | `packages/iptv-ccsh-1.1.0.json` |
-| 洛雪同步 | `lx-sync` | 2.1.2 | **server**（服务包；platforms=android+win32） | `packages/lx-sync-2.1.2.zip` |
+| 洛雪同步 | `lx-sync` | 2.2.1 | **server**（服务包；需先装 nodejs 运行时插件；上游 2.2.1，**单文件 bundle 形态**——node_modules 77MB→205KB、包体 25.29MB→7.00MB；数据外置 `server/node/lx-sync-data`；已裁 23MB fpcalc、原生能力降级为占位；Web 控制台 `/music/index.html`，端口 9527；platforms=android+win32） | `packages/lx-sync-2.2.1.zip` |
 | 弹幕 API 服务 | `danmu-api` | 1.0.1 | **server**（服务包；platforms=android+win32） | `packages/danmu-1.0.1.zip` |
 | iPTV 直播源管理服务 | `iptv-service` | 1.1.1 | **server**（服务包；需先装 nodejs 运行时插件；上游 5.4.1，单文件 bundle 零 node_modules，80 抓取模块聚合输出 m3u/txt/XMLTV，自带管理台与网页播放器，端口 1905；已裁上游运营教程短片（无「公告」分组）与图片重压，包 5.74MB；**首次启动约 1~2 分钟抓取期间管理台返回 503「正在首次抓取，请稍后刷新」（非故障）**；GPL-3.0，包内 SOURCE-NOTICE.txt；platforms=android+win32） | `packages/iptv-1.1.1.zip` |
 | EPG 节目单服务 | `epg-tool` | 1.0.0 | **server**（服务包；runtime=php，需先装 php 运行时插件；platforms=android） | `packages/epg-tool-1.0.0.zip` |

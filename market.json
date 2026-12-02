@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-02T12:24:55+08:00",
+  "updatedAt": "2026-12-02T14:57:59+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -543,14 +543,14 @@
       "id": "lx-sync",
       "name": "洛雪同步",
       "author": "XCQ0607",
-      "desc": "洛雪音乐同步服务端 v2.1.0（来源 github.com/XCQ0607/lxserver releases，上游 lyswhut/lx-music-sync-server）：歌单/歌词多端同步 + Web 控制台。安装后解压至 sdcard/dsplayer/server/node/ 并自动创建「洛雪同步」服务（需先装 nodejs 运行时插件），启动后浏览器访问 http://<设备IP>:9527 进控制台（默认管理密码 123456，配置在 data/config.js 可改端口/用户）。已为 Android 打补丁：音乐标签写入依赖的桌面预编译库降级为占位实现，不影响同步核心。",
-      "version": "2.1.2",
+      "desc": "洛雪音乐同步服务端 v2.2.1（来源 github.com/XCQ0607/lxserver releases）：歌单/歌词多端同步 + Web 控制台（浏览器访问 http://<设备IP>:9527/music/index.html ，默认管理密码 123456，配置文件在 server/node/lx-sync-data/config.js，可改端口/用户）。需安装 nodejs 运行时插件。本版为单文件 bundle 形态：依赖全部内联，node_modules 从 77MB 精简到 205KB（仅保留 ws 真身 + 两个原生包的占位实现）。数据目录已外置到 server/node/lx-sync-data（覆盖更新不丢，需本体支持服务包 env 声明）。已裁剪 public/music/bin 下 23MB 的 fpcalc 音频指纹二进制（服务端零引用）。音乐标签写入与图片缩略图两处原生能力在 Android 上降级为占位，同步核心不受影响。",
+      "version": "2.2.1",
       "type": "server",
       "category": "app",
-      "url": "packages/lx-sync-2.1.2.zip",
-      "size": 25286914,
-      "md5": "caaa2aa3c8e13d1bd27f55093d64d61c",
-      "changelog": "v2.1.2：真机启动修复——archiver v8 为 ESM 包，在 node24 require(esm) 链上基类 undefined 致启动崩溃，降级为 CJS stub（WebDAV 备份/文件管理器打包下载不可用，同步核心不受影响）。",
+      "url": "packages/lx-sync-2.2.1.zip",
+      "size": 6997866,
+      "md5": "5c9c921c89aeec81a1f7d8bac6061acf",
+      "changelog": "v2.2.1：上游升到 2.2.1，并按 node-service-bundler skill 做 bundle 化重制（包体 25.29MB → 7.00MB，↓72%；node_modules 77MB → 205KB）。① 单文件 bundle：esbuild 把 index.js 的静态依赖图打成 server.bundle.cjs(5.85MB)，入口 index.js 改为 require bundle，启动方式不变；② 原生能力占位：music-tag-native(NAPI-RS) 与 sharp(libvips) 在 Android arm64 无预编译包，换成「调用即抛错」的占位实现——上游调用侧本就有 catch 降级（sharp 的注释明确写「生产镜像不装 sharp」），只有写标签/缩略图不可用；ws 保留真身（CJS 形状打入 bundle 会错位）；③ 裁掉 public/music/bin 下 5 平台 fpcalc（23MB，服务端源码零引用）；④ 数据目录外置：server.json 新增 env.DATA_PATH 指向 server/node/lx-sync-data，修掉此前数据落在 server/node/data（多服务包共用易撞车）的问题；⑤ 新增上游 2.2.1 的 opencc-js 简繁转换、Subsonic 独立端口(4050)、自定义源与下载队列持久化等能力。本地隔离目录实测：/api/status 401（鉴权正常）/ /music/index.html 200(718KB) / 数据落 DATA_PATH 且 workDir 内无 data。",
       "tags": [
         "服务",
         "应用"

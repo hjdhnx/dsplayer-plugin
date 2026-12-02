@@ -21,6 +21,8 @@
 |---|---|---|---|---|
 | `iptv-service` | [akiralereal/iptv](https://github.com/akiralereal/iptv)（自托管 IPTV 直播源聚合分发，80 个抓取模块） | **5.4.1**（上游 tag `v5.4.1` 源码直出；1.0.0 曾以用户提供的 5.3.0 第三方精简包为基线，1.1.0 起改为上游源码构建） | md5 `b25ef399…bf03`（本包入库时锁定；上游 GPL-3.0 源码即许可锚点） | **GPL-3.0-only**：随包 `LICENSE` 全文 + `SOURCE-NOTICE.txt`（修改点逐条列明：esbuild 单文件 bundle、import.meta.url 资源重定向、puppeteer 静态 import→运行时懒加载、**裁掉上游三条运营教程短片（assets/ 4.8MB，SYSTEM_CHANNELS 置空+txt 空态短路，订阅不留公告分组与 /assets/ 死链）**、dsp-start 数据外置、图片 256 色重压、**首轮抓取窗口 ENOENT→503 友好提示**、裁 scripts/Resources/logo-remote；**业务逻辑零改动**）；`server` 形态独立进程执行，与本体无代码链接；源码可得性由上游仓库 + 主仓 `tools/iptv_pack/`（补丁与打包脚本留档）满足 |
 
+| `lx-sync` | [XCQ0607/lxserver](https://github.com/XCQ0607/lxserver)（洛雪音乐同步服务端，上游 lyswhut/lx-music-sync-server） | **v2.2.1**（Release 资产 `lx-music-sync-server-v2.2.1-server.zip` 42.6MB；1.0.0/2.1.2 曾用旧 release 直装） | md5 `5c9c921c…61acf`（本包入库时锁定） | **Apache-2.0**：随包 `SOURCE-NOTICE.txt` 列明修改点（esbuild 单文件 bundle、入口改指 bundle、music-tag-native/sharp 原生能力换占位、裁 public/music/bin 的 23MB fpcalc、数据目录外置 DATA_PATH）；同步协议/用户体系/Web 前端逻辑零改动；构建脚本见主仓 `.agents/skills/node-service-bundler/` |
+
 ## 维护约定
 
 - **版本取舍原则**：上游活跃线优先——stable 线已停更时取 continuous/nightly 滚动线的最新构建（JL-Mod 实例），仓内留存的是**固定快照**（md5/sha256 锁定）；上游滚动 tag 更新后本仓文件不自动跟，追新版需重新拉取入库并更新本表。
