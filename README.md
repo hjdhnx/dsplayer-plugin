@@ -43,7 +43,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | JAR 爬虫运行时（Windows） | `jar-win` | 1.0.0 | import（zip；platforms=win32，minApp 1.1.8；jlink 裁剪 JRE 17 + dex2jar 2.4 + Maven 依赖库 + JVM 兼容层 9 jar（Win-box/MisaTV @ f91cc41，GPL-3.0，随包 LICENSES/ 与 UPSTREAMS.md）；binary-runtime 整包落位，SpiderHost serve 池空闲 45s 自动回收；加固壳源需另装 jar-guard） | `packages/jar-win-1.0.0.zip` |
 | JAR 加固壳支持（Windows） | `jar-guard` | 1.0.0 | import（zip；platforms=win32，minApp 1.1.8；unidbg 0.9.9 ARM 仿真 18 jar（dynarmic）+ AwInit 垫片，binary-libs 纯库集整包落位、无 exe；遇加固壳且无 payload 缓存时一次性解包（20~60s），产物缓存后不再需要模拟器；依赖 jar-win） | `packages/jar-guard-1.0.0.zip` |
 | 磁力播放插件 | `magnet` | 1.0.2 | import（zip；纯 so 边下边播；应用内解压免系统安装；platforms=android，abis=arm64-v8a+armeabi-v7a；1.0.2 起 plugin.json 携 format:2 双字段块，旧宿主兼容） | `packages/magnet-1.0.2.zip` |
-| AI 助手界面 | `agent` | 1.1.0 | import（platforms=android） | `packages/agent-1.1.0.apk` |
+| AI 助手界面 | `agent` | 1.1.0 | import（纯资源包 abis=[]；platforms=android+win32+ios） | `packages/agent-1.1.0.apk` |
 | 验证码识别服务 | `captcha-bypass` | 1.1.2 | import（zip；binary 运行时服务；platforms=android，abis=arm64-v8a，minApp 1.0.6）**大体积走 GitHub Release 分发** | `captcha-bypass-1.1.2.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.2/captcha-bypass-1.1.2.zip)） |
 | 验证码识别服务（Windows） | `captcha-bypass-win` | 1.1.2 | import（zip；binary 运行时服务；platforms=win32，minApp 0.9.4）**大体积走 GitHub Release 分发** | `captcha-bypass-win-1.1.2.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.2/captcha-bypass-win-1.1.2.zip)） |
 

@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-04T12:00:00+08:00",
+  "updatedAt": "2026-12-04T20:00:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -489,7 +489,9 @@
       "category": "env",
       "abis": [],
       "platforms": [
-        "android"
+        "android",
+        "win32",
+        "ios"
       ]
     },
     {

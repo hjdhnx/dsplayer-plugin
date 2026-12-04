@@ -167,9 +167,10 @@ def main():
               lines or [f'{len(local_urls)} 本地包 md5 全对账一致'])
 
     # ---- 4. platforms 全量显式 / 恰好一词 / 词表内（R1-R3）----
-    # R2「恰好一词」仅约束二进制形态条目（import/apk——R2 禁的是双平台
-    # 二进制合包互拖死重）；live/server/source 数据类无二进制，R1 要求
-    # 标全平台组合（如 ["android","win32"]），允许多词。
+    # R2「恰好一词」仅约束**含二进制**的 import/apk 条目（R2 禁的是双平台
+    # 二进制合包互拖死重）；live/server/source 数据类无二进制，R1 要求标全
+    # 平台组合；纯资源条目（abis 显式 []，如 agent-ui 的 www 静态包）同样
+    # 无二进制，按数据类口径允许多词（2026-12-04 iOS：agent 加 ios）。
     lines, ok = [], True
     for e in plugins:
         eid = str(e['id'])
@@ -178,7 +179,12 @@ def main():
             lines.append(f'#{eid}：platforms 缺省（R1 要求显式声明）')
             ok = False
             continue
-        if str(e.get('type')) in ('import', 'apk') and len(pl) != 1:
+        is_pure_resource = e.get('abis') == []
+        if (
+            str(e.get('type')) in ('import', 'apk')
+            and not is_pure_resource
+            and len(pl) != 1
+        ):
             lines.append(f'#{eid}：platforms={pl} 多于一词（R2 禁多合一，拆包）')
             ok = False
         bad = [x for x in pl if x not in VALID_PLATFORMS]
