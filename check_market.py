@@ -27,7 +27,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MARKET = os.path.join(HERE, 'market.json')
 README = os.path.join(HERE, 'README.md')
 PKGS = os.path.join(HERE, 'packages')
-VALID_PLATFORMS = {'android', 'win32'}  # 预留 linux：加入词表时同步改
+# android / win32 / ios：iOS 从 v1.3.0 起支持（沙盒禁子进程，故只有纯文件型
+# 条目——source 源码包这类——能声明 ios；apk/server/import 二进制形态仍不可）
+VALID_PLATFORMS = {'android', 'win32', 'ios'}  # 预留 linux：加入词表时同步改
 # abis 词表（MARKET-ABI-ADAPT-DESIGN §六）：缺省（未声明）= ['arm64-v8a']；
 # 显式空数组 = 不限（纯资源形态）；多值允许（mpv 的 x86_64 模拟器例外）
 VALID_ABIS = {'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'}

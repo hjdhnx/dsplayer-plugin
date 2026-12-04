@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-02T21:20:00+08:00",
+  "updatedAt": "2026-12-04T10:30:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -647,7 +647,8 @@
       "icon": "icons/demo-sources.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -670,7 +671,8 @@
       "icon": "icons/web-rules.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -802,7 +804,8 @@
       "icon": "icons/catlib.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -1302,7 +1305,8 @@
       "changelog": "首录：285 款去重 FC/NES 游戏 ROM（来源：fcgame.zip 170合一合集 + rom-nes.7z 分类 ROM 库两包合并，内容级 md5 去重 433→285，剔除存档/快照垃圾文件，按类型 11 目录组织）。包形态 = source 资源包（source.json target=dsplayer），安装即落 sdcard/dsplayer/game/nes/，卸载可经「导入管理」反向清理。素材为网络收集存档，版权归各游戏厂商。",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -1324,7 +1328,8 @@
       "changelog": "首录：18 款去重 J2ME 游戏（来源：j2megame.zip，22 jar 内容级 md5 去重无重复；剔 UC/欧朋浏览器、Anyview 阅读器、Nescube 模拟器等非游戏工具与下载站说明 txt；PPKDCDCB_N73/dxctwjs_w958c 两乱码名经 MANIFEST.MF 查明修复为跑跑卡丁车/地下城勇士之天帷巨兽）。包形态 = source 资源包（source.json target=dsplayer），安装即落 sdcard/dsplayer/game/j2me/。素材为网络收集存档，版权归各游戏厂商。",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
