@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-04T10:30:00+08:00",
+  "updatedAt": "2026-12-04T12:00:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -558,7 +558,8 @@
       "icon": "icons/lxmusic.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -580,7 +581,8 @@
       "icon": "icons/danmu.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -602,7 +604,8 @@
       ],
       "icon": "icons/epg-tool.png",
       "platforms": [
-        "android"
+        "android",
+        "ios"
       ],
       "minApp": "0.9.11"
     },
@@ -625,7 +628,8 @@
       "icon": "icons/ra-tts.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     },
     {
@@ -1352,7 +1356,8 @@
       "icon": "icons/iptv2.png",
       "platforms": [
         "android",
-        "win32"
+        "win32",
+        "ios"
       ]
     }
   ]
