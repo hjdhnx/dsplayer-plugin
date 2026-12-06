@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（59 个条目 = 环境 30 + 应用 29）
+## 当前收录（60 个条目 = 环境 30 + 应用 30）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用（面向完整使用场景：整合包、直播源包、服务包）。市场内按类别过滤，默认展示「环境」。
 
@@ -60,6 +60,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | Edge 朗读 TTS 服务 | `ra-tts` | 0.2.0 | **server**（服务包；需先装 nodejs 运行时插件（Windows 侧 nodejs-win）；微软 318 音色，端口 38080，供阅读网络朗读音色包消费；**0.2.0 补齐包内 package.json + server.json version，修复市场识别不到更新**；platforms=android+win32） | `packages/ra-tts-0.2.0.zip` |
 | 演示源包 | `demo-sources` | 1.2.16 | **source**（源码包；platforms=android+win32；js/ 含「牛牛视频」——**动态筛选示例源**：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐（需支持该特性的新版本体，旧版本体可正常播放仅无动态面板）；html/ 含 bilibili 完整源 + Web 源演示 + 配置助手（壳内接口配置一键管理，内置清单含嗷呜 jar 线路，需本体 ds.profiles 桥；**1.2.16 新增「网盘账号」板块：Emby/WebDAV/Alist 网页快捷配置 + 2 个实测可用公开 Emby 预设，经 ds.netdisks 桥与实验室网盘管理同源**）+ 独狼影视聚合（6 站聚合便携 WebHome 应用，装磁力插件后磁力集推壳播放）+ 歪比巴卜 booster + fm 桥自验探针（fm-selftest.html / gm-probe.web.json+js）+ 五子棋宝典（先手必胜冲四套娃修炼，纯前端，双击即玩）+ **怀旧游戏（新增 1.2.15：12 站 jar/NES 老游戏站书签导航，jvgm/52emu 两站友链摸瓜验活收录，点卡片直达/一键复制地址）**——需本体 ≥0.9.7） | `packages/demo-sources-1.2.16.zip` |
 | Web 规则源包 | `web-rules` | 1.0.0 | **source**（源码包；platforms=android+win32；`spider/html/` 10 个单文件 Web 源 + `ui/` 目录包源（23 套全源浏览皮肤 + 音乐播放器，入口 index.html 选择界面；目录含 index.html 自动成源、无需 UI.json；皮肤首次进入手贴 MCP token） | `packages/web-rules-1.0.0.zip` |
+| 网页游戏资源包 | `web-games` | 1.0.0 | **source**（源码包；platforms=android+win32+ios；`spider/html/` 下 12 个 `*.web.json` 清单源，category=游戏——**一款游戏一个清单 = 独立源条目**，全屏/默认全屏/返回/站内存档全部原生正确（不是导航 HTML：导航页进游戏后按全屏会跳回导航页丢进度）；6 款精品（自走勇者·像素放置刷宝已真机验收 / 人生重开模拟器 / 小炼金2 / 反物质维度 / 群虫模拟器 / Trimps 放置）+ 6 个门户（7k7k 移动版 / 2144 / U7U9 / 灵动游戏 / Poki 宝玩 / CrazyGames）；需本体 ≥1.3.4（清单 category/icon 字段，旧版本体游戏照常能玩仅分类显示影视） | `packages/web-games-1.0.0.zip` |
 | catLib 引擎库包 | `catlib` | 1.0.1 | **source**（源码包；引擎库；platforms=android+win32；1.0.1 修复 zip 条目多带 payload/ 前缀致库文件落错目录） | `packages/catlib-1.0.1.zip` |
 | IDM+ 下载器（1DM+） | `idmplus` | 18.2 | **apk**（系统安装；Release 分发；platforms=android） | `idmplus-18.2-CN.apk` |
 | ~~MT管理器~~ | `mtmanager` | 2.14.5 | **apk**（系统安装；platforms=android）**⚠️ 已下架**（`delisted: true`——转发专有第三方应用无再分发授权，停止分发；条目与安装包保留在仓库不删除，去标记即可恢复上架） | `packages/mtmanager-2.14.5.apk` |
