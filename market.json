@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-06T18:00:00+08:00",
+  "updatedAt": "2026-12-11T09:22:13+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -204,17 +204,17 @@
       "name": "Python 运行时（Windows）",
       "author": "hjdhnx",
       "desc": "Python 3.12 运行时（Windows x64 官方 embeddable 发行版 3.12.10 + 预置 pip 与爬虫依赖 requests/lxml/pycryptodome/pyquery/bs4/jsonpath/json5/jinja2/cachetools）：PC 端 hipy/py 源本地执行引擎（常驻 worker 复用移动端同款引擎，init 带缓存），兼作 PyT4 服务、drpys 服务端（PYTHON_PATH）与编程调试通道。插件卡「依赖管理」支持 pip 安装/卸载（走 python -m pip）。",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "type": "import",
-      "size": 27485544,
-      "url": "packages/python-win-1.2.1.zip",
+      "size": 27520716,
+      "url": "packages/python-win-1.2.2.zip",
       "icon": "icons/python.png",
       "tags": [
         "运行时",
         "服务"
       ],
-      "changelog": "v1.2.1：引擎同步移动端 1.2.1 性能重构——读方法（home/category/search/detail）绕实例锁并发执行（切分类立即响应）；热路径零锁化（每调用 INFO 日志/实例键 sha256/全局锁×3/O(n) LRU 遍历全部消除）；PC 侧独有优化：worker 源文件三次 stat 探测改 dict 缓存、每请求 stdout 日志静音、Dart 端 HTTP keep-alive 连接复用（此前每调用新建 TCP）。v1.1.2：引擎同步 1.1.6——T3 桩代理地址跨源污染根修。v1.1.1：引擎同步 1.1.5——localProxy 槽文件大载荷直传根修；worker /ping 新增 engine_md5 引擎指纹（插件升级后残留旧 worker 不再被收养复用）。v1.1.0：新增 PC 端 py 源本地执行 worker。v1.0.0：首发。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
-      "md5": "5a374fb26d4ad8cce16384c4a11d6c21",
+      "changelog": "v1.2.2：兼容性升级（纯增量，旧写法的 py 源零影响）——注入 FongMi/TVBox 宿主对象 self.net（req/json/map/cached）与 self.local（get/set）：此前依赖这两个对象的三类直播聚合源调用抛 AttributeError 被源自身 except 吞成空数据，表现为「源能加载但首页/分类/详情全空」。另修 t4_api 回填对 __slots__/只读 property 源的装载失败（只降级不阻断）。v1.2.1：引擎同步移动端 1.2.1 性能重构——读方法（home/category/search/detail）绕实例锁并发执行（切分类立即响应）；热路径零锁化（每调用 INFO 日志/实例键 sha256/全局锁×3/O(n) LRU 遍历全部消除）；PC 侧独有优化：worker 源文件三次 stat 探测改 dict 缓存、每请求 stdout 日志静音、Dart 端 HTTP keep-alive 连接复用（此前每调用新建 TCP）。v1.1.2：引擎同步 1.1.6——T3 桩代理地址跨源污染根修。v1.1.1：引擎同步 1.1.5——localProxy 槽文件大载荷直传根修；worker /ping 新增 engine_md5 引擎指纹（插件升级后残留旧 worker 不再被收养复用）。v1.1.0：新增 PC 端 py 源本地执行 worker。v1.0.0：首发。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
+      "md5": "6a4878be4e8fb9a48423e0ff5bb02980",
       "platforms": [
         "win32"
       ],
@@ -226,16 +226,16 @@
       "name": "Python 爬虫引擎",
       "author": "hjdhnx",
       "desc": "本地 Python 爬虫源执行引擎（Chaquopy）：type=3 的 .py 源自动进入点播源列表。运行时组件必须以 APK 形态安装，安装时跳转系统安装器并需「安装未知应用」授权。",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "type": "apk",
-      "size": 17060640,
-      "url": "packages/DsPlayer-Python-plugin-1.2.4-arm64.apk",
+      "size": 17086036,
+      "url": "packages/DsPlayer-Python-plugin-1.2.5-arm64.apk",
       "icon": "icons/py.png",
       "tags": [
         "引擎"
       ],
-      "md5": "a5d0e71f28765ac400eda26296e0f176",
-      "changelog": "1.2.4 源代理支持（配套宿主实验室「源代理设置」，2026-11-12）：宿主 env 携带 httpProxy 字段时插件进程写 HTTP(S)_PROXY/NO_PROXY 环境变量——py 源内 requests 出站整体走本地 clash 代理（服务级开关，开关即时生效免重启）；旧宿主不传该字段零影响（AIDL 未动，可直接升级）。1.2.3 进程自报通道（配套宿主「进程」管理 Tab）：新增 AIDL stats()——插件进程向宿主自报 pid 与内存（VmRSS），补齐独立进程跨包不可见的观测盲区；宿主侧仅在装了进程管理器的新版本里调用，旧宿主不调此接口零影响（AIDL 只追加不改动，兼容 1.0 公开版与 2.x，可直接升级）。1.2.2 绑定方身份准入（2026-10-22 安全加固）：插件服务对外导出的绑定入口新增调用方身份校验——只接受本应用（release/debug 或自编译的同包名本体）连接，第三方应用无法再连上本插件进程执行代码。1.2.1 性能重构（「源忙」根除）：读方法绕实例锁并发执行、热路径零锁化、写敏感方法保持锁串行。1.1.6 T3 桩代理地址跨源污染根修。1.1.5 localProxy 大载荷槽文件直传根修。1.1.4 编程调试 execCode 通道。1.1.3 存储读权限修复。",
+      "md5": "99fd2f8acb734ca9c6321507d133baaf",
+      "changelog": "v1.2.5：兼容性升级（纯增量，旧写法的 py 源零影响）——注入 FongMi/TVBox 宿主对象 self.net（req/json/map/cached）与 self.local（get/set）：此前依赖这两个对象的三类直播聚合源调用抛 AttributeError 被源自身 except 吞成空数据，表现为「源能加载但首页/分类/详情全空」。另修 t4_api 回填对 __slots__/只读 property 源的装载失败（只降级不阻断）。1.2.4 源代理支持（配套宿主实验室「源代理设置」，2026-11-12）：宿主 env 携带 httpProxy 字段时插件进程写 HTTP(S)_PROXY/NO_PROXY 环境变量——py 源内 requests 出站整体走本地 clash 代理（服务级开关，开关即时生效免重启）；旧宿主不传该字段零影响（AIDL 未动，可直接升级）。1.2.3 进程自报通道（配套宿主「进程」管理 Tab）：新增 AIDL stats()——插件进程向宿主自报 pid 与内存（VmRSS），补齐独立进程跨包不可见的观测盲区；宿主侧仅在装了进程管理器的新版本里调用，旧宿主不调此接口零影响（AIDL 只追加不改动，兼容 1.0 公开版与 2.x，可直接升级）。1.2.2 绑定方身份准入（2026-10-22 安全加固）：插件服务对外导出的绑定入口新增调用方身份校验——只接受本应用（release/debug 或自编译的同包名本体）连接，第三方应用无法再连上本插件进程执行代码。1.2.1 性能重构（「源忙」根除）：读方法绕实例锁并发执行、热路径零锁化、写敏感方法保持锁串行。1.1.6 T3 桩代理地址跨源污染根修。1.1.5 localProxy 大载荷槽文件直传根修。1.1.4 编程调试 execCode 通道。1.1.3 存储读权限修复。",
       "category": "env",
       "platforms": [
         "android"
@@ -249,16 +249,16 @@
       "name": "Python 爬虫引擎（32 位设备）",
       "author": "hjdhnx",
       "desc": "本地 Python 爬虫源执行引擎的 32 位（armeabi-v7a）构建，供 32 位安卓设备/老电视使用——type=3 的 .py 源自动进入点播源列表。运行时组件必须以 APK 形态安装，安装时跳转系统安装器并需「安装未知应用」授权。64 位设备请装「Python 爬虫引擎」。",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "type": "apk",
-      "size": 16592222,
-      "url": "packages/DsPlayer-Python-plugin-1.0.0-arm32.apk",
+      "size": 16606370,
+      "url": "packages/DsPlayer-Python-plugin-1.1.0-arm32.apk",
       "icon": "icons/py.png",
       "tags": [
         "引擎"
       ],
-      "md5": "620b361f67135726f0f858efbbfc0517",
-      "changelog": "首版（arm32 架构补位包，版本独立线，Python 3.11.14）：Chaquopy 17.0.0 + Python 3.11 构建（3.12+ 无 32 位 target），预装依赖与 64 位线一致（requests/lxml 5.3.0/pycryptodome 3.21.0/pyquery/bs4/jsonpath/json5/jinja2/cachetools）。宿主侧配套（2026-11-18 cbf76e5）：Python 插件 ABI 矩阵开放 armeabi-v7a + pyc magic 3.11/3.12 双认；旧宿主仍可安装并使用明文 .py 源。64 位设备请用 py。",
+      "md5": "b1479d5c5647257dbe39552143843ded",
+      "changelog": "v1.1.0：兼容性升级（纯增量，旧写法的 py 源零影响）——注入 FongMi/TVBox 宿主对象 self.net（req/json/map/cached）与 self.local（get/set）：此前依赖这两个对象的三类直播聚合源调用抛 AttributeError 被源自身 except 吞成空数据，表现为「源能加载但首页/分类/详情全空」。另修 t4_api 回填对 __slots__/只读 property 源的装载失败（只降级不阻断）。首版（arm32 架构补位包，版本独立线，Python 3.11.14）：Chaquopy 17.0.0 + Python 3.11 构建（3.12+ 无 32 位 target），预装依赖与 64 位线一致（requests/lxml 5.3.0/pycryptodome 3.21.0/pyquery/bs4/jsonpath/json5/jinja2/cachetools）。宿主侧配套（2026-11-18 cbf76e5）：Python 插件 ABI 矩阵开放 armeabi-v7a + pyc magic 3.11/3.12 双认；旧宿主仍可安装并使用明文 .py 源。64 位设备请用 py。",
       "category": "env",
       "platforms": [
         "android"
