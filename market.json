@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-11T09:22:13+08:00",
+  "updatedAt": "2026-12-12T00:55:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1385,6 +1385,64 @@
         "android",
         "win32",
         "ios"
+      ]
+    },
+    {
+      "id": "shizuku",
+      "name": "Shizuku（免 Root 特权代理）",
+      "author": "RikkaApps",
+      "desc": "免 Root 的 ADB 特权代理（独立桌面应用，Apache-2.0 开源）：通过无线调试或数据线启动服务后，把 shell（UID 2000）级别的系统 API 能力授权给其它应用，让「遥测清理」这类需要系统包管理权限的工具无需 Root 即可工作。本条目只是把常见依赖放进市场方便一次装齐——与 DsPlayer 本体零耦合、零依赖，装了不用也不影响播放。装完需按应用内引导启动服务（Android 11+ 支持无线调试）。需 Android 7.0+；声明 pkg 包名，可感知系统侧卸载。",
+      "version": "13.6.0.r1086.2650830c",
+      "type": "apk",
+      "category": "app",
+      "pkg": "moe.shizuku.privileged.api",
+      "size": 2571773,
+      "url": "packages/shizuku-13.6.0.apk",
+      "icon": "icons/shizuku.png",
+      "tags": [
+        "工具",
+        "权限",
+        "应用"
+      ],
+      "md5": "2b891fca8962006f82e6eaa92e7aee1c",
+      "changelog": "首录：Shizuku 13.6.0.r1086.2650830c（versionCode 1086，包名 moe.shizuku.privileged.api，上游 RikkaApps/Shizuku，Apache-2.0 允许再分发）。全四 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），minSdk 24 / targetSdk 36，包体 2.5MB 走 packages/ 常规分发；sha256 6e273ab0…7b790f（上游 Release 资产未提供 digest，本仓入库时锁定为锚点）。收录用途：作为「遥测清理」等系统包管理类工具的前置依赖。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "telemetrycleaner",
+      "name": "遥测清理（TelemetryCleaner）",
+      "author": "Eynnzerr",
+      "desc": "检测并卸载国行固件预置的运营商遥测/自注册组件（SystemHelper、RegService 等 14 个包名清单，覆盖小米/OPPO/一加/realme/vivo/华为/荣耀/魅族/红魔），可查看各用户空间安装状态与权限声明、批量卸载与恢复、按周期自动清理。免 Root 为主路线：默认经 Shizuku（UID 2000）直连系统包管理服务，规避部分 ROM 对 pm 命令行的拦截；受 ROM 保护的组件（如 ColorOS 的 oplus.olc、vivo 的 devicereg）需再装 Dhizuku 并开启「Dhizuku 增强」（设备所有者通道），或直接使用 Root。独立桌面应用（Kotlin/Compose，MIT 开源），与 DsPlayer 零耦合；需 Android 10+（minSdk 29）。⚠️ 未装 Shizuku 也未 Root 时只能浏览清单、无法执行卸载。",
+      "version": "1.6",
+      "type": "apk",
+      "category": "app",
+      "pkg": "com.eynnzerr.telemetrycleaner",
+      "size": 6497813,
+      "url": "packages/telemetrycleaner-1.6.apk",
+      "icon": "icons/telemetrycleaner.png",
+      "tags": [
+        "工具",
+        "隐私",
+        "应用"
+      ],
+      "md5": "8cf30721654d5d44c5e3474475e48285",
+      "changelog": "首录：TelemetryCleaner v1.6（versionCode 9，包名 com.eynnzerr.telemetrycleaner，上游 Eynnzerr/TelemetryCleaner，MIT 允许再分发）。1.6 新增 Shizuku 模式下的可选「Dhizuku 增强」通道（设备所有者代理 PackageInstaller/DevicePolicyManager，处理纯 shell 身份被拦截的受保护组件，辨别 OPPO OLC 与 vivo devicereg 实测通过），操作结果面板补充 Dhizuku 未装/未激活/未授权的状态提示与快捷授权，移除「卸载失败自动冻结」回落逻辑（改为确认页手动「仅冻结」）。全四 ABI 声明（实际仅 androidx 两个小 so，四架构通用），minSdk 29 / targetSdk 37；sha256 4f75a604…3ebe1b（与上游 Release 资产 digest 一致）。注意：核心能力依赖 Shizuku（市场内另有条目）或 Root，未装时只能浏览清单。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
       ]
     }
   ]
