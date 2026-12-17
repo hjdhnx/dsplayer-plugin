@@ -44,8 +44,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | JAR 加固壳支持（Windows） | `jar-guard` | 1.0.0 | import（zip；platforms=win32，minApp 1.1.8；unidbg 0.9.9 ARM 仿真 18 jar（dynarmic）+ AwInit 垫片，binary-libs 纯库集整包落位、无 exe；遇加固壳且无 payload 缓存时一次性解包（20~60s），产物缓存后不再需要模拟器；依赖 jar-win） | `packages/jar-guard-1.0.0.zip` |
 | 磁力播放插件 | `magnet` | 1.0.2 | import（zip；纯 so 边下边播；应用内解压免系统安装；platforms=android，abis=arm64-v8a+armeabi-v7a；1.0.2 起 plugin.json 携 format:2 双字段块，旧宿主兼容） | `packages/magnet-1.0.2.zip` |
 | AI 助手界面 | `agent` | 1.1.0 | import（纯资源包 abis=[]；platforms=android+win32+ios） | `packages/agent-1.1.0.apk` |
-| 验证码识别服务 | `captcha-bypass` | 1.1.2 | import（zip；binary 运行时服务；platforms=android，abis=arm64-v8a，minApp 1.0.6）**大体积走 GitHub Release 分发** | `captcha-bypass-1.1.2.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.2/captcha-bypass-1.1.2.zip)） |
-| 验证码识别服务（Windows） | `captcha-bypass-win` | 1.1.2 | import（zip；binary 运行时服务；platforms=win32，minApp 0.9.4）**大体积走 GitHub Release 分发** | `captcha-bypass-win-1.1.2.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.2/captcha-bypass-win-1.1.2.zip)） |
+| 验证码识别服务 | `captcha-bypass` | 1.1.3 | import（zip；binary 运行时服务；platforms=android，abis=arm64-v8a，minApp 1.0.6）**大体积走 GitHub Release 分发** | `captcha-bypass-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.3/captcha-bypass-1.1.3.zip)） |
+| 验证码识别服务（Windows） | `captcha-bypass-win` | 1.1.3 | import（zip；binary 运行时服务；platforms=win32，minApp 0.9.4）**大体积走 GitHub Release 分发** | `captcha-bypass-win-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.3/captcha-bypass-win-1.1.3.zip)） |
 
 ### 应用（app）
 
@@ -54,8 +54,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | ~~插件整合包~~ | `bundle` | 1.1.0 | **apk**（系统安装；platforms=android）**⚠️ 已下架**（`delisted: true`——包内子插件版本落后市场单包，qjs 1.0.1/现 1.0.5、ijk 1.0.0/现 1.0.2、mediaProxy 1.1.0/现 1.2.2、php 1.3.1/现 1.3.2，建议直接装各单包；条目与包保留在仓库不删除，去标记即可恢复上架） | `packages/bundle-1.1.0.apk` |
 | ~~IPTV 直播源（CCSH 采集）~~ | `iptv-ccsh` | 1.1.0 | **live**（直播源包；platforms=android+win32）**⚠️ 已下架**（`delisted: true`——源站卡顿体验不佳，推荐沙盒自建 ysp 直播服务；条目与包保留在仓库，去标记即可恢复上架） | `packages/iptv-ccsh-1.1.0.json` |
 | 洛雪同步 | `lx-sync` | 2.2.1 | **server**（服务包；需先装 nodejs 运行时插件；上游 2.2.1，**单文件 bundle 形态**——node_modules 77MB→205KB、包体 25.29MB→7.00MB；数据外置 `server/node/lx-sync-data`；已裁 23MB fpcalc、原生能力降级为占位；Web 控制台 `/music/index.html`，端口 9527；platforms=android+win32） | `packages/lx-sync-2.2.1.zip` |
-| 弹幕 API 服务 | `danmu-api` | 1.0.1 | **server**（服务包；platforms=android+win32） | `packages/danmu-1.0.1.zip` |
-| iPTV 直播源管理服务 | `iptv-service` | 1.1.1 | **server**（服务包；需先装 nodejs 运行时插件；上游 5.4.1，单文件 bundle 零 node_modules，80 抓取模块聚合输出 m3u/txt/XMLTV，自带管理台与网页播放器，端口 1905；已裁上游运营教程短片（无「公告」分组）与图片重压，包 5.74MB；**首次启动约 1~2 分钟抓取期间管理台返回 503「正在首次抓取，请稍后刷新」（非故障）**；GPL-3.0，包内 SOURCE-NOTICE.txt；platforms=android+win32） | `packages/iptv-1.1.1.zip` |
+| 弹幕 API 服务 | `danmu-api` | 1.0.2 | **server**（服务包；platforms=android+win32） | `packages/danmu-1.0.2.zip` |
+| iPTV 直播源管理服务 | `iptv-service` | 1.2.0 | **server**（服务包；需先装 nodejs 运行时插件；上游 5.23.0，单文件 bundle 零 node_modules，80+ 抓取模块聚合输出 m3u/txt/XMLTV，自带管理台与网页播放器，端口 1905；已裁上游运营教程短片（无「公告」分组）与图片重压，包 5.81MB；**首次启动约 1~2 分钟抓取期间管理台返回 503「正在首次抓取，请稍后刷新」（非故障）**；GPL-3.0，包内 SOURCE-NOTICE.txt；platforms=android+win32） | `packages/iptv-1.2.0.zip` |
 | EPG 节目单服务 | `epg-tool` | 1.0.0 | **server**（服务包；runtime=php，需先装 php 运行时插件；platforms=android） | `packages/epg-tool-1.0.0.zip` |
 | Edge 朗读 TTS 服务 | `ra-tts` | 0.2.0 | **server**（服务包；需先装 nodejs 运行时插件（Windows 侧 nodejs-win）；微软 318 音色，端口 38080，供阅读网络朗读音色包消费；**0.2.0 补齐包内 package.json + server.json version，修复市场识别不到更新**；platforms=android+win32） | `packages/ra-tts-0.2.0.zip` |
 | 演示源包 | `demo-sources` | 1.2.17 | **source**（源码包；platforms=android+win32；dr3/ 含 **「dr3能力探针」引擎能力实测源**（分类列《drpy3 源写作指南》章节、条目即函数名，点一下实测 typeof+冒烟调用，8·效率基准组含**长文本 base64 编解码往返**：~256KB 混合载荷先校验往返一致再分编码/解码两段计时，与央视频d3 的 fastBase64 同场对照；零网络依赖，写源时验「壳子有没有这个函数」）——需本体 ≥1.3.5 生效于示例释放；js/ 含「牛牛视频」——**动态筛选示例源**：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐（需支持该特性的新版本体，旧版本体可正常播放仅无动态面板）；html/ 含 bilibili 完整源 + Web 源演示 + 配置助手（壳内接口配置一键管理，内置清单含嗷呜 jar 线路，需本体 ds.profiles 桥；**1.2.16 新增「网盘账号」板块：Emby/WebDAV/Alist 网页快捷配置 + 2 个实测可用公开 Emby 预设，经 ds.netdisks 桥与实验室网盘管理同源**）+ 独狼影视聚合（6 站聚合便携 WebHome 应用，装磁力插件后磁力集推壳播放）+ 歪比巴卜 booster + fm 桥自验探针（fm-selftest.html / gm-probe.web.json+js）+ 五子棋宝典（先手必胜冲四套娃修炼，纯前端，双击即玩）+ **怀旧游戏（新增 1.2.15：12 站 jar/NES 老游戏站书签导航，jvgm/52emu 两站友链摸瓜验活收录，点卡片直达/一键复制地址）**——需本体 ≥0.9.7） | `packages/demo-sources-1.2.17.zip` |
@@ -67,12 +67,12 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | AI 聚合网关 | `aigw` | 2.2.0 | **apk**（系统安装；本地 OpenAI 兼容聚合网关；platforms=android） | `packages/aigw-2.2.0.apk` |
 | 小浣熊 | `raccoon` | 1.29 | **apk**（系统安装；本地 OpenAI 兼容 API 网关；platforms=android） | `packages/raccoon-1.29.apk` |
 | 智谱清言网关 | `zhipu-gw` | 1.5.10 | **apk**（系统安装；智谱清言本地网关；platforms=android） | `packages/zhipu-gw-1.5.10.apk` |
-| Go Music DL 音乐下载 | `go-music-dl` | 1.1.1 | import（zip；binary 运行时服务；platforms=android） | `packages/go-music-dl-1.1.1.zip` |
+| Go Music DL 音乐下载 | `go-music-dl` | 1.1.10 | import（zip；binary 运行时服务；platforms=android） | `packages/go-music-dl-1.1.10.zip` |
 | OpenList 网盘服务 | `OpenList` | 1.3.0 | import（zip；binary 运行时服务；platforms=android） | `packages/OpenList-1.3.0.zip` |
-| frp 内网穿透客户端 | `frp` | 0.71.0 | import（zip；binary 运行时服务；platforms=android） | `packages/frp-0.71.0.zip` |
+| frp 内网穿透客户端 | `frp` | 0.72.1 | import（zip；binary 运行时服务；platforms=android） | `packages/frp-0.72.1.zip` |
 | FileBrowser 文件管理器 | `filebrowser` | 2.63.25 | import（zip；binary 运行时服务；platforms=android） | `packages/filebrowser-2.63.25.zip` |
 | FileBrowser 文件管理器（32 位设备） | `filebrowser-arm32` | 2.63.25 | import（zip；platforms=android；abis=armeabi-v7a，独立版本线） | `packages/filebrowser-arm32-2.63.25.zip` |
-| Clash Meta 代理内核 | `clash-meta` | 1.19.32 | import（zip；binary 运行时服务；platforms=android） | `packages/clash-meta-1.19.32.zip` |
+| Clash Meta 代理内核 | `clash-meta` | 1.19.35 | import（zip；binary 运行时服务；platforms=android） | `packages/clash-meta-1.19.35.zip` |
 | Docker 虚拟机（QEMU/arm64） | `docker-vm` | 1.1.1 | **apk**（系统安装；独立 VM 应用 applicationId `com.dsplayer.vm`；platforms=android，abis=arm64-v8a）**大体积走 GitHub Release 分发** | `docker-vm-1.1.1.apk`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/docker-vm-1.1.1/docker-vm-1.1.1.apk)） |
 | J2ME Loader | `j2me-loader` | 1.9.0 | **apk**（系统安装；J2ME（Java ME）模拟器，JAR/JAD 小游戏运行器，上游 nikita36078/J2ME-Loader Apache-2.0 允许再分发；platforms=android，abis=全四 ABI） | `packages/j2me-loader-1.9.0.apk` |
 | FCEmu NES 模拟器 | `nostalgia-nes` | 1.5.1 | **apk**（系统安装；FC/NES 红白机模拟器，上游 huzongyao/NostalgiaLite v1.5.1 的 appnes（仓库开源、未声明 LICENSE，存档分发版权归上游）；platforms=android，abis=arm64-v8a+armeabi-v7a+x86） | `packages/nostalgia-nes-1.5.1.apk` |

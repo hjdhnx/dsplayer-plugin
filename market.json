@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-12T01:23:00+08:00",
+  "updatedAt": "2026-12-18T01:10:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -568,14 +568,14 @@
       "id": "danmu-api",
       "name": "弹幕 API 服务",
       "author": "huangxd-",
-      "desc": "LogVar 弹幕 API 服务端 v1.0.1（来源 github.com/huangxd-/danmu_api commit 4c86579，2026-11-07）：兼容弹弹play 协议的弹幕聚合接口，直连爱优腾芒哔咪等平台取弹幕。本版为单文件 bundle 形态（零 node_modules）：真机启动 3.0~3.6s → ~2.0s，包体 6.6MB → 0.77MB。安装后自动创建「弹幕 API」服务（需 nodejs 运行时插件），启动后在 设置→播放器 把弹幕接口改为 http://127.0.0.1:9321 即可自动匹配弹幕；浏览器访问 http://<设备IP>:9321 可搜索调试。另监听 5321 代理端口；配置热重载在 Android 上不可用。",
-      "version": "1.0.1",
+      "desc": "LogVar 弹幕 API 服务端 v1.0.2（来源 github.com/huangxd-/danmu_api commit a97dc44，2026-12-13）：兼容弹弹play 协议的弹幕聚合接口，直连爱优腾芒哔咪等平台取弹幕。本版为单文件 bundle 形态（零 node_modules，包体约 0.85MB）。安装后自动创建「弹幕 API」服务（需 nodejs 运行时插件），启动后在 设置→播放器 把弹幕接口改为 http://127.0.0.1:9321 即可自动匹配弹幕；浏览器访问 http://<设备IP>:9321 可搜索调试。另监听 5321 代理端口；配置热重载在 Android 上不可用。",
+      "version": "1.0.2",
       "type": "server",
       "category": "app",
-      "url": "packages/danmu-1.0.1.zip",
-      "size": 774015,
-      "md5": "e56dfbfce32b4374c17322c5e095a05c",
-      "changelog": "同步上游 55 commits（红果全集合并取弹幕修复、AI 空响应识别与自适应重试、远程季映射加固等）+ 单文件 bundle 形态（rolldown minify 2.3MB，esm-shim 在 node24 豁免、chokidar/redis 维持裁剪）：真机启动 3.0~3.6s→~2.0s，zip 6.6MB→0.77MB，零 node_modules。",
+      "url": "packages/danmu-1.0.2.zip",
+      "size": 854855,
+      "md5": "0f44537a6ec7a1c84e3117cc77529abb",
+      "changelog": "v1.0.2：同步上游 66 commits（4c86579→a97dc44：红果 seriesId 搜索、埋堆堆空结果重试、跨季纠正/集号解析、5dm 与 lanerc 弹幕源、ASS 字幕格式输出、AI 退避等）+ 重新 bundle（rolldown minify 2.5MB，零 node_modules）；新增 @dan-uni/dan-any-ext-ass 2.2.3 依赖（postinstall 补丁）。",
       "tags": [
         "服务",
         "应用"
@@ -934,18 +934,18 @@
       "name": "Go Music DL 音乐下载",
       "author": "guohuiyuan",
       "desc": "音乐搜索、试听和下载服务（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：默认参数 web --port 37777 --no-browser，启动后浏览器访问 http://127.0.0.1:37777 搜索/试听/下载音乐；健康检查 /music/healthz，内置国内 DNS 白名单修复 Android 环境 DNS 解析。上游 github.com/guohuiyuan/go-music-dl。",
-      "version": "1.1.1",
+      "version": "1.1.10",
       "type": "import",
       "category": "app",
-      "size": 10931895,
-      "url": "packages/go-music-dl-1.1.1.zip",
+      "size": 12378845,
+      "url": "packages/go-music-dl-1.1.10.zip",
       "icon": "icons/go-music-dl.png",
       "tags": [
         "音乐",
         "服务"
       ],
-      "md5": "c399daf9fdfae6275b2f025699091ced",
-      "changelog": "首录 1.1.1：市场上架重打包——包内 plugin.json 的 binaries.android 由 bin/music-dl-android 修正为纯文件名 music-dl-android（binaries 铁律：本体按 bin/<声明值> 落盘，带 bin/ 前缀拼成 bin/bin/ 死路径），二进制与上游分发包逐字节一致。",
+      "md5": "46304a23768ae13ff6a9d5f24f8f060f",
+      "changelog": "v1.1.10：同步上游 v1.1.10 arm64 发行版（linux_arm64.tar.gz 内的 music-dl 二进制逐字节一致，sha256 b15fb86e…；市场侧重打包仅改版本号与二进制名 music-dl-android）。CLI 仍为 web --port 37777 --no-browser，健康检查 /music/healthz（新版文档确认 /healthz 挂在 /music 基路径下）。",
       "platforms": [
         "android"
       ]
@@ -975,19 +975,19 @@
       "id": "frp",
       "name": "frp 内网穿透客户端",
       "author": "fatedier",
-      "desc": "fatedier/frp 客户端 frpc v0.71.0（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：把本机或局域网服务通过 frps 服务器穿透到公网访问，典型搭配 DsPlayer 内的 OpenList 网盘、洛雪同步等服务。内置 Android DNS 修复（net.DefaultResolver 公共 DNS 直连回退，juku-lite/guoapi 同款真机验证方案）与配置模板自动生成——首次启动在 /sdcard/dsplayer/server/frpc/frpc.toml 生成带注释模板，改完 serverAddr/auth.token 后热重载或重启服务；管理面板 http://127.0.0.1:7400（admin/admin，精简版：重载/状态），/healthz 兼作服务健康检查。上游 github.com/fatedier/frp。",
-      "version": "0.71.0",
+      "desc": "fatedier/frp 客户端 frpc v0.72.1（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：把本机或局域网服务通过 frps 服务器穿透到公网访问，典型搭配 DsPlayer 内的 OpenList 网盘、洛雪同步等服务。内置 Android DNS 修复（net.DefaultResolver 公共 DNS 直连回退，juku-lite/guoapi 同款真机验证方案）与配置模板自动生成——首次启动在 /sdcard/dsplayer/server/frpc/frpc.toml 生成带注释模板，改完 serverAddr/auth.token 后热重载或重启服务；管理面板 http://127.0.0.1:7400（admin/admin，精简版：重载/状态），/healthz 兼作服务健康检查。上游 github.com/fatedier/frp。",
+      "version": "0.72.1",
       "type": "import",
       "category": "app",
-      "size": 3773335,
-      "url": "packages/frp-0.71.0.zip",
+      "size": 3963973,
+      "url": "packages/frp-0.72.1.zip",
       "icon": "icons/frp.png",
       "tags": [
         "网络",
         "服务"
       ],
-      "md5": "cfcc8011c112f4623d115c80fda828db",
-      "changelog": "首录 frpc v0.71.0：构建自官方 tag tarball（GOOS=linux/arm64 静态编译 + UPX 压至 3.77MB），注入 Android 适配——公共 DNS 直连修复插件环境系统 resolver 失效；配置文件缺失自动生成带注释 TOML 模板（含 webServer 管理面板与示例代理，健康检查依赖 webServer.port 7400）；管理面板为免 npm 构建的精简 HTML（重载/状态按钮），后端 /healthz 与 /api/* 接口全量可用。",
+      "md5": "205b4eb176c72a82813c6522215da187",
+      "changelog": "v0.72.1：同步上游 frpc v0.72.1（官方 tag tarball 源码构建，GOOS=linux/arm64 静态编译 + UPX 压至 3.96MB）；patches 注入保持不变（公共 DNS 直连、配置模板自动生成、精简管理面板）；同源 Windows 产物冒烟通过（模板生成 + /healthz 200 + /api/status 200）。",
       "platforms": [
         "android"
       ]
@@ -1041,20 +1041,20 @@
       "id": "clash-meta",
       "name": "Clash Meta 代理内核",
       "author": "MetaCubeX",
-      "desc": "MetaCubeX/mihomo v1.19.32 代理内核（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：提供本地 HTTP/SOCKS 混合代理端口（127.0.0.1:7890）与完整 RESTful 控制接口，支持 VMess / VLESS / Shadowsocks / Trojan / Hysteria / TUIC / Snell 等协议，内置规则分流、DNS 与远程订阅 provider。内置 metacubexd 网页面板（插件启动即解压到插件私有目录，浏览器开 http://127.0.0.1:9090/ui 即可导入订阅、切节点、看连接与日志）；GeoIP / GeoSite 数据已随包内置，首启不联网下载；首次启动在 /storage/emulated/0/dsplayer/server/clash-meta/config.yaml 生成带注释模板，直接编辑该文件后到插件页停止→启动即生效。注意：本插件只提供本地代理端口，DsPlayer 本体的网络请求不会自动走它——需要在支持代理设置的 App / 浏览器里填 127.0.0.1:7890；无 root 设备不使用 TUN 全局模式（该能力需系统安装型 App）。上游 github.com/MetaCubeX/mihomo（GPL-3.0，对应源码与修改说明见包内 SOURCE-NOTICE.txt）。",
-      "version": "1.19.32",
+      "desc": "MetaCubeX/mihomo v1.19.35 代理内核（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：提供本地 HTTP/SOCKS 混合代理端口（127.0.0.1:7890）与完整 RESTful 控制接口，支持 VMess / VLESS / Shadowsocks / Trojan / Hysteria / TUIC / Snell 等协议，内置规则分流、DNS 与远程订阅 provider。内置 metacubexd 网页面板（插件启动即解压到插件私有目录，浏览器开 http://127.0.0.1:9090/ui 即可导入订阅、切节点、看连接与日志）；GeoIP / GeoSite 数据已随包内置，首启不联网下载；首次启动在 /storage/emulated/0/dsplayer/server/clash-meta/config.yaml 生成带注释模板，直接编辑该文件后到插件页停止→启动即生效。注意：本插件只提供本地代理端口，DsPlayer 本体的网络请求不会自动走它——需要在支持代理设置的 App / 浏览器里填 127.0.0.1:7890；无 root 设备不使用 TUN 全局模式（该能力需系统安装型 App）。上游 github.com/MetaCubeX/mihomo（GPL-3.0，对应源码与修改说明见包内 SOURCE-NOTICE.txt）。",
+      "version": "1.19.35",
       "type": "import",
       "category": "app",
-      "size": 19284186,
-      "url": "packages/clash-meta-1.19.32.zip",
+      "size": 19206930,
+      "url": "packages/clash-meta-1.19.35.zip",
       "icon": "icons/clash-meta.png",
       "tags": [
         "网络",
         "服务",
         "代理"
       ],
-      "md5": "f8abed45dea0077a736226050c275cc4",
-      "changelog": "首录 mihomo v1.19.32（MetaCubeX 官方 tag 源码构建，GOOS=android GOARCH=arm64 CGO_ENABLED=0 纯静态交叉编译 + -trimpath/-s -w + UPX，19.3MB）。注入单点适配补丁 dsplayer.go：①home 目录落插件私有目录（cache.db 的 bbolt 写 mmap 在 Android 11+ 的 sdcard FUSE 上会报 function not implemented，同 filebrowser 踩坑）；②配置留 sdcard 可编辑，未授权存储时自动回落私有目录；③内嵌 metacubexd 面板（gh-pages 28a9589f，MIT）启动释放到 <home>/ui；④内嵌 GeoIP/GeoSite（meta-rules-dat）避免首条 GEOIP 规则触发 GitHub 下载失败导致内核 fatal。健康检查走面板 /version（命令行强制覆盖 127.0.0.1:9090，用户换订阅不会打挂探活）。验收：雷电模拟器（x86_64 宿主进程）走完整宿主链路——插件中心导入 installed=1、binplug start 后 status=running port=9090、面板 /ui/ 返回 200、经 7890 真实转发 generate_204 返回 204、出口 IP 生效、停止后进程与端口均释放；同源 Windows 产物冒烟覆盖配置生成/面板解压/API 探活。",
+      "md5": "a30c63a45f781bc51db28183b79fb15f",
+      "changelog": "v1.19.35：同步 mihomo v1.19.35（官方 tag 源码构建，GOOS=android GOARCH=arm64 CGO_ENABLED=0 纯静态 + -trimpath/-s -w + UPX，19.2MB）；dsplayer 单点补丁（私有 home / sdcard 配置 / 内嵌 metacubexd 面板与 GeoIP+GeoSite）原样注入；同源 Windows 产物冒烟通过（配置生成 / 面板解压 / /version 200）。",
       "platforms": [
         "android"
       ],
@@ -1091,20 +1091,20 @@
       "id": "captcha-bypass",
       "name": "验证码识别服务",
       "author": "Hiram-Wong",
-      "desc": "OCR 验证码识别 HTTP 服务（上游 Hiram-Wong/captcha-bypass，Rust 重写 + onnx 本地推理）：POST /detect /ocr /rotate /slide 四类验证码接口（内置 OpenAPI 文档），模型随包内置（detect/ocr_pp/ocr_dddd/rotate），默认端口 7788（PORT 环境变量可改）。仅供 Android arm64；Windows 端用独立条目 captcha-bypass-win。包体 157.5MB 走 GitHub Release 资产分发。需本体 ≥1.0.6（bin/ 附属文件随包落位 + abis 安装期门配套）。",
-      "version": "1.1.2",
+      "desc": "OCR 验证码识别 HTTP 服务（上游 Hiram-Wong/captcha-bypass，Rust 复刻版 FoxNick/captcha-bypass-rs + onnx 本地推理）：POST /detect /ocr /rotate /slide 四类验证码接口（内置 OpenAPI 文档），模型随包内置（detect/ocr_pp/ocr_dddd/rotate），默认端口 7788（PORT 环境变量可改）。仅供 Android arm64；Windows 端用独立条目 captcha-bypass-win。包体 157.5MB 走 GitHub Release 资产分发。需本体 ≥1.0.6（bin/ 附属文件随包落位 + abis 安装期门配套）。",
+      "version": "1.1.3",
       "type": "import",
       "category": "env",
-      "size": 165187149,
-      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.2/captcha-bypass-1.1.2.zip",
+      "size": 165195530,
+      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.3/captcha-bypass-1.1.3.zip",
       "icon": "icons/captcha-bypass.png",
       "tags": [
         "OCR",
         "服务"
       ],
-      "md5": "755c8147e3662cf3e3d3678302531712",
+      "md5": "a9e3b48fb96604ff008222475208df4e",
       "minApp": "1.0.6",
-      "changelog": "v1.1.2：上游 Rust 重写 + 优化版 arm64 二进制替换（原 Bun 打包），接口/模型布局不变得益于健康检查升级为 /health；新二进制模型从可执行文件旁 models/ 读取，与既有落盘布局兼容，无需改参数。",
+      "changelog": "v1.1.3：Rust 复刻版对齐上游 1.1.3——rotate 修复（角度规范化到 [0,360)、CV 路径旋转方向取反、bestAngle/bestScore 非法值校验）；其余 1.1.3 变更（onnxruntime-web 释放并发保护、OCR 公式结果校验等）Rust 侧等价或原生不适用；模型文件与 1.1.2 相同（onnx 逐字节一致）。",
       "platforms": [
         "android"
       ],
@@ -1116,20 +1116,20 @@
       "id": "captcha-bypass-win",
       "name": "验证码识别服务（Windows）",
       "author": "hjdhnx",
-      "desc": "OCR 验证码识别 HTTP 服务（上游 Hiram-Wong/captcha-bypass，Rust 重写 + onnx 本地推理，Windows x64）：POST /detect /ocr /rotate /slide 四类验证码接口（内置 OpenAPI 文档），模型随包内置（detect/ocr_pp/ocr_dddd/rotate），默认端口 7788（PORT 环境变量可改）。供源脚本/外部工具识别验证码用。包体 157.2MB 走 GitHub Release 资产分发。需本体 ≥0.9.4（win32 平台键）。",
-      "version": "1.1.2",
+      "desc": "OCR 验证码识别 HTTP 服务（上游 Hiram-Wong/captcha-bypass，Rust 复刻版 FoxNick/captcha-bypass-rs + onnx 本地推理，Windows x64）：POST /detect /ocr /rotate /slide 四类验证码接口（内置 OpenAPI 文档），模型随包内置（detect/ocr_pp/ocr_dddd/rotate），默认端口 7788（PORT 环境变量可改）。供源脚本/外部工具识别验证码用。包体 157.2MB 走 GitHub Release 资产分发。需本体 ≥0.9.4（win32 平台键）。",
+      "version": "1.1.3",
       "type": "import",
       "category": "env",
-      "size": 164825119,
-      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.2/captcha-bypass-win-1.1.2.zip",
+      "size": 164792484,
+      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.3/captcha-bypass-win-1.1.3.zip",
       "icon": "icons/captcha-bypass.png",
       "tags": [
         "OCR",
         "服务"
       ],
-      "md5": "cb877748f9140e32b90ba4994e18015c",
+      "md5": "93a01ee24f8c0b35e1d0602daf0e054c",
       "minApp": "0.9.4",
-      "changelog": "首发 1.1.2：Windows x64 版 OCR 验证码服务（与 arm64 版同上游同版本）。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
+      "changelog": "v1.1.3：Windows x64 同步 Rust 1.1.3（与 arm64 版同源码同修复：rotate 方向/角度规范化与非法值校验）。",
       "platforms": [
         "win32"
       ]
@@ -1367,14 +1367,14 @@
       "id": "iptv-service",
       "name": "iPTV 直播源管理服务",
       "author": "akiralereal",
-      "desc": "自托管 IPTV 直播源聚合与分发服务（来源 github.com/akiralereal/iptv v5.4.1，GPL-3.0，源码与修改说明见包内 SOURCE-NOTICE.txt）。聚合 80 个抓取模块（央卫视/省市县台/咪咕/海外/广播）+ 自定义订阅，统一输出 m3u / txt / XMLTV 节目单，自带 Web 管理台与网页播放器。本版为单文件 bundle 形态（零 node_modules），图片重压（台标 18MB→3.2MB、品牌图 1.7MB→0.1MB），并裁掉上游自带的三条运营教程短片（订阅里不再有「公告」分组）。⚠️ 首次启动需抓取全部频道并生成节目单，约 1~2 分钟；此期间打开管理台会提示「正在首次抓取电视频道，请稍后刷新」（HTTP 503），抓取完成后自动恢复，不是故障。安装后自动创建「iPTV 直播源管理」服务并自启（需先装 nodejs 运行时插件）；稳定后管理台 http://127.0.0.1:1905/admin 、播放器订阅填 http://127.0.0.1:1905/interface.m3u 、节目单填 http://127.0.0.1:1905/playback.xml 。默认游客模式（咪咕 540p），管理台填免费账号可 720p。数据写入 server/node/iptv-data（覆盖更新不丢）。网页抓取类频道需自行装 puppeteer + Chromium，本包已裁剪。",
-      "version": "1.1.1",
+      "desc": "自托管 IPTV 直播源聚合与分发服务（来源 github.com/akiralereal/iptv v5.23.0，GPL-3.0，源码与修改说明见包内 SOURCE-NOTICE.txt）。聚合 80+ 抓取模块（央卫视/省市县台/咪咕/海外/广播）+ 自定义订阅，统一输出 m3u / txt / XMLTV 节目单，自带 Web 管理台与网页播放器。本版为单文件 bundle 形态（零 node_modules），图片重压（台标 18MB→3.2MB、品牌图 1.7MB→0.1MB），并裁掉上游自带的三条运营教程短片（订阅里不再有「公告」分组）。⚠️ 首次启动需抓取全部频道并生成节目单，约 1~2 分钟；此期间打开管理台会提示「正在首次抓取电视频道，请稍后刷新」（HTTP 503），抓取完成后自动恢复，不是故障。安装后自动创建「iPTV 直播源管理」服务并自启（需先装 nodejs 运行时插件）；稳定后管理台 http://127.0.0.1:1905/admin 、播放器订阅填 http://127.0.0.1:1905/interface.m3u 、节目单填 http://127.0.0.1:1905/playback.xml 。默认游客模式（咪咕 540p），管理台填免费账号可 720p。数据写入 server/node/iptv-data（覆盖更新不丢）。网页抓取类频道需自行装 puppeteer + Chromium，本包已裁剪。",
+      "version": "1.2.0",
       "type": "server",
       "category": "app",
-      "url": "packages/iptv-1.1.1.zip",
-      "size": 5743793,
-      "md5": "b25ef39901cdbfd18aff87b23ef6bf03",
-      "changelog": "v1.1.1：修正首轮抓取窗口的误导性报错。真机实测冷启动要点完「抓外部源→抓 600+ 模块频道→台标预取→EPG→生成 5.6MB 节目单」才落地 interface.txt，约 90 秒；此前该窗口内访问 Web 会看到「获取失败」+ 红色 ENOENT 堆栈，极易误判为插件损坏。现在：①文件尚未生成（ENOENT）时返回 HTTP 503 + 「正在首次抓取电视频道（约 1~2 分钟），请稍后刷新本页」+ Retry-After: 60，日志降为一行黄色提示；②真正的 IO/权限错误仍保留原红色日志与堆栈（不被安慰文案盖住）。实测：空数据目录启动 → / 返回 503 友好提示 → 抓取完成后自动 200（217KB）。其余同 1.1.0（上游 5.4.1、puppeteer 懒加载、裁公告短片、图片重压）。",
+      "url": "packages/iptv-1.2.0.zip",
+      "size": 5813973,
+      "md5": "696563c99c67e32303a03804f6c41d81",
+      "changelog": "v1.2.0：上游 5.4.1 → 5.23.0（跨 19 个 minor，新增/重写大量抓取模块、EPG 与播放器能力）。重新 bundle（esbuild 2.2MB，零 node_modules）+ 打包适配补齐：puppeteer 懒加载、公告短片裁剪、首轮抓取 503 友好提示三项补丁重放；5.23.0 新增播放器页沙箱 Worker（utils/playerPageSandboxWorker.js 随包铺放）与虎牙 remux.py / 央视频 cast 多文件等散装资源补齐白名单；台标重压 18→3.2MB；隔离冒烟通过（/admin 200、/player 200、首轮抓取后 /interface.m3u 425KB 与 /playback.xml 7.3MB 均 200）。",
       "tags": [
         "服务",
         "直播",

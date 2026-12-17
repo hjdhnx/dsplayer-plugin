@@ -19,9 +19,11 @@
 
 | id | 上游 | 取样版本 | 完整性校验 | 许可/收录性质 |
 |---|---|---|---|---|
-| `iptv-service` | [akiralereal/iptv](https://github.com/akiralereal/iptv)（自托管 IPTV 直播源聚合分发，80 个抓取模块） | **5.4.1**（上游 tag `v5.4.1` 源码直出；1.0.0 曾以用户提供的 5.3.0 第三方精简包为基线，1.1.0 起改为上游源码构建） | md5 `b25ef399…bf03`（本包入库时锁定；上游 GPL-3.0 源码即许可锚点） | **GPL-3.0-only**：随包 `LICENSE` 全文 + `SOURCE-NOTICE.txt`（修改点逐条列明：esbuild 单文件 bundle、import.meta.url 资源重定向、puppeteer 静态 import→运行时懒加载、**裁掉上游三条运营教程短片（assets/ 4.8MB，SYSTEM_CHANNELS 置空+txt 空态短路，订阅不留公告分组与 /assets/ 死链）**、dsp-start 数据外置、图片 256 色重压、**首轮抓取窗口 ENOENT→503 友好提示**、裁 scripts/Resources/logo-remote；**业务逻辑零改动**）；`server` 形态独立进程执行，与本体无代码链接；源码可得性由上游仓库 + 主仓 `tools/iptv_pack/`（补丁与打包脚本留档）满足 |
+| `iptv-service` | [akiralereal/iptv](https://github.com/akiralereal/iptv)（自托管 IPTV 直播源聚合分发，80+ 抓取模块） | **5.23.0**（上游 tag `v5.23.0` / commit `2444494` 源码直出；1.0.0 曾以用户提供的 5.3.0 第三方精简包为基线，1.1.0/1.2.0 起为上游源码构建） | md5 `696563c9…1d81`（本包入库时锁定；上游 GPL-3.0 源码即许可锚点） | **GPL-3.0-only**：随包 `LICENSE` 全文 + `SOURCE-NOTICE.txt`（修改点逐条列明：esbuild 单文件 bundle、import.meta.url 资源重定向、puppeteer 静态 import→运行时懒加载、**裁掉上游三条运营教程短片（assets/ 约 8MB，SYSTEM_CHANNELS 置空+txt 空态短路，订阅不留公告分组与 /assets/ 死链）**、dsp-start 数据外置、图片 256 色重压、**首轮抓取窗口 ENOENT→503 友好提示**、5.23.0 新增 Worker 脚本 `utils/playerPageSandboxWorker.js` 与散装 py/mjs 资源随包铺放、裁 scripts/Resources/logo-remote；**业务逻辑零改动**）；`server` 形态独立进程执行，与本体无代码链接；源码可得性由上游仓库 + 主仓 `tools/iptv_pack/`（补丁与打包脚本留档）满足 |
 
 | `lx-sync` | [XCQ0607/lxserver](https://github.com/XCQ0607/lxserver)（洛雪音乐同步服务端，上游 lyswhut/lx-music-sync-server） | **v2.2.1**（Release 资产 `lx-music-sync-server-v2.2.1-server.zip` 42.6MB；1.0.0/2.1.2 曾用旧 release 直装） | md5 `5c9c921c…61acf`（本包入库时锁定） | **Apache-2.0**：随包 `SOURCE-NOTICE.txt` 列明修改点（esbuild 单文件 bundle、入口改指 bundle、music-tag-native/sharp 原生能力换占位、裁 public/music/bin 的 23MB fpcalc、数据目录外置 DATA_PATH）；同步协议/用户体系/Web 前端逻辑零改动；构建脚本见主仓 `.agents/skills/node-service-bundler/` |
+
+| `captcha-bypass` / `captcha-bypass-win` | 上游 [Hiram-Wong/captcha-bypass](https://github.com/Hiram-Wong/captcha-bypass)（Bun/TS）；市场分发 **Rust 复刻版** [FoxNick/captcha-bypass-rs](https://github.com/FoxNick/captcha-bypass-rs)（MIT）+ 我方 1.1.3 修复移植（rotate 角度规范化/CV 旋转方向取反/非法值校验；`crates/core/src/captcha/rotate.rs`，源码改动待推 fork） | **1.1.3**（上游 tag v1.1.3；Rust 复刻基线 1.1.2 + 移植 1.1.3 rotate 修复；模型与 1.1.2 相同 onnx 逐字节一致） | android md5 `a9e3b48f…df4e` / win md5 `93a01ee2…054c`（包入库时锁定，GitHub Release 分发） | **MIT**（FoxNick/captcha-bypass-rs）；Android arm64 用 NDK r27 交叉编译 + llvm-strip，Windows x64 用 MSVC 宿主构建；模型随包 `bin/models/`；均属独立子进程 binary 服务，与本体无代码链接 |
 
 ## 系统工具与权限（2026-12-12 起）
 
