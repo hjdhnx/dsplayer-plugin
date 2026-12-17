@@ -32,6 +32,13 @@
 | `telemetrycleaner` | [Eynnzerr/TelemetryCleaner](https://github.com/Eynnzerr/TelemetryCleaner)（基于 Shizuku 免 Root 清除国行运营商 SystemHelper/RegService 等预置遥测组件，7.9k 星） | **v1.6**（2026-11-26 Release，当时最新；versionCode 9，包名 `com.eynnzerr.telemetrycleaner`，minSdk 29 / targetSdk 37） | sha256 `4f75a604…3ebe1b`（与上游 Release 资产 digest 一致）；md5 `8cf30721…48285` | **MIT**，明确允许再分发；**原样收录官方 Release 资产，零改动零重编译**（Kotlin/Compose 独立 App，与 DsPlayer 无代码耦合）。⚠️ 核心能力依赖 Shizuku（本表另一条目）或 Root，未装时只能浏览组件清单；受 ROM 保护的组件另需 Dhizuku 增强通道。图标从 APK adaptive icon 矢量（前景 `res/Qr.xml` + 背景 `#ff0d4538`）光栅化合成 192×192 |
 | `shizuku` | [RikkaApps/Shizuku](https://github.com/RikkaApps/Shizuku)（免 Root 的 ADB 特权代理，36.2k 星；社区事实标准，Dhizuku/炼妖壶/各类系统工具的共同前置） | **v13.6.0**（2025-05-25 Release；versionCode 1086，versionName `13.6.0.r1086.2650830c`，包名 `moe.shizuku.privileged.api`，minSdk 24 / targetSdk 36） | sha256 `6e273ab0…7b790f`（上游 Release 资产**未提供 digest**，本仓入库时锁定为首个校验锚点）；md5 `2b891fca…ee1c` | **Apache-2.0**，明确允许再分发；**原样收录官方 Release 资产，零改动**。收录用途 = 给「遥测清理」等系统包管理类工具一次装齐前置依赖；与 DsPlayer 本体零耦合，装了不用也无副作用。图标提取自 APK `mipmap` 家族 xxxhdpi legacy 位图（192×192） |
 
+## 应用与工具（2026-12-18 起）
+
+| id | 上游 | 取样版本 | 完整性校验 | 许可/收录性质 |
+|---|---|---|---|---|
+| `idroid` | [tiann/iDroid](https://github.com/tiann/iDroid)（在 Android 上原生运行未修改的 iOS 系统，15.4k 星） | **v0.10**（2026-12-17 Latest Release，当时最新；versionCode 961，包名 `dev.idroid.panel`，minSdk 26 / targetSdk 37，仅 arm64-v8a） | sha256 `fe09ed67…598c`（与上游 Release 资产 digest 一致）；md5 `1047de58…c1a5` | **GPL-3.0**，明确允许再分发；**原样收录官方 Release 资产，零改动**。应用本身不含 Apple 软件（首次启动从 Apple 服务器下载固件）；图标由仓库 `assets/idroid-logo.svg`（tools/gen_logo.py 生成）光栅化 192×192 |
+| `dsh-go` | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-go)（DeepSeek Harness 移动端/桌面端社区客户端，61.5k 星） | **v2.1.0**（2026-12-17 Latest Release，当时最新；versionCode 12171406，包名 `io.github.ccch1mneyyy.dsh_app`，minSdk 26 / targetSdk 28，仅 arm64-v8a） | sha256 `a816d466…b188`（与上游 Release 资产 digest 一致）；md5 `ed019930…7431` | **AGPL-3.0**，明确允许再分发；**原样收录官方 Release 资产，零改动**（仅取 Android arm64 APK）；包体 275MB 走本仓 GitHub Release 分发；图标取自仓库 iOS AppIcon-1024.png 缩放 192×192 |
+
 ## 维护约定
 
 - **版本取舍原则**：上游活跃线优先——stable 线已停更时取 continuous/nightly 滚动线的最新构建（JL-Mod 实例），仓内留存的是**固定快照**（md5/sha256 锁定）；上游滚动 tag 更新后本仓文件不自动跟，追新版需重新拉取入库并更新本表。

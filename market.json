@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-18T01:10:00+08:00",
+  "updatedAt": "2026-12-18T08:00:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1443,6 +1443,56 @@
       ],
       "platforms": [
         "android"
+      ]
+    },
+    {
+      "id": "idroid",
+      "name": "iDroid（Android 上跑 iOS）",
+      "author": "tiann",
+      "desc": "在 Android 上原生运行未修改的 iOS 系统（独立桌面应用，GPL-3.0 开源）：无需 Root、无需刷机、无 CPU 模拟——内置 ikernel 替代 XNU 内核，直接在手机 arm64 CPU 上运行 iOS 代码；Metal 经 Vulkan 硬件加速（最高 120FPS），支持全屏触摸/手势/音量键/声音、网络访问、安装未加密 .ipa 应用（分享或「Install in iOS」打开）。⚠️ 开发中（WIP），设备 GPU 不受支持时不会启动（可在引导页底部选择 CPU 渲染，较慢）；应用本身不含 Apple 软件，首次启动从 Apple 服务器下载固件到本机（需联网）。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。需 Android 8+；仅 arm64-v8a；包体 30.5MB 走 packages/ 常规分发。",
+      "version": "0.10",
+      "type": "apk",
+      "category": "app",
+      "pkg": "dev.idroid.panel",
+      "size": 30525061,
+      "url": "packages/idroid-0.10.apk",
+      "icon": "icons/idroid.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "1047de58c6d98f1f999618cbfb3dc1a5",
+      "changelog": "首录：iDroid 0.10（versionCode 961，包名 dev.idroid.panel，上游 tiann/iDroid，GPL-3.0 允许再分发、源码见上游仓库）。仅 arm64-v8a，minSdk 26（Android 8+）/ targetSdk 37；包体 30.5MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（fe09ed67…598c）。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    {
+      "id": "dsh-go",
+      "name": "DSH Go（DeepSeek Harness 客户端）",
+      "author": "ccch1mneyyy",
+      "desc": "DeepSeek Harness 的移动端社区客户端（独立桌面应用，AGPL-3.0 开源）：手机本机运行 DSH，也能远程遥控你的电脑；支持 DSH / Claude Code / Codex / Antigravity / Gemini CLI / OpenCode / Qwen Code / Goose / Pi 及自定义 ACP 智能体；模型通道统一配置 API Key 或经 SSH 连接远机。2.1.0 新增 Agent Hive 蜂巢/蜂群多 Agent 协同（同机/跨手机与多台电脑协作、任务板/独立思考/权限与审批队列）与 Windows 桌面端。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。需 Android 8+；仅 arm64-v8a；包体 275MB 走 GitHub Release 资产分发。",
+      "version": "2.1.0",
+      "type": "apk",
+      "category": "app",
+      "pkg": "io.github.ccch1mneyyy.dsh_app",
+      "size": 288475392,
+      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/dsh-go-2.1.0/dsh-go-2.1.0-arm64.apk",
+      "icon": "icons/dsh-go.png",
+      "tags": [
+        "AI",
+        "应用"
+      ],
+      "md5": "ed019930ca9dcb01e4693d5a115b7431",
+      "changelog": "首录：DSH Go 2.1.0（versionCode 12171406，包名 io.github.ccch1mneyyy.dsh_app，上游 ccch1mneyyy/dsh-Go，AGPL-3.0 允许再分发、源码见上游仓库）。仅 arm64-v8a，minSdk 26（Android 8+）/ targetSdk 28；原样收录官方 Release 资产（sha256 a816d466…b188 与上游 digest 一致）；包体 275MB（低于 Release 上限）走 Release 资产分发。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
       ]
     }
   ]

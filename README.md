@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（62 个条目 = 环境 30 + 应用 32）
+## 当前收录（64 个条目 = 环境 30 + 应用 34）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用（面向完整使用场景：整合包、直播源包、服务包）。市场内按类别过滤，默认展示「环境」。
 
@@ -83,6 +83,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | J2ME 经典游戏合集 | `j2me-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/j2me/，18 款经典诺基亚时代游戏，配 J2ME Loader/JL-Mod 游玩，已剔非游戏工具、乱码名按 manifest 修复，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/j2me-games-1.0.0.zip` |
 | Shizuku（免 Root 特权代理） | `shizuku` | 13.6.0.r1086.2650830c | **apk**（系统安装；免 Root 的 ADB 特权代理，把 shell(UID 2000) 级系统 API 授权给其它应用，是「遥测清理」等系统包管理类工具的前置依赖；上游 RikkaApps/Shizuku Apache-2.0 允许再分发；minSdk 24；platforms=android，abis=全四 ABI） | `packages/shizuku-13.6.0.apk` |
 | 遥测清理（TelemetryCleaner） | `telemetrycleaner` | 1.6 | **apk**（系统安装；检测并卸载国行固件预置的运营商遥测/自注册组件，14 个包名清单覆盖小米/OPPO/一加/realme/vivo/华为/荣耀/魅族/红魔，支持多空间权限查看与批量卸载恢复、周期自动清理；上游 Eynnzerr/TelemetryCleaner MIT 允许再分发；**核心能力依赖 Shizuku 或 Root，未装只能浏览清单**；minSdk 29；platforms=android，abis=全四 ABI） | `packages/telemetrycleaner-1.6.apk` |
+| iDroid（Android 上跑 iOS） | `idroid` | 0.10 | **apk**（系统安装；独立应用，GPL-3.0 允许再分发；无需 Root/无 CPU 模拟，内置 ikernel 原生运行未修改 iOS；启动后从 Apple 服务器下载 iOS 固件；GPU 不受支持时引导页可选 CPU 渲染；platforms=android，abis=arm64-v8a，minSdk 26） | `packages/idroid-0.10.apk` |
+| DSH Go（DeepSeek Harness 客户端） | `dsh-go` | 2.1.0 | **apk**（系统安装；独立应用，AGPL-3.0 允许再分发；手机本机运行 DSH + 远程遥控电脑 + Agent Hive 多 Agent 协同；platforms=android，abis=arm64-v8a，minSdk 26）**大体积走 GitHub Release 分发** | `dsh-go-2.1.0-arm64.apk`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/dsh-go-2.1.0/dsh-go-2.1.0-arm64.apk)） |
 
 ### 引擎类条目版本要点
 
