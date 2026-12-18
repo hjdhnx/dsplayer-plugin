@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（69 个条目 = 环境 34 + 资源 19 + 应用 16）
+## 当前收录（71 个条目 = 环境 36 + 资源 19 + 应用 16）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用。**2026-12-18 应用拆「资源/应用」**：`category` 保持 `env`/`app` 两值不变（**旧版 DsPlayer 只认 category，资源类条目仍归「应用」可见，不会漏条**）；`category=app` 的条目用 `subCategory` 细分：`resource`=资源（服务/源码/资源包等与 DsPlayer 强相关、要走 dsplayer 目录或服务链路）；`app`=应用（独立第三方 APK，与 DsPlayer 无直接耦合，按推荐安装）。市场内按类别过滤（全类别/环境/资源/应用），默认展示「环境」。
 
@@ -35,8 +35,10 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | IJK 播放内核（32 位设备） | `ijk-arm32` | 1.1.2 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，与主线同版本，minApp 1.1.10；无 bv2C 软解） | `packages/ijk-arm32-1.1.2.apk` |
 | ~~IJK 播放内核（1.1.1 回滚备用）~~ | `ijk-legacy` | 1.1.1 | **apk**（系统安装；platforms=android）**已下架**（`delisted: true`——仅作 1.1.2 异常时的回滚备用，不对外展示；原包原路径保留） | `packages/ijk-1.1.1.apk` |
 | ~~IJK 播放内核（32 位设备，1.1.1 回滚备用）~~ | `ijk-arm32-legacy` | 1.1.1 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，minApp 1.1.10）**已下架**（`delisted: true`——仅作回滚备用，不对外展示；原包原路径保留） | `packages/ijk-arm32-1.1.1.apk` |
-| FS 播放内核 | `fs` | 1.0.2 | **apk**（桥接式必须系统安装；platforms=android；FSPlayer 1.1.5，IJK 派生，4K/HDR/ASS/bv2C；需本体 1.3.7+） | `packages/fs-1.0.2.apk` |
-| FS 播放内核（32 位设备） | `fs-arm32` | 1.0.2 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，minApp 1.3.7；无 bv2C 软解） | `packages/fs-arm32-1.0.2.apk` |
+| FS 播放内核 | `fs` | 1.0.3 | **apk**（桥接式必须系统安装；platforms=android；FSPlayer 1.1.5，4K/HDR/ASS/bv2C；需本体 1.3.7+ 且含 Surface 尺寸握手，旧宿主沿用旧路径不解决纯色） | `packages/fs-1.0.3.apk` |
+| FS 播放内核（32 位设备） | `fs-arm32` | 1.0.3 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，minApp 1.3.7；需含 Surface 尺寸握手的新宿主；无 bv2C 软解） | `packages/fs-arm32-1.0.3.apk` |
+| ~~FS 播放内核（1.0.2 回滚备用）~~ | `fs-legacy` | 1.0.2 | **apk**（系统安装；platforms=android）**已下架**（`delisted: true`——仅供回滚，原包原路径原字节保留；不解决纯色问题） | `packages/fs-1.0.2.apk` |
+| ~~FS 播放内核（32 位设备，1.0.2 回滚备用）~~ | `fs-arm32-legacy` | 1.0.2 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，minApp 1.3.7）**已下架**（`delisted: true`——仅供回滚，原包原路径原字节保留；不解决纯色问题） | `packages/fs-arm32-1.0.2.apk` |
 | FFmpeg 软解 | `ffmpeg` | 1.0.2 | **apk**（系统安装；需本体 v0.6.2+；platforms=android） | `packages/ffmpeg-1.0.2.apk` |
 | ByteVC2 软解 | `bytevc2` | 1.0.1 | **apk**（系统安装；仅 arm64；platforms=android） | `packages/bytevc2-1.0.1.apk` |
 | QJS 爬虫引擎（dr2 + dr3 源） | `qjs` | 1.0.7 | import（platforms=android） | `packages/qjs-1.0.7.apk` |
@@ -115,6 +117,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | `qjs-arm32` | 1.0.7 | 1.0.7 首次与主线同版本号（此前 1.0.0 为独立线首版）：so 取 qjs_ultra CI build-20261202-b56f358 的 armeabi-v7a 产物，与 64 位包同源同功能——补齐 cheerio.load() 的 .text()（R21）+ 1.0.6 线的 timer 回调互锁 / cheerio 链式 UAF 修复；ABI 67 导出逐条对齐，包内只含 v7a so。此前 1.0.0 首发（arm32 架构补位包，MARKET-ABI-ADAPT-DESIGN §七）：so 取 qjs_ultra CI build-20261010-e2cfa2d 的 armeabi-v7a 产物（sha256 67e520f2…，含 qjs 1.0.5 的 qjs_update_stack_top 与随后的后台泵栈基线刷新）。宿主侧配套（DsPlayer 0.9.10 重发版 build 93+）：qjs 值编组的 NaN-boxing 位宽兼容（32 位下 JSValue 压成单 uint64：int/bool 取低 32 位、float64 走 C API 还原、exception 槽位按位宽分支）+ so 提取按宿主进程 ABI。64 位设备请用 `qjs` |
 | `bundle` | 1.1.0 | **⚠️ 已下架**（`delisted: true`，包内子插件版本落后单包，详见上方条目表与 `delistedNote`）。最后版本要点：移除 fjs 子插件（drpy3 并入 qjs 1.0.2），全家桶现为 MPV/Python/QJS/Agent 四插件；此前 1.0.9 agent 1.0.0→1.1.0（NextChat v2.15.8 + injectCompat） |
 | `ijk` | 1.1.2 | 1.1.2 修复无缝换集预载实例默认字幕未关闭，避免换集后与外挂双显；仍可手动选轨。原 1.1.1 双 ABI 包经 `ijk-legacy` / `ijk-arm32-legacy` 下架条目保留，仅作回滚备用。1.1.0 无缝换集（2026-11-23）——IKernelBridge 接口增 prepareNext/commitPrepared/releasePrepared（只增不改）：备用 IjkMediaPlayer + 备用 Surface 静音预热首帧后暂停，commit 与主实例对调，刷剧上下滑换集不再重建解码器（无黑窗/无转圈）。兼容：旧宿主不调新方法零影响；旧插件无新方法时新宿主反射探测自动降级。无缝能力需本体 1.2.2+。1.0.0 首版（DexClassLoader 桥接，CarGuo 修正版 ijkplayer，HTTPS/16K page size）真机播放/切集/连播/三内核切换全通；1.0.1 修 UA 透传——IJK n4.3 的 headers 字典不生效到 HTTP 请求头（部分 CDN/防盗链源拒默认 UA 报 400），UA 改走 user_agent 协议级 option 直达；1.0.2 桥 options 透传 FORMAT 类 setOption + protocol_whitelist 注入放行 rtmp/rtmps/rtsp/srt（rtmp 直播频道此前 Protocol not on whitelist 黑屏）；1.0.3 双修——①硬解恒软解根修：mediacodec-default_name 判定链首项显式设置 + mediacodec 系 PLAYER/CODEC 双字典写（720p 软解 CPU 102%→64% 真机实测）；②工程 jniLibs 自编 bytevc2 版 libijkffmpeg.so 覆盖 AAR 同名（pickFirst）+ libbyteVC2dec 0.9.7.1 随包，openssl 静态内嵌直连原始链接，真机播 bv2C 测试片出帧正常（VideoCodec: avcodec, bytevc2）；1.0.4 新增解码器实况上报——桥在 prepared 与首帧解码时点读 IjkMediaInfo 发 decoder 事件，宿主三点面板「解码方式」显示硬解/软解实况（三内核对齐，需配合新宿主包）；1.0.5 修 1.0.4 硬解实况误显示（mVideoDecoder 硬解值 "MediaCodec" 大小写判等归一 + 首帧渲染时点复核，宿主侧同步修复）。**必须 APK 直装**（files zip 导入会丢 dex 致本体探测失效） |
+| `fs` / `fs-arm32` | 1.0.3 | Surface 尺寸握手修复纯色画面：视频尺寸确定并重绑 Surface 确认后起播，无缝预载等真实首帧就绪，过期回调隔离。**必须配套包含该握手的新宿主**（仍需本体 1.3.7+，不下调原兼容要求）；旧宿主沿用旧起播路径，不能仅靠升级插件解决纯色。FSPlayer 仍为 1.1.5，全部 so 与 1.0.2 逐字节相同（arm64 有 bv2C，arm32 无）。原 1.0.2 双包通过 `fs-legacy` / `fs-arm32-legacy` 下架条目保留原路径原字节，仅供回滚，不是纯色修复方案 |
 | `ffmpeg` | 1.0.2 | 1.0.2 修复软解画面纯色闪烁（Flutter SurfaceProducer 尺寸协商，需搭配最新本体）；1.0.1 补载 NDK C++ 运行时 libc++_shared.so（真机实锤：FongMi 编的 libavcodec 等动态依赖它，缺失时 dlopen 直接失败）；1.0.0 首版——FongMi/media fork（release-1.11.0-fongmi）编出的 decoder_ffmpeg so 载体：音频软解（AC3/EAC3/DTS 全家/TrueHD/Atmos 等）+ 视频软解（H.264/H.265/AV1/VP9/MPEG-4/AVS2/AVS3，Dolby Vision 基础层映射），为 Exo 内核补第三层解码兜底（硬解不支持自动回落，硬解可用时零开销）。**需本体 v0.6.2+**（media3 切 fork 版 + FfmpegDecoderLoader 加载链），**必须 APK 直装** |
 | `bytevc2` | 1.0.0 | 1.0.0 首版——B 站 ByteVC2（bv2C 私有 HEVC 变种）视频软解载体：bv2C 封装嗅探 Extractor（ftyp+前 1MB 含 bv2C）+ ByteVc2RenderersFactory（软解 renderer 插 MediaCodec 前，GL YUV 出帧）+ libbyteVC2dec 0.9.7.1（字节系私有解码库，**非开源，分发风险自负**）。MediaCodec 不识别该编码，装后播 B 站 bv2C 直链自动软解兜底，其余内容零影响。1.0.1 整合上游 Java 层双修复（fork 源码随**宿主包**生效，本包为配套版本元数据、so 经真机定责维持原版——同宿主同场景新 so 黑屏/旧 so 出帧变量隔离，后续上游重出 so 须先过同款定责）：①快速切集/切清晰度崩溃根修（decode/flush/release 串行化 + flush 后等关键帧重建参考基线，mc_dec reference index abort）；②画面缩小居中四周黑边根修（GL viewport 改用 EGL surface 实际尺寸）。**仅 arm64**；**必须 APK 直装**（so 载体与 ffmpeg 同形态，宿主 ByteVc2DecoderLoader 跨包 System.load） |
 
