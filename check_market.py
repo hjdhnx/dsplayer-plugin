@@ -37,7 +37,30 @@ VALID_PLATFORMS = {'android', 'win32', 'ios'}  # 预留 linux：加入词表时�
 # abis 词表（MARKET-ABI-ADAPT-DESIGN §六）：缺省（未声明）= ['arm64-v8a']；
 # 显式空数组 = 不限（纯资源形态）；多值允许（mpv 的 x86_64 模拟器例外）
 VALID_ABIS = {'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'}
+VALID_CATEGORIES = {'env', 'app'}
+# subCategory 词表（仅 category=app 生效）：resource=资源 / app=独立第三方应用
+VALID_SUB_CATEGORIES = {'resource', 'app'}
 REQUIRED_FIELDS = ('id', 'name', 'version', 'url')
+
+
+def category_of(e):
+    """条目类别（缺省/空值归 env）。"""
+    return str(e.get('category', 'env') or 'env')
+
+
+def section_of(e):
+    """条目所属 README 分节：env / resource / app（app 缺 subCategory 回落 app）。"""
+    if category_of(e) != 'app':
+        return 'env'
+    return 'resource' if e.get('subCategory') == 'resource' else 'app'
+
+
+def category_counts(plugins):
+    """三类计数（env/resource/app），用于 README 计数行对账。"""
+    counts = {'env': 0, 'resource': 0, 'app': 0}
+    for e in plugins:
+        counts[section_of(e)] += 1
+    return counts
 
 
 class Report:
@@ -241,14 +264,13 @@ def main():
     m = re.search(r'当前收录（(\d+) 个条目 = 环境 (\d+) \+ 资源 (\d+) \+ 应用 (\d+)）', readme_text)
     if m:
         total, env_n, res_n, app_n = map(int, m.groups())
-        real_env = sum(1 for e in plugins if e.get('category', 'env') != 'app')
-        real_res = sum(1 for e in plugins
-                       if e.get('category') == 'app' and e.get('subCategory') == 'resource')
-        real_app = sum(1 for e in plugins
-                       if e.get('category') == 'app' and e.get('subCategory') == 'app')
-        if (total, env_n, res_n, app_n) != (len(plugins), real_env, real_res, real_app):
+        counts = category_counts(plugins)
+        if (total, env_n, res_n, app_n) != (
+            len(plugins), counts['env'], counts['resource'], counts['app']
+        ):
             lines.append(f'README 计数行 {total} = 环境 {env_n} + 资源 {res_n} + 应用 {app_n} '
-                         f'!= 实际 {len(plugins)} = 环境 {real_env} + 资源 {real_res} + 应用 {real_app}')
+                         f'!= 实际 {len(plugins)} = 环境 {counts["env"]} + '
+                         f'资源 {counts["resource"]} + 应用 {counts["app"]}')
             ok = False
     elif '当前收录' in readme_text:
         lines.append('README 计数行格式不符（期望「当前收录（N 个条目 = 环境 X + 资源 R + 应用 A）」）')
@@ -277,8 +299,7 @@ def main():
         if rpkg != url_base:
             lines.append(f'#{rid}：包名不符 README={rpkg} market.json={url_base}')
             ok = False
-        expect_section = ('env' if e.get('category', 'env') != 'app'
-                          else ('resource' if e.get('subCategory') == 'resource' else 'app'))
+        expect_section = section_of(e)
         if section != expect_section:
             lines.append(f'#{rid}：README 分节不符 所在={section} 期望={expect_section}'
                          f'（category={e.get("category")} subCategory={e.get("subCategory")}）')
@@ -318,23 +339,21 @@ def main():
     lines, ok = [], True
     for e in plugins:
         eid = str(e['id'])
-        cat = str(e.get('category', 'env') or 'env')
-        if cat not in ('env', 'app'):
+        cat = category_of(e)
+        if cat not in VALID_CATEGORIES:
             lines.append(f'#{eid}：category={cat!r} 非法（只许 env/app，缺省归 env）')
             ok = False
             continue
         sub = e.get('subCategory')
-        if cat == 'env':
-            if sub is not None:
-                lines.append(f'#{eid}：env 条目不得声明 subCategory')
-                ok = False
-        else:
-            if sub not in ('resource', 'app'):
-                lines.append(f'#{eid}：app 条目 subCategory={sub!r} 非法'
-                             f'（只许 resource/app，resource=资源，app=独立应用）')
-                ok = False
+        if cat == 'env' and sub is not None:
+            lines.append(f'#{eid}：env 条目不得声明 subCategory')
+            ok = False
+        elif cat == 'app' and sub not in VALID_SUB_CATEGORIES:
+            lines.append(f'#{eid}：app 条目 subCategory={sub!r} 非法'
+                         f'（只许 resource/app，resource=资源，app=独立应用）')
+            ok = False
     rpt.check('9. category/subCategory 词法（category 恒 env/app；app 必标 resource/app）', ok,
-              lines or [f'category 两值不变'])
+              lines or ['category 两值不变'])
 
     # ---- 总结 ----
     print(f'\n== 总结：{len(plugins)} 条目 · {len(local_urls)} 本地包 · '
