@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-18T09:30:00+08:00",
+  "updatedAt": "2026-12-18T20:51:46+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -364,6 +364,50 @@
       "name": "IJK 播放内核",
       "author": "hjdhnx",
       "desc": "IJKPlayer 播放内核插件（CarGuo 修正版 ijkplayer，FFmpeg 全协议 + MediaCodec 硬解 + HTTPS/16K page size + bytevc2 私有编码软解）。安装后在设置「播放器内核」或播放器底栏切换 IJK；与 Exo/MPV 三内核任切。v1.1.0 起支持刷剧无缝切集（双播放器预载，需 DsPlayer 1.2.1+）。桥接式插件（必须 APK 安装，不支持 zip 导入）。",
+      "version": "1.1.2",
+      "type": "apk",
+      "size": 4234008,
+      "url": "packages/ijk-1.1.2.apk",
+      "icon": "icons/ijk.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "e0b1ddc74fe4b6f357201c1c71fe3d68",
+      "category": "env",
+      "changelog": "v1.1.2：修复无缝换集预载实例未默认关闭内嵌字幕的问题，避免换集后与外挂字幕双显；仍可手动选择内嵌字幕轨。v1.1.1：内嵌字幕轨——轨道枚举/切换（getTracks/selectTrack，旧宿主自动跳过）+ 内嵌字幕 cue 直通（timedText 事件 → Dart 自绘层）；起播默认关闭内嵌字幕（防与外挂双显）。v1.1.0：无缝换集（双实例预载首帧后对调）。需 DsPlayer 1.2.2+。",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "ijk-arm32",
+      "name": "IJK 播放内核（32 位设备）",
+      "author": "hjdhnx",
+      "desc": "IJKPlayer 播放内核的 32 位（armeabi-v7a）构建（CarGuo 修正版，FFmpeg 全协议 + MediaCodec 硬解）。安装后在设置「播放器内核」或播放器底栏切换 IJK；与 Exo/MPV 三内核任切。v1.1.0 起支持刷剧无缝切集（代码与 64 位线同源同能力，需 DsPlayer 1.2.2+）。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「IJK 播放内核」。不含 bv2C 软解（32 位无该解码库）。",
+      "version": "1.1.2",
+      "type": "apk",
+      "size": 4103622,
+      "url": "packages/ijk-arm32-1.1.2.apk",
+      "icon": "icons/ijk.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "2023b2656ab1d76e0e81b247bfe65bc4",
+      "category": "env",
+      "changelog": "v1.1.2：修复无缝换集预载实例未默认关闭内嵌字幕的问题（同主线），避免换集后与外挂字幕双显；仍可手动选择内嵌字幕轨。v1.1.1：内嵌字幕轨（同主线）；32 位补位包无 bv2C 软解。v1.1.0：无缝换集。需 DsPlayer 1.2.2+。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.1.10",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "ijk-legacy",
+      "name": "IJK 播放内核（1.1.1 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "IJK 播放内核 1.1.1 回滚备用包，仅在 1.1.2 出问题时供临时回退，不在市场展示。保留原 arm64 安装包，正常请使用 ijk 条目。",
       "version": "1.1.1",
       "type": "apk",
       "size": 4233984,
@@ -377,13 +421,15 @@
       "changelog": "v1.1.1：内嵌字幕轨——轨道枚举/切换（getTracks/selectTrack，旧宿主自动跳过）+ 内嵌字幕 cue 直通（timedText 事件 → Dart 自绘层）；起播默认关闭内嵌字幕（防与外挂双显）。v1.1.0：无缝换集（双实例预载首帧后对调）。需 DsPlayer 1.2.2+。",
       "platforms": [
         "android"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.1.1 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 ijk 1.1.2；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
     },
     {
-      "id": "ijk-arm32",
-      "name": "IJK 播放内核（32 位设备）",
+      "id": "ijk-arm32-legacy",
+      "name": "IJK 播放内核（32 位设备，1.1.1 回滚备用）",
       "author": "hjdhnx",
-      "desc": "IJKPlayer 播放内核的 32 位（armeabi-v7a）构建（CarGuo 修正版，FFmpeg 全协议 + MediaCodec 硬解）。安装后在设置「播放器内核」或播放器底栏切换 IJK；与 Exo/MPV 三内核任切。v1.1.0 起支持刷剧无缝切集（代码与 64 位线同源同能力，需 DsPlayer 1.2.2+）。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「IJK 播放内核」。不含 bv2C 软解（32 位无该解码库）。",
+      "desc": "IJK 播放内核 1.1.1 的 32 位（armeabi-v7a）回滚备用包，仅在 1.1.2 出问题时供临时回退，不在市场展示。保留原安装包，无 bv2C 软解，正常请使用 ijk-arm32 条目。",
       "version": "1.1.1",
       "type": "apk",
       "size": 4103594,
@@ -401,7 +447,9 @@
       "minApp": "1.1.10",
       "platforms": [
         "android"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.1.1 armeabi-v7a 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 ijk-arm32 1.1.2；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
     },
     {
       "id": "fs",
