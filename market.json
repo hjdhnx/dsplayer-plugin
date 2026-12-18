@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-18T08:00:00+08:00",
+  "updatedAt": "2026-12-18T08:10:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1488,6 +1488,32 @@
       ],
       "md5": "ed019930ca9dcb01e4693d5a115b7431",
       "changelog": "首录：DSH Go 2.1.0（versionCode 12171406，包名 io.github.ccch1mneyyy.dsh_app，上游 ccch1mneyyy/dsh-Go，AGPL-3.0 允许再分发、源码见上游仓库）。仅 arm64-v8a，minSdk 26（Android 8+）/ targetSdk 28；原样收录官方 Release 资产（sha256 a816d466…b188 与上游 digest 一致）；包体 275MB（低于 Release 上限）走 Release 资产分发。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    {
+      "id": "twoyi",
+      "name": "两仪 TWIN（Android 分身手机）",
+      "author": "twoyi",
+      "desc": "在 Android 手机里再开一部独立「分身手机」（虚拟 Android 容器）：约 1 分钟、4GB 空间创建，应用/账号与主手机隔离，可装应用、登录账号或从本机导入应用。新版 TWIN 加入 AI 分身代理——填入任一模型服务商 API Key（需支持工具调用）后，一句话让分身在自己的手机里打开应用、点按、输入、跑完流程；危险操作先询问，可随时点「我来」接手，任务以画中画跟随不占前台；Android 14+ 且已 ROOT 或在用 Shizuku 时还可切到后台屏，让分身操作本机已有 App。公测版免费下载，64 位 Android 8.1+（仅 arm64-v8a），需联网并自备 API Key。本条目直接指向官网直链（不搬运本仓）；包体 221MB。",
+      "version": "0.7.5-11131322",
+      "type": "apk",
+      "category": "app",
+      "pkg": "io.twoyi",
+      "size": 221241766,
+      "url": "https://dl.twoyi.ai/twoyi_0.7.5-11131322.apk",
+      "icon": "icons/twoyi.png",
+      "tags": [
+        "工具",
+        "AI",
+        "应用"
+      ],
+      "md5": "24b263d79f33d5a51766c967fbcf9eef",
+      "changelog": "首录：两仪 Twoyi Android 0.7.5-11131322（versionCode 10375，包名 io.twoyi，官网 twoyi.ai 下载页 302 → dl.twoyi.ai 直链，不搬运本仓 Release）。仅 arm64-v8a，minSdk 27（Android 8.1+）/ targetSdk 36；包体 221MB；md5/sha256 入库时锁定（sha256 86ed3afa…f4e）。公测版；AI 功能需自备支持工具调用的模型 API Key。",
       "platforms": [
         "android"
       ],

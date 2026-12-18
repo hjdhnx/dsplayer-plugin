@@ -38,6 +38,7 @@
 |---|---|---|---|---|
 | `idroid` | [tiann/iDroid](https://github.com/tiann/iDroid)（在 Android 上原生运行未修改的 iOS 系统，15.4k 星） | **v0.10**（2026-12-17 Latest Release，当时最新；versionCode 961，包名 `dev.idroid.panel`，minSdk 26 / targetSdk 37，仅 arm64-v8a） | sha256 `fe09ed67…598c`（与上游 Release 资产 digest 一致）；md5 `1047de58…c1a5` | **GPL-3.0**，明确允许再分发；**原样收录官方 Release 资产，零改动**。应用本身不含 Apple 软件（首次启动从 Apple 服务器下载固件）；图标由仓库 `assets/idroid-logo.svg`（tools/gen_logo.py 生成）光栅化 192×192 |
 | `dsh-go` | [ccch1mneyyy/dsh-Go](https://github.com/ccch1mneyyy/dsh-go)（DeepSeek Harness 移动端/桌面端社区客户端，61.5k 星） | **v2.1.0**（2026-12-17 Latest Release，当时最新；versionCode 12171406，包名 `io.github.ccch1mneyyy.dsh_app`，minSdk 26 / targetSdk 28，仅 arm64-v8a） | sha256 `a816d466…b188`（与上游 Release 资产 digest 一致）；md5 `ed019930…7431` | **AGPL-3.0**，明确允许再分发；**原样收录官方 Release 资产，零改动**（仅取 Android arm64 APK）；包体 275MB 走本仓 GitHub Release 分发；图标取自仓库 iOS AppIcon-1024.png 缩放 192×192 |
+| `twoyi` | 官网 [twoyi.app/android](https://twoyi.app/android/) → [twoyi.ai/download](https://twoyi.ai/download)（两仪 TWIN，Android 虚拟分身手机 + AI 分身代理；历史开源仓 [twoyi/twoyi](https://github.com/twoyi/twoyi) MPL-2.0，0.5.4 为旧版） | **0.7.5-11131322**（2026-12-18 从官网下载页获取，302 → `dl.twoyi.ai/twoyi_0.7.5-11131322.apk`；versionCode 10375，包名 `io.twoyi`，minSdk 27 / targetSdk 36，仅 arm64-v8a） | sha256 `86ed3afa…f4e`（官网未提供 digest，本仓入库时锁定）；md5 `24b263d7…9eef` | **官网直链分发，APK 不搬运进本仓/release**（market.json url 直接指向官方 CDN 直链，客户端下载后按 md5 校验）；公测版免费下载，许可随官网/应用说明；图标取自 APK `res/o-.png`（192×192） |
 
 ## 维护约定
 
