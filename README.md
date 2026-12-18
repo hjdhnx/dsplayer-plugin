@@ -31,8 +31,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | MPV 播放内核（32 位设备） | `mpv-arm32` | 1.0.0 | import（platforms=android；abis=armeabi-v7a，独立版本线，minApp 1.1.10；无 DASH/bv2C） | `packages/mpv-arm32-1.0.0.apk` |
 | MPV 播放内核（Windows） | `mpv-win` | 1.0.0 | import（zip；platforms=win32，minApp 0.9.5） | `packages/mpv-win-1.0.0.zip` |
 
-| IJK 播放内核 | `ijk` | 1.1.0 | **apk**（桥接式必须系统安装；platforms=android；无缝换集需本体 1.2.2+，旧宿主自动降级） | `packages/ijk-1.1.0.apk` |
-| IJK 播放内核（32 位设备） | `ijk-arm32` | 1.1.0 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，1.1.0 起与主线同版本，minApp 1.1.10；无 bv2C 软解） | `packages/ijk-arm32-1.1.0.apk` |
+| IJK 播放内核 | `ijk` | 1.1.1 | **apk**（桥接式必须系统安装；platforms=android；无缝换集/内嵌字幕需本体 1.2.2+，旧宿主自动降级） | `packages/ijk-1.1.1.apk` |
+| IJK 播放内核（32 位设备） | `ijk-arm32` | 1.1.1 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，1.1.0 起与主线同版本，minApp 1.1.10；无 bv2C 软解） | `packages/ijk-arm32-1.1.1.apk` |
 | FS 播放内核 | `fs` | 1.0.1 | **apk**（桥接式必须系统安装；platforms=android；FSPlayer 1.1.4，IJK 派生，4K/HDR/ASS/bv2C；需本体 1.3.7+） | `packages/fs-1.0.1.apk` |
 | FS 播放内核（32 位设备） | `fs-arm32` | 1.0.1 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，minApp 1.3.7；无 bv2C 软解） | `packages/fs-arm32-1.0.1.apk` |
 | FFmpeg 软解 | `ffmpeg` | 1.0.2 | **apk**（系统安装；需本体 v0.6.2+；platforms=android） | `packages/ffmpeg-1.0.2.apk` |
