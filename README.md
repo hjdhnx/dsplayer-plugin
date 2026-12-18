@@ -2,11 +2,11 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（65 个条目 = 环境 30 + 应用 35）
+## 当前收录（65 个条目 = 环境 30 + 资源 19 + 应用 16）
 
-条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用（面向完整使用场景：整合包、直播源包、服务包）。市场内按类别过滤，默认展示「环境」。
+条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用。**2026-12-18 应用拆「资源/应用」**：`category` 保持 `env`/`app` 两值不变（**旧版 DsPlayer 只认 category，资源类条目仍归「应用」可见，不会漏条**）；`category=app` 的条目用 `subCategory` 细分：`resource`=资源（服务/源码/资源包等与 DsPlayer 强相关、要走 dsplayer 目录或服务链路）；`app`=应用（独立第三方 APK，与 DsPlayer 无直接耦合，按推荐安装）。市场内按类别过滤（全类别/环境/资源/应用），默认展示「环境」。
 
-**platforms 规范（2026-10-10 起，官方仓铁律，check_market.py 闸门强制）**：全量条目显式声明 `platforms`，零缺省（缺省=不限平台的语义仅为三方市场兼容保留）。词表 `android`/`win32`（预留 `linux`）。二进制形态条目（import/apk）**恰好一个平台词**——一个条目一个平台、包内只含该平台二进制（禁多合一合包，跨平台插件拆 `-win` 独立条目、版本独立线）；数据类条目（live/server/source）无二进制，标全平台组合 `["android","win32"]`，新平台加入时按此账本补标。win32 条目必须设 `minApp`（承载 PC 插件支持的最低本体版本）。包内适配以 plugin.json 的 binaries 平台键终判。发版前先跑 `python check_market.py`，**八项全 PASS** 才允许 commit（README 条目表↔market.json↔packages/↔icons/ 一致性由它保证，不靠人肉）。
+**platforms 规范（2026-10-10 起，官方仓铁律，check_market.py 闸门强制）**：全量条目显式声明 `platforms`，零缺省（缺省=不限平台的语义仅为三方市场兼容保留）。词表 `android`/`win32`（预留 `linux`）。二进制形态条目（import/apk）**恰好一个平台词**——一个条目一个平台、包内只含该平台二进制（禁多合一合包，跨平台插件拆 `-win` 独立条目、版本独立线）；数据类条目（live/server/source）无二进制，标全平台组合 `["android","win32"]`，新平台加入时按此账本补标。win32 条目必须设 `minApp`（承载 PC 插件支持的最低本体版本）。包内适配以 plugin.json 的 binaries 平台键终判。发版前先跑 `python check_market.py`，**九项全 PASS** 才允许 commit（README 条目表↔market.json↔packages/↔icons/↔分类分节一致性由它保证，不靠人肉）。
 
 **abis 规范（2026-10-14 起，MARKET-ABI-ADAPT-DESIGN）**：二进制形态条目（import/apk）可选声明 `abis`（词表 `arm64-v8a`/`armeabi-v7a`/`x86_64`/`x86`，多值允许）。**缺省（未声明）= `["arm64-v8a"]`**——历史存量条目零改动即适用；纯资源形态（agent）显式 `[]` = 不限；32 位补位包声明 `["armeabi-v7a"]`（如 qjs-arm32，版本独立线）。客户端判定基准 = 宿主**进程 ABI**（非设备 abilist）：不匹配的条目在列表默认隐藏（「全部架构」开关可浏览，仍置灰禁装），安装入口硬拦截，包内 plugin.json 的 `abis` 声明为终判。
 
@@ -47,7 +47,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | 验证码识别服务 | `captcha-bypass` | 1.1.3 | import（zip；binary 运行时服务；platforms=android，abis=arm64-v8a，minApp 1.0.6）**大体积走 GitHub Release 分发** | `captcha-bypass-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.3/captcha-bypass-1.1.3.zip)） |
 | 验证码识别服务（Windows） | `captcha-bypass-win` | 1.1.3 | import（zip；binary 运行时服务；platforms=win32，minApp 0.9.4）**大体积走 GitHub Release 分发** | `captcha-bypass-win-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.3/captcha-bypass-win-1.1.3.zip)） |
 
-### 应用（app）
+### 资源（app · resource）
 
 | 条目 | id | 版本 | type | 包 |
 |---|---|---|---|---|
@@ -62,25 +62,30 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | Web 规则源包 | `web-rules` | 1.0.0 | **source**（源码包；platforms=android+win32；`spider/html/` 10 个单文件 Web 源 + `ui/` 目录包源（23 套全源浏览皮肤 + 音乐播放器，入口 index.html 选择界面；目录含 index.html 自动成源、无需 UI.json；皮肤首次进入手贴 MCP token） | `packages/web-rules-1.0.0.zip` |
 | 网页游戏资源包 | `web-games` | 1.1.0 | **source**（源码包；platforms=android+win32+ios；`spider/html/` 下 6 个 `*.web.json` 清单源，category=游戏——**一款游戏一个清单 = 独立源条目**，全屏/默认全屏/返回/站内存档全部原生正确（不是导航 HTML）。**入选门槛（在精不在多）= 单一游戏或高度适配平台 + 移动端布局 + 不强制装 App + 无重广告**，逐站真机 UA 审计过：自走勇者（像素放置刷宝）/ 小炼金2 / 人生重开模拟器 / 2048 + 精品平台 Poki 宝玩、CrazyGames（真机 UA 下卡片网格、无广告）；已剔除 7k7k（页游广告+强制游戏盒下载）、2144（充值页游+下载）、U7U9/灵动/反物质维度/Trimps（固定宽不响应移动端）、群虫（观感差）、A Dark Room（引导下 App）——明细见包 README 审计表；需本体 ≥1.3.3（清单 category/icon 字段，minApp 已声明） | `packages/web-games-1.1.0.zip` |
 | catLib 引擎库包 | `catlib` | 1.0.1 | **source**（源码包；引擎库；platforms=android+win32；1.0.1 修复 zip 条目多带 payload/ 前缀致库文件落错目录） | `packages/catlib-1.0.1.zip` |
-| IDM+ 下载器（1DM+） | `idmplus` | 18.2 | **apk**（系统安装；Release 分发；platforms=android） | `idmplus-18.2-CN.apk` |
-| ~~MT管理器~~ | `mtmanager` | 2.14.5 | **apk**（系统安装；platforms=android）**⚠️ 已下架**（`delisted: true`——转发专有第三方应用无再分发授权，停止分发；条目与安装包保留在仓库不删除，去标记即可恢复上架） | `packages/mtmanager-2.14.5.apk` |
-| AI 聚合网关 | `aigw` | 2.2.0 | **apk**（系统安装；本地 OpenAI 兼容聚合网关；platforms=android） | `packages/aigw-2.2.0.apk` |
-| 小浣熊 | `raccoon` | 1.29 | **apk**（系统安装；本地 OpenAI 兼容 API 网关；platforms=android） | `packages/raccoon-1.29.apk` |
-| 智谱清言网关 | `zhipu-gw` | 1.5.10 | **apk**（系统安装；智谱清言本地网关；platforms=android） | `packages/zhipu-gw-1.5.10.apk` |
 | Go Music DL 音乐下载 | `go-music-dl` | 1.1.10 | import（zip；binary 运行时服务；platforms=android） | `packages/go-music-dl-1.1.10.zip` |
 | OpenList 网盘服务 | `OpenList` | 1.3.0 | import（zip；binary 运行时服务；platforms=android） | `packages/OpenList-1.3.0.zip` |
 | frp 内网穿透客户端 | `frp` | 0.72.1 | import（zip；binary 运行时服务；platforms=android） | `packages/frp-0.72.1.zip` |
 | FileBrowser 文件管理器 | `filebrowser` | 2.63.25 | import（zip；binary 运行时服务；platforms=android） | `packages/filebrowser-2.63.25.zip` |
 | FileBrowser 文件管理器（32 位设备） | `filebrowser-arm32` | 2.63.25 | import（zip；platforms=android；abis=armeabi-v7a，独立版本线） | `packages/filebrowser-arm32-2.63.25.zip` |
 | Clash Meta 代理内核 | `clash-meta` | 1.19.35 | import（zip；binary 运行时服务；platforms=android） | `packages/clash-meta-1.19.35.zip` |
+| NES 经典游戏合集 | `nes-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/nes/，285 款去重 ROM 按类型 11 目录，配 FCEmu/NES.emu/Lemuroid 游玩，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/nes-games-1.0.0.zip` |
+| J2ME 经典游戏合集 | `j2me-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/j2me/，18 款经典诺基亚时代游戏，配 J2ME Loader/JL-Mod 游玩，已剔非游戏工具、乱码名按 manifest 修复，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/j2me-games-1.0.0.zip` |
+
+### 应用（app）
+
+| 条目 | id | 版本 | type | 包 |
+|---|---|---|---|---|
+| IDM+ 下载器（1DM+） | `idmplus` | 18.2 | **apk**（系统安装；Release 分发；platforms=android） | `idmplus-18.2-CN.apk` |
+| ~~MT管理器~~ | `mtmanager` | 2.14.5 | **apk**（系统安装；platforms=android）**⚠️ 已下架**（`delisted: true`——转发专有第三方应用无再分发授权，停止分发；条目与安装包保留在仓库不删除，去标记即可恢复上架） | `packages/mtmanager-2.14.5.apk` |
+| AI 聚合网关 | `aigw` | 2.2.0 | **apk**（系统安装；本地 OpenAI 兼容聚合网关；platforms=android） | `packages/aigw-2.2.0.apk` |
+| 小浣熊 | `raccoon` | 1.29 | **apk**（系统安装；本地 OpenAI 兼容 API 网关；platforms=android） | `packages/raccoon-1.29.apk` |
+| 智谱清言网关 | `zhipu-gw` | 1.5.10 | **apk**（系统安装；智谱清言本地网关；platforms=android） | `packages/zhipu-gw-1.5.10.apk` |
 | Docker 虚拟机（QEMU/arm64） | `docker-vm` | 1.1.1 | **apk**（系统安装；独立 VM 应用 applicationId `com.dsplayer.vm`；platforms=android，abis=arm64-v8a）**大体积走 GitHub Release 分发** | `docker-vm-1.1.1.apk`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/docker-vm-1.1.1/docker-vm-1.1.1.apk)） |
 | J2ME Loader | `j2me-loader` | 1.9.0 | **apk**（系统安装；J2ME（Java ME）模拟器，JAR/JAD 小游戏运行器，上游 nikita36078/J2ME-Loader Apache-2.0 允许再分发；platforms=android，abis=全四 ABI） | `packages/j2me-loader-1.9.0.apk` |
 | FCEmu NES 模拟器 | `nostalgia-nes` | 1.5.1 | **apk**（系统安装；FC/NES 红白机模拟器，上游 huzongyao/NostalgiaLite v1.5.1 的 appnes（仓库开源、未声明 LICENSE，存档分发版权归上游）；platforms=android，abis=arm64-v8a+armeabi-v7a+x86） | `packages/nostalgia-nes-1.5.1.apk` |
 | NES.emu 汉化版 | `nesemu-cn` | 1.5.56 | **apk**（系统安装；Imagine 引擎高精度 FC/NES 模拟器中文汉化版，汉化源头已失传、存档收录（原作 Robert Broglia/plusalpha 商业软件，版权归原作，个人学习用途）；platforms=android，abis=全四 ABI） | `packages/nesemu-cn-1.5.56.apk` |
 | JL-Mod（J2ME 3D 增强版） | `jl-mod` | 0.87.1 | **apk**（系统安装；J2ME Loader 活跃增强分支，M3G/JSR-184 3D 游戏渲染，包名与原版不同可共存，上游 woesss/JL-Mod Apache-2.0，取 continuous 2026-04-11 构建 universal 包；platforms=android，abis=全四 ABI） | `packages/jl-mod-0.87.1-universal.apk` |
 | Lemuroid 全平台模拟器 | `lemuroid` | 1.17.0 | **apk**（系统安装；Libretro 全能模拟器前端，FC/SFC/GBA/NDS/PSP/PS1 等数十平台，自带 Android TV 形态，上游 Swordfish90/Lemuroid GPL-3.0 允许再分发；platforms=android，abis=全四 ABI） | `packages/lemuroid-1.17.0.apk` |
-| NES 经典游戏合集 | `nes-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/nes/，285 款去重 ROM 按类型 11 目录，配 FCEmu/NES.emu/Lemuroid 游玩，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/nes-games-1.0.0.zip` |
-| J2ME 经典游戏合集 | `j2me-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/j2me/，18 款经典诺基亚时代游戏，配 J2ME Loader/JL-Mod 游玩，已剔非游戏工具、乱码名按 manifest 修复，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/j2me-games-1.0.0.zip` |
 | Shizuku（免 Root 特权代理） | `shizuku` | 13.6.0.r1086.2650830c | **apk**（系统安装；免 Root 的 ADB 特权代理，把 shell(UID 2000) 级系统 API 授权给其它应用，是「遥测清理」等系统包管理类工具的前置依赖；上游 RikkaApps/Shizuku Apache-2.0 允许再分发；minSdk 24；platforms=android，abis=全四 ABI） | `packages/shizuku-13.6.0.apk` |
 | 遥测清理（TelemetryCleaner） | `telemetrycleaner` | 1.6 | **apk**（系统安装；检测并卸载国行固件预置的运营商遥测/自注册组件，14 个包名清单覆盖小米/OPPO/一加/realme/vivo/华为/荣耀/魅族/红魔，支持多空间权限查看与批量卸载恢复、周期自动清理；上游 Eynnzerr/TelemetryCleaner MIT 允许再分发；**核心能力依赖 Shizuku 或 Root，未装只能浏览清单**；minSdk 29；platforms=android，abis=全四 ABI） | `packages/telemetrycleaner-1.6.apk` |
 | iDroid（Android 上跑 iOS） | `idroid` | 0.10 | **apk**（系统安装；独立应用，GPL-3.0 允许再分发；无需 Root/无 CPU 模拟，内置 ikernel 原生运行未修改 iOS；启动后从 Apple 服务器下载 iOS 固件；GPU 不受支持时引导页可选 CPU 渲染；platforms=android，abis=arm64-v8a，minSdk 26） | `packages/idroid-0.10.apk` |
@@ -161,7 +166,8 @@ GitHub 直连不畅时，任选其一（DsPlayer 内「管理市场 → GitHub �
 | `id` | ✓ | 条目唯一身份：binary/runtime 插件 = 包内 plugin.json 的 `name`；内置引擎 = `mpv/py/qjs/agent`；应用类自定（iptv-ccsh/lx-sync/danmu-api/demo-sources） |
 | `name` / `version` / `url` | ✓ | 展示名 / 语义化版本 / 包地址（绝对直链或相对本索引的路径） |
 | `type` | ✓ | `import` / `apk` / `live` / `server`（语义见上表） |
-| `category` | | `env`（默认）/ `app`；未声明归 env |
+| `category` | | `env`（默认）/ `app`；未声明归 env。**旧版兼容：两值永不变** |
+| `subCategory` | | 仅 `category=app` 生效（2026-12-18 应用拆「资源/应用」）：`resource`=资源（服务/源码/资源包等与 DsPlayer 强相关）；`app`=应用（独立第三方 APK）。缺省/非法回落 `app`；env 不声明 |
 | `icon` | | 图标地址（绝对 URL 或相对本索引的路径），未声明回落首字母占位 |
 | `size` / `author` / `desc` / `tags` / `changelog` | | 展示元数据 |
 | `md5` | | 包校验和（32 位 hex）；**声明即强制校验**，不符拒装防篡改。官方仓全量声明，本地包可用 `md5sum packages/<包名>` 复核 |
@@ -172,7 +178,7 @@ GitHub 直连不畅时，任选其一（DsPlayer 内「管理市场 → GitHub �
 
 ## 发布约定（2026-09-20 起执行）
 
-0. **发版闸门**：commit 前先跑 `python check_market.py`，八项全 PASS 才允许发布（退出码非零=拒绝；含 icon 文件存在项）；红项即待修清单。
+0. **发版闸门**：commit 前先跑 `python check_market.py`，九项全 PASS 才允许发布（退出码非零=拒绝；含 icon 文件存在项）；红项即待修清单。
 1. **同名包绝不重传**：内容有任何变化一律升版本号并换新文件名（如 `lx-sync-2.1.2.zip`），代理/CDN 层对同名文件的缓存会导致客户端「md5 校验不符」假失败（lx-sync 实锤）。旧版本包删除（git 历史留档）。
 2. `md5` / `size` / `version` / `changelog` 与包严格同步；顶层 `updatedAt` 每次发布刷新。
 3. `server` 条目包内 `server.json` 为安装指令，DsPlayer 安装时跳过落盘；`live` 条目包体即数据。
@@ -191,5 +197,5 @@ GitHub 直连不畅时，任选其一（DsPlayer 内「管理市场 → GitHub �
 1. 判形态：独立二进制服务→binary；解释器→binary-runtime；Node/PHP Web 服务→server；影视/音乐源→source；电视源→live JSON；必须系统安装的→apk；TVBox jar 爬虫引擎→jar（dex 载体 zip）；纯 so/dll→so。
 2. 写 manifest：新插件推荐 format:2 双字段（旧字段全保留 + `artifacts`/`provides`/`platforms` 声明，样例 = 本仓 `packages/jar-1.2.0.zip` / `packages/magnet-1.0.2.zip`）；只写旧字段同样可用（永久兼容）。
 3. 打包：Python zipfile、固定时间戳（同内容同 md5）、manifest 在 zip 根部、二进制 ELF/PE 魔数真实。
-4. 上架：包入 `packages/`（文件名带版本、同名不重传、旧版删除）→ `market.json` 条目（version/size/md5/changelog 同步 + 刷 `updatedAt`）→ README 条目表 → `python check_market.py` 八项全 PASS → 提 PR 或 issue 附包。
+4. 上架：包入 `packages/`（文件名带版本、同名不重传、旧版删除）→ `market.json` 条目（version/size/md5/changelog 同步 + 刷 `updatedAt` + `category`/`subCategory` 按资源或应用归类）→ README 条目表对应分节 → `python check_market.py` 九项全 PASS → 提 PR 或 issue 附包。
 

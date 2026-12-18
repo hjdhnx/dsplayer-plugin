@@ -34,6 +34,8 @@
 
 ## 应用与工具（2026-12-18 起）
 
+> 本节条目在市场 `market.json` 中均为 `category: "app"` + `subCategory: "app"`（独立第三方 APK，与 DsPlayer 无直接耦合）；`subCategory: "resource"` 的资源类条目（服务/源码/资源包）见上节各表。
+
 | id | 上游 | 取样版本 | 完整性校验 | 许可/收录性质 |
 |---|---|---|---|---|
 | `idroid` | [tiann/iDroid](https://github.com/tiann/iDroid)（在 Android 上原生运行未修改的 iOS 系统，15.4k 星） | **v0.10**（2026-12-17 Latest Release，当时最新；versionCode 961，包名 `dev.idroid.panel`，minSdk 26 / targetSdk 37，仅 arm64-v8a） | sha256 `fe09ed67…598c`（与上游 Release 资产 digest 一致）；md5 `1047de58…c1a5` | **GPL-3.0**，明确允许再分发；**原样收录官方 Release 资产，零改动**。应用本身不含 Apple 软件（首次启动从 Apple 服务器下载固件）；图标由仓库 `assets/idroid-logo.svg`（tools/gen_logo.py 生成）光栅化 192×192 |

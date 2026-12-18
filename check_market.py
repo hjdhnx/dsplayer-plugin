@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """DsPlayer 官方插件市场对账闸门（MARKET-PLATFORM-ADAPT-DESIGN §七）。
 
-发版前必跑；退出码非零 = 拒绝发布。八项校验（R1-R6 + abis 词法 + 完整性 + icon）：
+发版前必跑；退出码非零 = 拒绝发布。九项校验（R1-R6 + abis 词法 + 完整性 + icon + 类别词法）：
   1. market.json 可解析、条目 id 唯一、四要素（id/name/version/url）齐全
   2. 相对 url 指向的包存在于 packages/；packages/ 无孤儿文件（绝对 URL
      条目走 Release 分发，只查 md5 已声明，不查本地）
@@ -10,9 +10,13 @@
   4. platforms 全量显式（R1）、恰好一词（R2）、词表内 android/win32（R3）
   5. abis 声名词法：缺省（未声明）= arm64-v8a；显式 [] = 不限；词表内
      （MARKET-ABI-ADAPT-DESIGN §六，2026-10-14）
-  6. README 条目表：行数 == 条目数；头部计数行（N = 环境 X + 应用 Y）；逐行 id/版本/包名与 market.json 一致
+  6. README 条目表：行数 == 条目数；头部计数行（N = 环境 X + 资源 R + 应用 A）；
+     逐行 id/版本/包名与 market.json 一致，且所在分节与 category/subCategory 一致
   7. 顶层 updatedAt 存在且 ISO8601 格式合法
   8. 每条目 icon 已声明且文件存在于 icons/（防市场卡片空白图）
+  9. category / subCategory 词法（2026-12-18 旧版兼容铁律）：category 恒为
+     env/app 两值；category=app 必须声明 subCategory（resource=资源 /
+     app=独立应用）；env 不得声明 subCategory
 
 用法：python check_market.py   （在仓库根目录执行）
 """
@@ -60,21 +64,30 @@ def md5_of(path):
 
 
 def parse_readme_rows():
-    """解析 README 条目表行 → [(id, version, 包名 basename)]。
+    """解析 README 条目表行 → [(id, version, 包名 basename, 分节)]。
 
-    表格式（「### 环境（env）」「### 应用（app）」两节）：
+    表格式（「### 环境（env）」「### 资源（app · resource）」「### 应用（app）」
+    三节，2026-12-18 起）：
       | 条目 | id | 版本 | type | 包 |
     id 列与包列取反引号内容（无反引号取整格 strip），版本列取整格 strip。
+    分节 = env / resource / app（用于对账条目的 category/subCategory）。
     """
     rows = []
+    section = None
     with open(README, encoding='utf-8') as f:
-        in_table = False
         for line in f:
             s = line.strip()
             if s.startswith('### '):
-                in_table = '（env）' in s or '（app）' in s
+                if '环境（env）' in s:
+                    section = 'env'
+                elif '资源（app · resource）' in s:
+                    section = 'resource'
+                elif '应用（app）' in s:
+                    section = 'app'
+                else:
+                    section = None
                 continue
-            if not in_table or not s.startswith('|'):
+            if section is None or not s.startswith('|'):
                 continue
             cells = [c.strip() for c in s.strip('|').split('|')]
             if len(cells) < 5 or cells[0] in ('条目', '---') or set(cells[0]) <= {'-', ' '}:
@@ -82,7 +95,7 @@ def parse_readme_rows():
             def cell_val(c):
                 m = re.search(r'`([^`]+)`', c)
                 return m.group(1) if m else c
-            rows.append((cell_val(cells[1]), cells[2], os.path.basename(cell_val(cells[4]))))
+            rows.append((cell_val(cells[1]), cells[2], os.path.basename(cell_val(cells[4])), section))
     return rows
 
 
@@ -224,16 +237,21 @@ def main():
         lines.append(f'README 条目行 {len(rows)} != market.json 条目数 {len(plugins)}')
         ok = False
     with open(README, encoding='utf-8') as f:
-        m = re.search(r'当前收录（(\d+) 个条目 = 环境 (\d+) \+ 应用 (\d+)）', f.read())
+        readme_text = f.read()
+    m = re.search(r'当前收录（(\d+) 个条目 = 环境 (\d+) \+ 资源 (\d+) \+ 应用 (\d+)）', readme_text)
     if m:
-        total, env_n, app_n = map(int, m.groups())
-        real_env = sum(1 for e in plugins if e.get('category', 'env') == 'env')
-        if (total, env_n, app_n) != (len(plugins), real_env, len(plugins) - real_env):
-            lines.append(f'README 计数行 {total} = {env_n} + {app_n} != 实际 '
-                         f'{len(plugins)} = {real_env} + {len(plugins) - real_env}')
+        total, env_n, res_n, app_n = map(int, m.groups())
+        real_env = sum(1 for e in plugins if e.get('category', 'env') != 'app')
+        real_res = sum(1 for e in plugins
+                       if e.get('category') == 'app' and e.get('subCategory') == 'resource')
+        real_app = sum(1 for e in plugins
+                       if e.get('category') == 'app' and e.get('subCategory') == 'app')
+        if (total, env_n, res_n, app_n) != (len(plugins), real_env, real_res, real_app):
+            lines.append(f'README 计数行 {total} = 环境 {env_n} + 资源 {res_n} + 应用 {app_n} '
+                         f'!= 实际 {len(plugins)} = 环境 {real_env} + 资源 {real_res} + 应用 {real_app}')
             ok = False
-    elif '当前收录' in open(README, encoding='utf-8').read():
-        lines.append('README 计数行格式不符（期望「当前收录（N 个条目 = 环境 X + 应用 Y）」）')
+    elif '当前收录' in readme_text:
+        lines.append('README 计数行格式不符（期望「当前收录（N 个条目 = 环境 X + 资源 R + 应用 A）」）')
         ok = False
     readme_ids = [r[0] for r in rows]
     missing = set(by_id) - set(readme_ids)
@@ -248,7 +266,7 @@ def main():
         lines.append(f'README 表 id 重复：'
                      f'{sorted({i for i in readme_ids if readme_ids.count(i) > 1})}')
         ok = False
-    for rid, rver, rpkg in rows:
+    for rid, rver, rpkg, section in rows:
         e = by_id.get(rid)
         if not e:
             continue
@@ -259,8 +277,14 @@ def main():
         if rpkg != url_base:
             lines.append(f'#{rid}：包名不符 README={rpkg} market.json={url_base}')
             ok = False
-    rpt.check('6. README 条目表逐行对账（行数/计数行/id/版本/包名）', ok,
-              lines or [f'{len(rows)} 行 + 计数行一致（id/版本/包名）'])
+        expect_section = ('env' if e.get('category', 'env') != 'app'
+                          else ('resource' if e.get('subCategory') == 'resource' else 'app'))
+        if section != expect_section:
+            lines.append(f'#{rid}：README 分节不符 所在={section} 期望={expect_section}'
+                         f'（category={e.get("category")} subCategory={e.get("subCategory")}）')
+            ok = False
+    rpt.check('6. README 条目表逐行对账（行数/计数行/分节/id/版本/包名）', ok,
+              lines or [f'{len(rows)} 行 + 计数行 + 三节分节一致（id/版本/包名）'])
 
     # ---- 7. updatedAt 存在且格式合法 ----
     upd = str(data.get('updatedAt', '') or '')
@@ -285,6 +309,32 @@ def main():
         lines.append(f'icon 文件不存在：{missing_icon}')
     rpt.check('8. icon 全量声明且文件存在', not lines,
               lines or [f'{len({e.get("icon") for e in plugins})} 个图标文件覆盖全部条目'])
+
+    # ---- 9. category / subCategory 词法（2026-12-18 旧版兼容铁律）----
+    # category 恒为 env/app 两值（旧版客户端只认这两值——资源类必须在
+    # category=app 内用 subCategory 细分，否则旧版会把资源类漏掉）；
+    # category=app 必须声明 subCategory ∈ {resource, app}（resource=资源 /
+    # app=独立第三方应用）；env 不得声明 subCategory。
+    lines, ok = [], True
+    for e in plugins:
+        eid = str(e['id'])
+        cat = str(e.get('category', 'env') or 'env')
+        if cat not in ('env', 'app'):
+            lines.append(f'#{eid}：category={cat!r} 非法（只许 env/app，缺省归 env）')
+            ok = False
+            continue
+        sub = e.get('subCategory')
+        if cat == 'env':
+            if sub is not None:
+                lines.append(f'#{eid}：env 条目不得声明 subCategory')
+                ok = False
+        else:
+            if sub not in ('resource', 'app'):
+                lines.append(f'#{eid}：app 条目 subCategory={sub!r} 非法'
+                             f'（只许 resource/app，resource=资源，app=独立应用）')
+                ok = False
+    rpt.check('9. category/subCategory 词法（category 恒 env/app；app 必标 resource/app）', ok,
+              lines or [f'category 两值不变'])
 
     # ---- 总结 ----
     print(f'\n== 总结：{len(plugins)} 条目 · {len(local_urls)} 本地包 · '
