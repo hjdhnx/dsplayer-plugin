@@ -404,6 +404,50 @@
       ]
     },
     {
+      "id": "fs",
+      "name": "FS 播放内核",
+      "author": "hjdhnx",
+      "desc": "FSPlayer 播放内核插件（IJK 派生 LGPL-2.1，FFmpeg 8.1，4K/HDR/AV1/ASS 特效字幕，MediaCodec 硬解零拷贝，Vulkan 优先回退 GLES3）。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件（必须 APK 安装，不支持 zip 导入）。",
+      "version": "1.0.0",
+      "type": "apk",
+      "size": 16434856,
+      "url": "packages/fs-1.0.0.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "fcde026056a40bd3538d2ec4c08fa0b6",
+      "category": "env",
+      "changelog": "v1.0.0：首版——FSPlayer 桥接式内核插件（IJK 派生，LGPL-2.1-or-later，AAR io.github.debugly:fsplayer:1.1.4，单 so libfsplayer.so）。复用宿主多桥通道（package 路由 + 纹理槽 2/3），支持起播/暂停/seek/倍速/解码器实况（硬解/软解）与错误回退；首版不含无缝切集（宿主自动降级为保帧占位）。需 DsPlayer 1.3.7+（四内核版）。",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "fs-arm32",
+      "name": "FS 播放内核（32 位设备）",
+      "author": "hjdhnx",
+      "desc": "FSPlayer 播放内核的 32 位（armeabi-v7a）构建。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「FS 播放内核」。",
+      "version": "1.0.0",
+      "type": "apk",
+      "size": 15390602,
+      "url": "packages/fs-arm32-1.0.0.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "f95d60c62d4e0245cb487bff052e8e67",
+      "category": "env",
+      "changelog": "v1.0.0：首版 32 位补位包——与主线同版本同能力（官方 AAR 自带 armeabi-v7a libfsplayer.so）。需 DsPlayer 1.3.7+。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.3.7",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
       "id": "qjs",
       "name": "QJS 爬虫引擎",
       "author": "hjdhnx",

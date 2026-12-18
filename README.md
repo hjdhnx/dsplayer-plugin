@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（65 个条目 = 环境 30 + 资源 19 + 应用 16）
+## 当前收录（67 个条目 = 环境 32 + 资源 19 + 应用 16）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用。**2026-12-18 应用拆「资源/应用」**：`category` 保持 `env`/`app` 两值不变（**旧版 DsPlayer 只认 category，资源类条目仍归「应用」可见，不会漏条**）；`category=app` 的条目用 `subCategory` 细分：`resource`=资源（服务/源码/资源包等与 DsPlayer 强相关、要走 dsplayer 目录或服务链路）；`app`=应用（独立第三方 APK，与 DsPlayer 无直接耦合，按推荐安装）。市场内按类别过滤（全类别/环境/资源/应用），默认展示「环境」。
 
@@ -33,6 +33,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 
 | IJK 播放内核 | `ijk` | 1.1.0 | **apk**（桥接式必须系统安装；platforms=android；无缝换集需本体 1.2.2+，旧宿主自动降级） | `packages/ijk-1.1.0.apk` |
 | IJK 播放内核（32 位设备） | `ijk-arm32` | 1.1.0 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，1.1.0 起与主线同版本，minApp 1.1.10；无 bv2C 软解） | `packages/ijk-arm32-1.1.0.apk` |
+| FS 播放内核 | `fs` | 1.0.0 | **apk**（桥接式必须系统安装；platforms=android；FSPlayer 1.1.4，IJK 派生，4K/HDR/ASS；需本体 1.3.7+） | `packages/fs-1.0.0.apk` |
+| FS 播放内核（32 位设备） | `fs-arm32` | 1.0.0 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，minApp 1.3.7） | `packages/fs-arm32-1.0.0.apk` |
 | FFmpeg 软解 | `ffmpeg` | 1.0.2 | **apk**（系统安装；需本体 v0.6.2+；platforms=android） | `packages/ffmpeg-1.0.2.apk` |
 | ByteVC2 软解 | `bytevc2` | 1.0.1 | **apk**（系统安装；仅 arm64；platforms=android） | `packages/bytevc2-1.0.1.apk` |
 | QJS 爬虫引擎（dr2 + dr3 源） | `qjs` | 1.0.7 | import（platforms=android） | `packages/qjs-1.0.7.apk` |
