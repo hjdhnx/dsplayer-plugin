@@ -33,8 +33,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 
 | IJK 播放内核 | `ijk` | 1.1.1 | **apk**（桥接式必须系统安装；platforms=android；无缝换集/内嵌字幕需本体 1.2.2+，旧宿主自动降级） | `packages/ijk-1.1.1.apk` |
 | IJK 播放内核（32 位设备） | `ijk-arm32` | 1.1.1 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，1.1.0 起与主线同版本，minApp 1.1.10；无 bv2C 软解） | `packages/ijk-arm32-1.1.1.apk` |
-| FS 播放内核 | `fs` | 1.0.1 | **apk**（桥接式必须系统安装；platforms=android；FSPlayer 1.1.4，IJK 派生，4K/HDR/ASS/bv2C；需本体 1.3.7+） | `packages/fs-1.0.1.apk` |
-| FS 播放内核（32 位设备） | `fs-arm32` | 1.0.1 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，minApp 1.3.7；无 bv2C 软解） | `packages/fs-arm32-1.0.1.apk` |
+| FS 播放内核 | `fs` | 1.0.2 | **apk**（桥接式必须系统安装；platforms=android；FSPlayer 1.1.5，IJK 派生，4K/HDR/ASS/bv2C；需本体 1.3.7+） | `packages/fs-1.0.2.apk` |
+| FS 播放内核（32 位设备） | `fs-arm32` | 1.0.2 | **apk**（系统安装；platforms=android；abis=armeabi-v7a，minApp 1.3.7；无 bv2C 软解） | `packages/fs-arm32-1.0.2.apk` |
 | FFmpeg 软解 | `ffmpeg` | 1.0.2 | **apk**（系统安装；需本体 v0.6.2+；platforms=android） | `packages/ffmpeg-1.0.2.apk` |
 | ByteVC2 软解 | `bytevc2` | 1.0.1 | **apk**（系统安装；仅 arm64；platforms=android） | `packages/bytevc2-1.0.1.apk` |
 | QJS 爬虫引擎（dr2 + dr3 源） | `qjs` | 1.0.7 | import（platforms=android） | `packages/qjs-1.0.7.apk` |
