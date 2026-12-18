@@ -407,18 +407,18 @@
       "id": "fs",
       "name": "FS 播放内核",
       "author": "hjdhnx",
-      "desc": "FSPlayer 播放内核插件（IJK 派生 LGPL-2.1，FFmpeg 8.1，4K/HDR/AV1/ASS 特效字幕，MediaCodec 硬解零拷贝，Vulkan 优先回退 GLES3）。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件（必须 APK 安装，不支持 zip 导入）。",
-      "version": "1.0.0",
+      "desc": "FSPlayer 播放内核插件（IJK 派生 LGPL-2.1，FFmpeg 8.1，4K/HDR/AV1/BV2C(arm64)/ASS 特效字幕，MediaCodec 硬解零拷贝，Vulkan 优先回退 GLES3）。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件（必须 APK 安装，不支持 zip 导入）。",
+      "version": "1.0.1",
       "type": "apk",
-      "size": 16434848,
-      "url": "packages/fs-1.0.0.apk",
+      "size": 16713060,
+      "url": "packages/fs-1.0.1.apk",
       "icon": "icons/fs.png",
       "tags": [
         "内核"
       ],
-      "md5": "c233ba4de1f182528893c8084c908a2a",
+      "md5": "3999c819fec671a9f974375d1caecbb0",
       "category": "env",
-      "changelog": "v1.0.0：首版——FSPlayer 桥接式内核插件（IJK 派生，LGPL-2.1-or-later，AAR io.github.debugly:fsplayer:1.1.4，单 so libfsplayer.so）。复用宿主多桥通道（package 路由 + 纹理槽 2/3），支持起播/暂停/seek/倍速/解码器实况（硬解/软解）与错误回退；首版不含无缝切集（宿主自动降级为保帧占位）。需 DsPlayer 1.3.7+（四内核版）。",
+      "changelog": "v1.0.1：能力对齐——内嵌字幕轨枚举/切换；纯音频流 isAudioTrack 判定；无缝换集预载（双实例静音预热，commit 对调）；arm64 自编 libfsplayer.so 带 bv2C（ByteVC2） 软解（FFmpeg 8.1.2 + FFToolChain 补丁 + bytevc2 解码器，随包 libbyteVC2dec.so）。需 DsPlayer 1.3.7+。",
       "platforms": [
         "android"
       ]
@@ -428,17 +428,17 @@
       "name": "FS 播放内核（32 位设备）",
       "author": "hjdhnx",
       "desc": "FSPlayer 播放内核的 32 位（armeabi-v7a）构建。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「FS 播放内核」。",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "apk",
-      "size": 15390590,
-      "url": "packages/fs-arm32-1.0.0.apk",
+      "size": 15392330,
+      "url": "packages/fs-arm32-1.0.1.apk",
       "icon": "icons/fs.png",
       "tags": [
         "内核"
       ],
-      "md5": "4450403d812843dc5d911b5e534c8f39",
+      "md5": "5c46873a78f186eb67df8152bb5ad3b5",
       "category": "env",
-      "changelog": "v1.0.0：首版 32 位补位包——与主线同版本同能力（官方 AAR 自带 armeabi-v7a libfsplayer.so）。需 DsPlayer 1.3.7+。",
+      "changelog": "v1.0.1：能力对齐（内嵌字幕轨/audioTrack/无缝预载）——32 位补位包沿用官方 AAR 的 armeabi-v7a libfsplayer.so（无 bv2C 软解）。需 DsPlayer 1.3.7+。",
       "abis": [
         "armeabi-v7a"
       ],
