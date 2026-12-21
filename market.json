@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-18T22:09:26+08:00",
+  "updatedAt": "2026-12-21T17:47:53+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -455,7 +455,51 @@
       "id": "fs",
       "name": "FS 播放内核",
       "author": "hjdhnx",
-      "desc": "FSPlayer 播放内核插件（IJK 派生 LGPL-2.1，FFmpeg 8.1，4K/HDR/AV1/BV2C(arm64)/ASS 特效字幕，MediaCodec 硬解零拷贝，Vulkan 优先回退 GLES3）。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件（必须 APK 安装，不支持 zip 导入）。1.0.3 的纯色画面修复需配套包含 Surface 尺寸握手的新宿主；旧宿主保留旧起播路径，不解决纯色问题。",
+      "desc": "FSPlayer 播放内核插件（IJK 派生 LGPL-2.1，FFmpeg 8.1，4K/HDR/AV1/BV2C(arm64)/ASS 特效字幕，MediaCodec 硬解零拷贝，Vulkan 优先回退 GLES3）。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件（必须 APK 安装，不支持 zip 导入）。1.0.4 升级 FSPlayer 1.2.0-beta-1：seek 落在已缓冲范围内直接复用不再清队列重读，拖动更快；arm64 重编保留 bv2C 软解。",
+      "version": "1.0.4",
+      "type": "apk",
+      "size": 12760214,
+      "url": "packages/fs-1.0.4.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "c920c6de5bd32f67d81452446377874b",
+      "category": "env",
+      "changelog": "v1.0.4：升级 FSPlayer 1.2.0-beta-1（上游 #116 seek 复用缓冲：seek 目标落在已缓冲 packet 范围内时裁队列复用，不再 avformat_seek_file + 清空重读，缓冲内拖动更快；seek-in-buffer 默认开）。arm64 libfsplayer.so 同源重编并保留 bv2C 软解，Java 层零变化，宿主协议不变（仍需 1.3.7+ 宿主）。v1.0.3：修复 Surface 尺寸协商纯色画面，按视频尺寸重绑 Surface 确认后起播。v1.0.2：真实 stream 下标、音视频时戳同步、Vulkan/GLES 色彩对齐、自定义 HLS 解复用。",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "fs-arm32",
+      "name": "FS 播放内核（32 位设备）",
+      "author": "hjdhnx",
+      "desc": "FSPlayer 播放内核的 32 位（armeabi-v7a）构建。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「FS 播放内核」。1.0.4 与主线同步升级 FSPlayer 1.2.0-beta-1（seek 复用缓冲），无 bv2C 软解。",
+      "version": "1.0.4",
+      "type": "apk",
+      "size": 11440016,
+      "url": "packages/fs-arm32-1.0.4.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "c5ed4da71dda10a9ecf6eaa493c0feb3",
+      "category": "env",
+      "changelog": "v1.0.4：与主线同步升级 FSPlayer 1.2.0-beta-1，官方 v7a so 获得 seek 复用缓冲（同主线 #116），仍无 bv2C 软解；宿主协议不变。v1.0.3：与主线同步 Surface 尺寸握手及首帧预载修复。需 DsPlayer 1.3.7+。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.3.7",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "fs-legacy",
+      "name": "FS 播放内核（1.0.3 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "FS 播放内核 1.0.3 回滚备用包，仅在 1.0.4 出问题时供临时回退，不在市场展示。保留原 arm64 安装包，正常请使用 fs 条目。",
       "version": "1.0.3",
       "type": "apk",
       "size": 12759314,
@@ -466,16 +510,18 @@
       ],
       "md5": "096be89742c64b594b3e5dafd0dda8e3",
       "category": "env",
-      "changelog": "v1.0.3：修复 Surface 尺寸协商导致的纯色画面：按视频尺寸重绑 Surface 并确认后起播，无缝预载等真实首帧再就绪，过期回调隔离；必须配套包含 Surface 尺寸握手的新宿主，旧宿主沿用旧起播路径，不解决纯色问题。FSPlayer 1.1.5 与全部 so 保持 1.0.2 原字节，arm64 保留 bv2C 软解。v1.0.2：真实 stream 下标、音视频时戳同步、Vulkan/GLES 色彩对齐、自定义 HLS 解复用。需 DsPlayer 1.3.7+。",
+      "changelog": "v1.0.3：修复 Surface 尺寸协商纯色画面，FSPlayer 1.1.5，arm64 保留 bv2C 软解。需 DsPlayer 1.3.7+。",
       "platforms": [
         "android"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.0.3 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 fs 1.0.4；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
     },
     {
-      "id": "fs-arm32",
-      "name": "FS 播放内核（32 位设备）",
+      "id": "fs-arm32-legacy",
+      "name": "FS 播放内核（32 位设备，1.0.3 回滚备用）",
       "author": "hjdhnx",
-      "desc": "FSPlayer 播放内核的 32 位（armeabi-v7a）构建。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「FS 播放内核」。1.0.3 的纯色画面修复需配套包含 Surface 尺寸握手的新宿主；旧宿主保留旧起播路径，不解决纯色问题。",
+      "desc": "FS 播放内核 1.0.3 的 32 位（armeabi-v7a）回滚备用包，仅在 1.0.4 出问题时供临时回退，不在市场展示。保留原安装包，无 bv2C 软解，正常请使用 fs-arm32 条目。",
       "version": "1.0.3",
       "type": "apk",
       "size": 11438728,
@@ -486,14 +532,16 @@
       ],
       "md5": "1e2e456195f89dedbaa6cbaa9ae49b28",
       "category": "env",
-      "changelog": "v1.0.3：与主线同步 Surface 尺寸握手及首帧预载修复，必须配套包含该握手的新宿主；旧宿主保留旧起播路径，不解决纯色问题。FSPlayer 1.1.5 的 armeabi-v7a so 与 1.0.2 原字节相同，无 bv2C 软解。需 DsPlayer 1.3.7+。",
+      "changelog": "v1.0.3：Surface 尺寸握手修复（同主线），无 bv2C 软解。需 DsPlayer 1.3.7+。",
       "abis": [
         "armeabi-v7a"
       ],
       "minApp": "1.3.7",
       "platforms": [
         "android"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.0.3 armeabi-v7a 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 fs-arm32 1.0.4；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
     },
     {
       "id": "qjs",
