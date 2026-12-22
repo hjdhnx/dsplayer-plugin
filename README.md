@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（71 个条目 = 环境 36 + 资源 19 + 应用 16）
+## 当前收录（72 个条目 = 环境 36 + 资源 20 + 应用 16）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用。**2026-12-18 应用拆「资源/应用」**：`category` 保持 `env`/`app` 两值不变（**旧版 DsPlayer 只认 category，资源类条目仍归「应用」可见，不会漏条**）；`category=app` 的条目用 `subCategory` 细分：`resource`=资源（服务/源码/资源包等与 DsPlayer 强相关、要走 dsplayer 目录或服务链路）；`app`=应用（独立第三方 APK，与 DsPlayer 无直接耦合，按推荐安装）。市场内按类别过滤（全类别/环境/资源/应用），默认展示「环境」。
 
@@ -64,6 +64,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | iPTV 直播源管理服务 | `iptv-service` | 1.2.0 | **server**（服务包；需先装 nodejs 运行时插件；上游 5.23.0，单文件 bundle 零 node_modules，80+ 抓取模块聚合输出 m3u/txt/XMLTV，自带管理台与网页播放器，端口 1905；已裁上游运营教程短片（无「公告」分组）与图片重压，包 5.81MB；**首次启动约 1~2 分钟抓取期间管理台返回 503「正在首次抓取，请稍后刷新」（非故障）**；GPL-3.0，包内 SOURCE-NOTICE.txt；platforms=android+win32） | `packages/iptv-1.2.0.zip` |
 | EPG 节目单服务 | `epg-tool` | 1.0.0 | **server**（服务包；runtime=php，需先装 php 运行时插件；platforms=android） | `packages/epg-tool-1.0.0.zip` |
 | Edge 朗读 TTS 服务 | `ra-tts` | 0.2.0 | **server**（服务包；需先装 nodejs 运行时插件（Windows 侧 nodejs-win）；微软 318 音色，端口 38080，供阅读网络朗读音色包消费；**0.2.0 补齐包内 package.json + server.json version，修复市场识别不到更新**；platforms=android+win32） | `packages/ra-tts-0.2.0.zip` |
+
+| 网盘驱动服务 | `pan-driver` | 1.0.0 | **server**（服务包；单文件 bundle 零 node_modules，约 0.25MB；需先装 nodejs 运行时插件（Windows 侧 nodejs-win）；17 家网盘的登录 / 分享检测 / 分享解析 / 取直链，协议逐家移植自 z7786/wenxi（AGPL-3.0，原许可随包）；本机回环 127.0.0.1:5870 令牌鉴权；**⚠ 服务侧先行上架，需本体后续版本接线（网盘账号登录入口 + fm.pan）后才生效**；platforms=android+win32+ios，minApp 1.3.5） | `packages/pan-driver-1.0.0.zip` |
 | 演示源包 | `demo-sources` | 1.2.19 | **source**（源码包；platforms=android+win32+ios；新增 hipy/「sdcard读写探针」：手动触发、仅操作本次创建的样本，旧引擎或未授权显示跳过；dr3/ 含 **「快手直播d3」实时弹幕示例源**（1.2.18 新增：快手直播热门/分区/搜索/详情/多线路播放；play 经 ctx.danmakuUrl 返回弹幕订阅，danmaku 钩子每 2s POST recall 解 protobuf CommentFeed 逐条 emit，含 ready 握手/失败回溯/停止清理；需本体含 drpy3 实时弹幕支持）；**「dr3能力探针」引擎能力实测源**（分类列《drpy3 源写作指南》章节、条目即函数名，点一下实测 typeof+冒烟调用，8·效率基准组含**长文本 base64 编解码往返**：~256KB 混合载荷先校验往返一致再分编码/解码两段计时，与央视频d3 的 fastBase64 同场对照；零网络依赖，写源时验「壳子有没有这个函数」）——需本体 ≥1.3.5 生效于示例释放；js/ 含「牛牛视频」——**动态筛选示例源**：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐（需支持该特性的新版本体，旧版本体可正常播放仅无动态面板）；html/ 含 bilibili 完整源 + Web 源演示 + 配置助手（壳内接口配置一键管理，内置清单含嗷呜 jar 线路，需本体 ds.profiles 桥；**1.2.16 新增「网盘账号」板块：Emby/WebDAV/Alist 网页快捷配置 + 2 个实测可用公开 Emby 预设，经 ds.netdisks 桥与实验室网盘管理同源**）+ 独狼影视聚合（6 站聚合便携 WebHome 应用，装磁力插件后磁力集推壳播放）+ 歪比巴卜 booster + fm 桥自验探针（fm-selftest.html / gm-probe.web.json+js）+ 五子棋宝典（先手必胜冲四套娃修炼，纯前端，双击即玩）+ **怀旧游戏（新增 1.2.15：12 站 jar/NES 老游戏站书签导航，jvgm/52emu 两站友链摸瓜验活收录，点卡片直达/一键复制地址）**——需本体 ≥0.9.7） | `packages/demo-sources-1.2.19.zip` |
 | Web 规则源包 | `web-rules` | 1.0.1 | **source**（源码包；platforms=android+win32；`spider/html/` 11 个单文件 Web 源（含「写源推荐」工具导航：加解密 / 图片与 CORS 代理拼接 / 调试） + `ui/` 目录包源（23 套全源浏览皮肤 + 音乐播放器，入口 index.html 选择界面；目录含 index.html 自动成源、无需 UI.json；皮肤首次进入手贴 MCP token） | `packages/web-rules-1.0.1.zip` |
 | 网页游戏资源包 | `web-games` | 1.1.0 | **source**（源码包；platforms=android+win32+ios；`spider/html/` 下 6 个 `*.web.json` 清单源，category=游戏——**一款游戏一个清单 = 独立源条目**，全屏/默认全屏/返回/站内存档全部原生正确（不是导航 HTML）。**入选门槛（在精不在多）= 单一游戏或高度适配平台 + 移动端布局 + 不强制装 App + 无重广告**，逐站真机 UA 审计过：自走勇者（像素放置刷宝）/ 小炼金2 / 人生重开模拟器 / 2048 + 精品平台 Poki 宝玩、CrazyGames（真机 UA 下卡片网格、无广告）；已剔除 7k7k（页游广告+强制游戏盒下载）、2144（充值页游+下载）、U7U9/灵动/反物质维度/Trimps（固定宽不响应移动端）、群虫（观感差）、A Dark Room（引导下 App）——明细见包 README 审计表；需本体 ≥1.3.3（清单 category/icon 字段，minApp 已声明） | `packages/web-games-1.1.0.zip` |
@@ -136,7 +138,7 @@ Edge 朗读 TTS 服务配套用法：服务启动后，DsPlayer 阅读 → 设�
 | `import` | zip / apk | 应用内静默导入（组件落应用内目录） | 引擎/运行时类 |
 | `apk` | apk | 跳系统安装器直装 | py、bundle、ijk、ffmpeg、bytevc2、idmplus、mtmanager |
 | `live` | JSON（`{"lives":[{name,url,ua,epg}]}`） | 写入直播配置并启用，切直播页生效；**订阅制**（内容指向外部地址时随源自动更新） | iptv-ccsh |
-| `server` | zip（根部须有 `server.json` manifest：`serviceName/workDir/entry/port/healthType/desc`；**包内产物必须落在 workDir 同名目录下**——安装器解压根 = server/node/，ra-tts 0.1.0 曾平铺根部致「工作目录不存在」） | 解压到 `sdcard/dsplayer/server/node/`（覆盖式，数据目录保留）+ **自动创建服务配置**（nodejs 运行时启动；服务 id 约定 `svc-mkt-<条目id>`，已存在跳过） | lx-sync、danmu-api、ra-tts |
+| `server` | zip（根部须有 `server.json` manifest：`serviceName/workDir/entry/port/healthType/desc`；**包内产物必须落在 workDir 同名目录下**——安装器解压根 = server/node/，ra-tts 0.1.0 曾平铺根部致「工作目录不存在」） | 解压到 `sdcard/dsplayer/server/node/`（覆盖式，数据目录保留）+ **自动创建服务配置**（nodejs 运行时启动；服务 id 约定 `svc-mkt-<条目id>`，已存在跳过） | lx-sync、danmu-api、ra-tts、pan-driver |
 | `source` | zip（根部可选 `source.json` manifest：`{"dirs":["dr3","js"]}` 目录白名单缺省全解压；`{"target":"dsplayer"}` = 包内路径即 dsplayer 目录树整体解压，`spider/`、`server/` 等可共存） | 缺省解压到 `sdcard/dsplayer/spider/`（顶层目录与本地源扫描目录 `dr2`/`dr3`/`hipy`/`js` 同名直落位）；target=dsplayer 按包内路径落 `sdcard/dsplayer/` 树。覆盖式不影响包外文件；进对应本地源页自动扫描入库；已装态存 App 安装记录（更新 = 市场版本对比后重装）。**zip 文件名必须 UTF-8 编码**（7-Zip 默认按本地代码页打包中文名会乱码，用 Python zipfile/UTF-8 工具打包） | demo-sources |
 
 `server` 包要求设备已装 `nodejs` 运行时插件；manifest 字段由 DsPlayer 市场安装器消费（见 DsPlayer 仓库 `MarketManager.installServerPackage`）。
