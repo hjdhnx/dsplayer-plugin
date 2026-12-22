@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-22T14:52:21+08:00",
+  "updatedAt": "2026-12-22T15:29:55+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -203,18 +203,18 @@
       "id": "python-win",
       "name": "Python 运行时（Windows）",
       "author": "hjdhnx",
-      "desc": "Python 3.12 运行时（Windows x64 官方 embeddable 发行版 3.12.10 + 预置 pip 与爬虫依赖 requests/lxml/pycryptodome/pyquery/bs4/jsonpath/json5/jinja2/cachetools）：PC 端 hipy/py 源本地执行引擎（常驻 worker 复用移动端同款引擎，init 带缓存），兼作 PyT4 服务、drpys 服务端（PYTHON_PATH）与编程调试通道。插件卡「依赖管理」支持 pip 安装/卸载（走 python -m pip）。",
-      "version": "1.2.2",
+      "desc": "Python 3.12 运行时（Windows x64 官方 embeddable 发行版 3.12.10 + 预置 pip 与爬虫依赖 requests/lxml/pycryptodome/pyquery/bs4/jsonpath/json5/jinja2/cachetools）：PC 端 hipy/py 源本地执行引擎（常驻 worker 复用移动端同款引擎，init 带缓存），兼作 PyT4 服务、drpys 服务端（PYTHON_PATH）与编程调试通道。插件卡「依赖管理」支持 pip 安装/卸载（走 python -m pip）。模拟 /sdcard 需要含该能力的 Windows 本体；仅更新插件不会在现有 v1.3.9 上启用映射。",
+      "version": "1.2.3",
       "type": "import",
-      "size": 27520716,
-      "url": "packages/python-win-1.2.2.zip",
+      "size": 27499597,
+      "url": "packages/python-win-1.2.3.zip",
       "icon": "icons/python.png",
       "tags": [
         "运行时",
         "服务"
       ],
-      "changelog": "v1.2.2：兼容性升级（纯增量，旧写法的 py 源零影响）——注入 FongMi/TVBox 宿主对象 self.net（req/json/map/cached）与 self.local（get/set）：此前依赖这两个对象的三类直播聚合源调用抛 AttributeError 被源自身 except 吞成空数据，表现为「源能加载但首页/分类/详情全空」。另修 t4_api 回填对 __slots__/只读 property 源的装载失败（只降级不阻断）。v1.2.1：引擎同步移动端 1.2.1 性能重构——读方法（home/category/search/detail）绕实例锁并发执行（切分类立即响应）；热路径零锁化（每调用 INFO 日志/实例键 sha256/全局锁×3/O(n) LRU 遍历全部消除）；PC 侧独有优化：worker 源文件三次 stat 探测改 dict 缓存、每请求 stdout 日志静音、Dart 端 HTTP keep-alive 连接复用（此前每调用新建 TCP）。v1.1.2：引擎同步 1.1.6——T3 桩代理地址跨源污染根修。v1.1.1：引擎同步 1.1.5——localProxy 槽文件大载荷直传根修；worker /ping 新增 engine_md5 引擎指纹（插件升级后残留旧 worker 不再被收养复用）。v1.1.0：新增 PC 端 py 源本地执行 worker。v1.0.0：首发。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
-      "md5": "6a4878be4e8fb9a48423e0ff5bb02980",
+      "changelog": "v1.2.3：更新爬虫 worker，配合新版 Windows 本体启用模拟 /sdcard 映射与防误删保护；现有 v1.3.9 没有本体接线，更新插件后仍可运行普通源，但不会启用映射。CPython 与预装依赖不变。v1.2.2：兼容性升级（纯增量，旧写法的 py 源零影响）——注入 FongMi/TVBox 宿主对象 self.net（req/json/map/cached）与 self.local（get/set）：此前依赖这两个对象的三类直播聚合源调用抛 AttributeError 被源自身 except 吞成空数据，表现为「源能加载但首页/分类/详情全空」。另修 t4_api 回填对 __slots__/只读 property 源的装载失败（只降级不阻断）。v1.2.1：引擎同步移动端 1.2.1 性能重构——读方法（home/category/search/detail）绕实例锁并发执行（切分类立即响应）；热路径零锁化（每调用 INFO 日志/实例键 sha256/全局锁×3/O(n) LRU 遍历全部消除）；PC 侧独有优化：worker 源文件三次 stat 探测改 dict 缓存、每请求 stdout 日志静音、Dart 端 HTTP keep-alive 连接复用（此前每调用新建 TCP）。v1.1.2：引擎同步 1.1.6——T3 桩代理地址跨源污染根修。v1.1.1：引擎同步 1.1.5——localProxy 槽文件大载荷直传根修；worker /ping 新增 engine_md5 引擎指纹（插件升级后残留旧 worker 不再被收养复用）。v1.1.0：新增 PC 端 py 源本地执行 worker。v1.0.0：首发。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
+      "md5": "74d321e6a9b967a8ff4d6a383dacb9dc",
       "platforms": [
         "win32"
       ],
