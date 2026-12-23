@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-23T02:13:49+08:00",
+  "updatedAt": "2026-12-23T08:26:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -784,15 +784,15 @@
       "id": "pan-driver",
       "name": "网盘驱动服务",
       "author": "hjdhnx",
-      "desc": "DsPlayer 网盘驱动服务 v1.0.0（协议逐家移植自 github.com/z7786/wenxi 文析助手 commit 97d6a05，AGPL-3.0，原许可随包）：夸克 / UC / 阿里 / 百度 / 迅雷 / 123 / 移动 / 天翼 / 光鸭 / 蓝奏 / 联通 / 115 / 城通 / 蓝奏优享 / 微云 / 小飞机 / PikPak 共 17 家的登录、分享链接有效性检测、分享解析与列目录、取播放直链，经本机回环 HTTP（127.0.0.1:5870，令牌鉴权）供本体调用。单文件 bundle 形态（零 node_modules，包体约 0.25MB）；需先装 nodejs 运行时插件（Windows 侧为 nodejs-win）。需 DsPlayer 本体 ≥1.3.10（已接线：网盘管理「网盘账号」登录入口 + Web 源 fm.pan 网盘检测与播放）。凭据只存在本体、随请求下发，服务不落盘任何账号信息；各网盘名称归对应服务商所有，非官方客户端。",
-      "version": "1.0.0",
+      "desc": "DsPlayer 网盘驱动服务 v1.0.1（协议逐家移植自 github.com/z7786/wenxi 文析助手 commit 97d6a05，AGPL-3.0，原许可随包）：夸克 / UC / 阿里 / 百度 / 迅雷 / 123 / 移动 / 天翼 / 光鸭 / 蓝奏 / 联通 / 115 / 城通 / 蓝奏优享 / 微云 / 小飞机 / PikPak 共 17 家的登录、分享链接有效性检测、分享解析与列目录、取播放直链，经本机回环 HTTP（127.0.0.1:5870，令牌鉴权）供本体调用。单文件 bundle 形态（零 node_modules，包体约 0.25MB）；需先装 nodejs 运行时插件（Windows 侧为 nodejs-win）。需 DsPlayer 本体 ≥1.3.10（已接线：网盘管理「网盘账号」登录入口 + Web 源 fm.pan 网盘检测与播放）。凭据只存在本体、随请求下发，服务不落盘任何账号信息；各网盘名称归对应服务商所有，非官方客户端。",
+      "version": "1.0.1",
       "type": "server",
       "category": "app",
       "subCategory": "resource",
-      "url": "packages/pan-driver-1.0.0.zip",
-      "size": 258267,
-      "md5": "82029c49859563cf216c0d804bbffdf0",
-      "changelog": "v1.0.0 首版：17 家网盘驱动全部照 wenxi 移植（登录 / 分享检测 / 分享解析 / 取链；口令解析、上传与文件管理类操作未做）。服务无状态，凭据随请求带入、变更随响应带回，由本体保存；令牌启动时写入 filesDir/pan-driver/token。离线用例 343 例全过，本机起服务对 17 家逐条真连冒烟通过。本体壳侧已接线（minApp 抬至 1.3.10）：网盘账号登录分区、Web 源 fm.pan 检测与播放、文件选择与 need_web 网页采集均已通；真实账号的登录到播放待逐家真机验收。",
+      "url": "packages/pan-driver-1.0.1.zip",
+      "size": 257996,
+      "md5": "78b49927ad4dd95f9e45dc160ba65596",
+      "changelog": "v1.0.1：修复 Android 上服务进程启动后立即退出（exit 0、端口不监听）——入口原以 require.main 判定是否启动，在壳子的 FUSE 引导器加载方式下判断恒假；现改为入口无条件启动（小米真机验证：服务运行、网盘账号分区列出 17 家）。v1.0.0 首版：17 家网盘驱动全部照 wenxi 移植（登录 / 分享检测 / 分享解析 / 取链；口令解析、上传与文件管理类操作未做）。服务无状态，凭据随请求带入、变更随响应带回，由本体保存；令牌启动时写入 filesDir/pan-driver/token。离线用例 343 例全过；真实账号的登录到播放待逐家真机验收。",
       "tags": [
         "服务",
         "网盘"
