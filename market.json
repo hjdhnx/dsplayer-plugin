@@ -2,24 +2,24 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-23T09:20:00+08:00",
+  "updatedAt": "2026-12-24T08:00:09+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
       "name": "媒体代理服务",
       "author": "hjdhnx",
-      "desc": "Go 媒体代理服务（leader-follower 流式分段引擎，秒级起播，支持 Range/拖动）。以子进程方式运行，配置启动参数与环境变量后由宿主拉起。",
-      "version": "1.2.2",
+      "desc": "Go 媒体代理服务，支持 HTTP Range 与流式分段，可由 DsPlayer 作为子进程启动。",
+      "version": "1.2.3",
       "type": "import",
-      "size": 2034189,
-      "url": "packages/mediaProxy-1.2.2.zip",
+      "size": 2030744,
+      "url": "packages/mediaProxy-1.2.3.zip",
       "icon": "icons/mediaProxy.png",
       "tags": [
         "网络",
         "服务"
       ],
-      "changelog": "v1.2.2：单平台拆包——本条目改为只面向 Android，包内仅含 Android 二进制（与 1.2.1 完全相同，同源同 md5），瘦身约 2.4MB；Windows 用户请安装新条目「媒体代理服务（Windows）」（mediaProxy-win）。已装 1.2.1 的 Android 用户常规更新即可，二进制与行为零变化。",
-      "md5": "cd20bd32fb9e7b2c41cb6a82872fce7d",
+      "changelog": "v1.2.3：将最先收到的媒体数据立即交给播放器，后续保留分段预读，减轻慢源起播等待；修复分段响应异常时可能重复或跳过数据的问题。沿用原服务地址与参数，1.2.2 保留作回滚备用。",
+      "md5": "c427e5d9142c749a847f7ea60c89df3c",
       "platforms": [
         "android"
       ],
@@ -29,7 +29,52 @@
       "id": "mediaProxy-win",
       "name": "媒体代理服务（Windows）",
       "author": "hjdhnx",
-      "desc": "Go 媒体代理服务（leader-follower 流式分段引擎，秒级起播，支持 Range/拖动）。以子进程方式运行，配置启动参数与环境变量后由宿主拉起。",
+      "desc": "Go 媒体代理服务，支持 HTTP Range 与流式分段，可由 DsPlayer 作为子进程启动。",
+      "version": "1.0.1",
+      "type": "import",
+      "size": 2379913,
+      "url": "packages/mediaProxy-win-1.0.1.zip",
+      "icon": "icons/mediaProxy.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.0.1：与 Android 版同步，将最先收到的媒体数据立即交给播放器，后续保留分段预读，减轻慢源起播等待；修复分段响应异常时可能重复或跳过数据的问题。沿用原服务地址与参数，1.0.0 保留作回滚备用。",
+      "md5": "2d9e4dbed74ee1044aaddcf5b6f6ad5e",
+      "platforms": [
+        "win32"
+      ],
+      "minApp": "0.9.4",
+      "category": "env"
+    },
+    {
+      "id": "mediaProxy-legacy",
+      "name": "媒体代理服务（1.2.2 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "Android 版媒体代理服务 1.2.2，仅供新版异常时临时回退，不在市场展示。",
+      "version": "1.2.2",
+      "type": "import",
+      "size": 2034189,
+      "url": "packages/mediaProxy-1.2.2.zip",
+      "icon": "icons/mediaProxy.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.2.2：单平台拆包，包内仅含 Android 二进制。",
+      "md5": "cd20bd32fb9e7b2c41cb6a82872fce7d",
+      "platforms": [
+        "android"
+      ],
+      "category": "env",
+      "delisted": true,
+      "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy 条目。"
+    },
+    {
+      "id": "mediaProxy-win-legacy",
+      "name": "媒体代理服务（Windows，1.0.0 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "Windows 版媒体代理服务 1.0.0，仅供新版异常时临时回退，不在市场展示。",
       "version": "1.0.0",
       "type": "import",
       "size": 2384189,
@@ -39,13 +84,15 @@
         "网络",
         "服务"
       ],
-      "changelog": "首发：从 mediaProxy 1.2.1 合包拆出的 Windows 独立条目——win 二进制与 1.2.1 完全相同（同源同 md5），包内不再携带 Android 二进制。此前在 PC 已装 1.2.1 合包的可继续使用（已装条目豁免显示），换装本条目与否自行决定，不做自动迁移。默认端口 5575（插件卡可改）。",
+      "changelog": "v1.0.0：Windows 独立条目首发，包内仅含 Windows 二进制。",
       "md5": "ca204b4ae69bb9e66fd84d550a5fdb24",
       "platforms": [
         "win32"
       ],
       "minApp": "0.9.4",
-      "category": "env"
+      "category": "env",
+      "delisted": true,
+      "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy-win 条目。"
     },
     {
       "id": "nodejs",

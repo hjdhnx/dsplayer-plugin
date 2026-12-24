@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（72 个条目 = 环境 36 + 资源 20 + 应用 16）
+## 当前收录（74 个条目 = 环境 38 + 资源 20 + 应用 16）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用。**2026-12-18 应用拆「资源/应用」**：`category` 保持 `env`/`app` 两值不变（**旧版 DsPlayer 只认 category，资源类条目仍归「应用」可见，不会漏条**）；`category=app` 的条目用 `subCategory` 细分：`resource`=资源（服务/源码/资源包等与 DsPlayer 强相关、要走 dsplayer 目录或服务链路）；`app`=应用（独立第三方 APK，与 DsPlayer 无直接耦合，按推荐安装）。市场内按类别过滤（全类别/环境/资源/应用），默认展示「环境」。
 
@@ -14,8 +14,10 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 
 | 条目 | id | 版本 | type | 包 |
 |---|---|---|---|---|
-| 媒体代理服务 | `mediaProxy` | 1.2.2 | import（zip；platforms=android） | `packages/mediaProxy-1.2.2.zip` |
-| 媒体代理服务（Windows） | `mediaProxy-win` | 1.0.0 | import（zip；platforms=win32，minApp 0.9.4） | `packages/mediaProxy-win-1.0.0.zip` |
+| 媒体代理服务 | `mediaProxy` | 1.2.3 | import（zip；platforms=android） | `packages/mediaProxy-1.2.3.zip` |
+| 媒体代理服务（Windows） | `mediaProxy-win` | 1.0.1 | import（zip；platforms=win32，minApp 0.9.4） | `packages/mediaProxy-win-1.0.1.zip` |
+| ~~媒体代理服务（1.2.2 回滚备用）~~ | `mediaProxy-legacy` | 1.2.2 | import（zip；platforms=android）**已下架**（`delisted: true`；原包原路径保留） | `packages/mediaProxy-1.2.2.zip` |
+| ~~媒体代理服务（Windows，1.0.0 回滚备用）~~ | `mediaProxy-win-legacy` | 1.0.0 | import（zip；platforms=win32，minApp 0.9.4）**已下架**（`delisted: true`；原包原路径保留） | `packages/mediaProxy-win-1.0.0.zip` |
 | Node.js 运行时 | `nodejs` | 1.0.0 | import（zip；platforms=android） | `packages/nodejs-1.0.0.zip` |
 | Node.js 运行时（32 位设备） | `nodejs-arm32` | 1.0.0 | import（zip；abis=armeabi-v7a 补位包，minApp 1.1.11；platforms=android） | `packages/nodejs-arm32-1.0.0.zip` |
 | Node.js 运行时（Windows） | `nodejs-win` | 1.0.0 | import（zip；platforms=win32，minApp 0.9.4） | `packages/nodejs-win-1.0.0.zip` |
@@ -104,7 +106,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 
 | 条目 | 当前版本 | 要点 |
 |---|---|---|
-| `mediaProxy` | 1.2.2 | **1.2.2 单平台拆包（MARKET-PLATFORM-ADAPT）**：双平台合包按平台拆为两个独立条目——`mediaProxy` 只面向 Android（1.2.2，包内仅 ELF，与 1.2.1 二进制同源同 md5，瘦身约 2.4MB）+ 新条目 `mediaProxy-win`（1.0.0 起独立版本线，包内仅 PE）。已装 1.2.1 合包的 Windows 用户不做自动迁移（已装豁免显示，装新卸旧自定）。此前 1.2.1 纠正 1.2.0 win 二进制误用旧源构建（win/android 同源同引擎 leader-follower 流式分段） |
+| `mediaProxy` / `mediaProxy-win` | 1.2.3 / 1.0.1 | 两平台同步更新：将最先收到的媒体数据立即交给播放器，后续保留分段预读，减轻慢源起播等待；修复分段响应异常时可能重复或跳过数据的问题。保持原服务地址与启动参数。上一版 Android 1.2.2、Windows 1.0.0 原包经下架条目保留，仅供回滚。此前 1.2.2 起按平台拆包；Windows 已装 1.2.1 合包的用户不做自动迁移。 |
 | `php` | 1.3.2 | 1.3.2 t4_demo BaseSpider 代理统一：`getProxyUrl()` 拿本源代理基址（php -S 通道 run() 自感知自身脚本 `?do=proxy&` 端点；drpyS 桥通道接服务层 env 注入）+ `localProxy($params)` 钩子与 `do=proxy` 分发（五元组契约直出，空图透明 GIF 兜底）——php 源代理写法与其他引擎统一，配套壳内《源本地代理指南》。已装旧版：服务页「示例」重释放 t4_demo 壳文件后重启 T4-PHP 服务生效（自带 lib/spider.php 改过的不覆盖）。drpyS 侧配套改动在 drpy-node 仓（_bridge.php env 注入 + php.js methodMapping） |
 | `python` | 1.0.2 | CPython 3.12.15（musl）独立进程运行时，对齐 nodejs/php 服务形态。插件卡专属「依赖管理」（pip 装卸/刷新/搜索/二次确认）+「爬虫一键装」九件套。**1.0.2 鸿蒙 4.2 兼容两连修**：TMPDIR/HOME 注入插件内可写目录（部分 ROM 无 HOME 无 /tmp，pip 报 No usable temporary directory）；musl 平台探测 spawn 失败防御（部分 ROM fork/exec 受限报 /lib/ld-musl ENOENT 整包失败，现回落伪造标签照常装 musllinux wheel）。1.0.1 pip 平台标签修复（musllinux wheel 识别，lxml/pycryptodome 等 C 扩展免编译直装）。内置 DNS shim + CA + py.sh wrapper。需 DsPlayer 0.8.5+。fastapi 不可用（pydantic-core 无 musl wheel），Flask/标准库可用 |
 | `mpv` | 1.0.5 | 1.0.5 换 2026-11-19 libmpv 构建（开源仓 build-20261119-bc71e09）：补 PGS 图形字幕解码（蓝光原盘 hdmv_pgs_subtitle 字幕轨此前 MPV 下不出字，Exo 正常）；bv2C/DASH 既有能力不变，libmpv 导出符号面未动，双 ABI 同构建（x86_64 一并脱离 20260824 旧包）；小米真机 mpv 内核起播回归通过；1.0.4 修 bytevc2 私有 codec id 双雷（0x21002 撞官方 VNULL 连续枚举值；desc 表按 id 升序 bsearch 下表尾插小值 id 必失配）——定稿 0x21004（ANULL 后空位）+ desc 表尾插入，真机 mpv 内核 Selected decoder: bytevc2 全片播放验证；1.0.3 libmpv 重编接入 ByteVC2 软解（B 站 bv2C 私有编码，bv2C 封装与 hvc1 壳伪装均可识别，mpv 内核直接软解播放；仅 arm64，随带 libbyteVC2dec.so 由 linker 按 DT_NEEDED 递归加载）；1.0.2 libmpv 重编入 DASH（MPD）demuxer（上游缺 libxml2 致 `ff_dash_demuxer` 未编入）；内核 1.2.5 → 1.2.6 |
