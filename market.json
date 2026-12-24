@@ -71,29 +71,6 @@
       "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy 条目。"
     },
     {
-      "id": "mediaProxy-1.2.3-legacy",
-      "name": "媒体代理服务（1.2.3 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "Android 版媒体代理服务 1.2.3，仅供回滚，不在市场展示。",
-      "version": "1.2.3",
-      "type": "import",
-      "size": 2030744,
-      "url": "packages/mediaProxy-1.2.3.zip",
-      "icon": "icons/mediaProxy.png",
-      "tags": [
-        "网络",
-        "服务"
-      ],
-      "changelog": "v1.2.3：首批媒体数据及时输出，并加强分段数据连续性。",
-      "md5": "c427e5d9142c749a847f7ea60c89df3c",
-      "platforms": [
-        "android"
-      ],
-      "category": "env",
-      "delisted": true,
-      "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy 条目。"
-    },
-    {
       "id": "mediaProxy-win-1.0.1-legacy",
       "name": "媒体代理服务（Windows，1.0.1 回滚备用）",
       "author": "hjdhnx",
@@ -109,53 +86,6 @@
       ],
       "changelog": "v1.0.1：首批媒体数据及时输出，并加强分段数据连续性。",
       "md5": "2d9e4dbed74ee1044aaddcf5b6f6ad5e",
-      "platforms": [
-        "win32"
-      ],
-      "minApp": "0.9.4",
-      "category": "env",
-      "delisted": true,
-      "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy-win 条目。"
-    },
-    {
-      "id": "mediaProxy-legacy",
-      "name": "媒体代理服务（1.2.2 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "Android 版媒体代理服务 1.2.2，仅供新版异常时临时回退，不在市场展示。",
-      "version": "1.2.2",
-      "type": "import",
-      "size": 2034189,
-      "url": "packages/mediaProxy-1.2.2.zip",
-      "icon": "icons/mediaProxy.png",
-      "tags": [
-        "网络",
-        "服务"
-      ],
-      "changelog": "v1.2.2：单平台拆包，包内仅含 Android 二进制。",
-      "md5": "cd20bd32fb9e7b2c41cb6a82872fce7d",
-      "platforms": [
-        "android"
-      ],
-      "category": "env",
-      "delisted": true,
-      "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy 条目。"
-    },
-    {
-      "id": "mediaProxy-win-legacy",
-      "name": "媒体代理服务（Windows，1.0.0 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "Windows 版媒体代理服务 1.0.0，仅供新版异常时临时回退，不在市场展示。",
-      "version": "1.0.0",
-      "type": "import",
-      "size": 2384189,
-      "url": "packages/mediaProxy-win-1.0.0.zip",
-      "icon": "icons/mediaProxy.png",
-      "tags": [
-        "网络",
-        "服务"
-      ],
-      "changelog": "v1.0.0：Windows 独立条目首发，包内仅含 Windows 二进制。",
-      "md5": "ca204b4ae69bb9e66fd84d550a5fdb24",
       "platforms": [
         "win32"
       ],

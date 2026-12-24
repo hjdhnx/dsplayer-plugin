@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（77 个条目 = 环境 41 + 资源 20 + 应用 16）
+## 当前收录（74 个条目 = 环境 38 + 资源 20 + 应用 16）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用。**2026-12-18 应用拆「资源/应用」**：`category` 保持 `env`/`app` 两值不变（**旧版 DsPlayer 只认 category，资源类条目仍归「应用」可见，不会漏条**）；`category=app` 的条目用 `subCategory` 细分：`resource`=资源（服务/源码/资源包等与 DsPlayer 强相关、要走 dsplayer 目录或服务链路）；`app`=应用（独立第三方 APK，与 DsPlayer 无直接耦合，按推荐安装）。市场内按类别过滤（全类别/环境/资源/应用），默认展示「环境」。
 
@@ -17,10 +17,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | 媒体代理服务 | `mediaProxy` | 1.2.5 | import（zip；platforms=android） | `packages/mediaProxy-1.2.5.zip` |
 | 媒体代理服务（Windows） | `mediaProxy-win` | 1.0.2 | import（zip；platforms=win32，minApp 0.9.4） | `packages/mediaProxy-win-1.0.2.zip` |
 | ~~媒体代理服务（1.2.4 回滚备用）~~ | `mediaProxy-1.2.4-legacy` | 1.2.4 | import（zip；platforms=android）**已下架**（原包原路径保留） | `packages/mediaProxy-1.2.4.zip` |
-| ~~媒体代理服务（1.2.3 回滚备用）~~ | `mediaProxy-1.2.3-legacy` | 1.2.3 | import（zip；platforms=android）**已下架**（原包原路径保留） | `packages/mediaProxy-1.2.3.zip` |
 | ~~媒体代理服务（Windows，1.0.1 回滚备用）~~ | `mediaProxy-win-1.0.1-legacy` | 1.0.1 | import（zip；platforms=win32，minApp 0.9.4）**已下架**（原包原路径保留） | `packages/mediaProxy-win-1.0.1.zip` |
-| ~~媒体代理服务（1.2.2 回滚备用）~~ | `mediaProxy-legacy` | 1.2.2 | import（zip；platforms=android）**已下架**（`delisted: true`；原包原路径保留） | `packages/mediaProxy-1.2.2.zip` |
-| ~~媒体代理服务（Windows，1.0.0 回滚备用）~~ | `mediaProxy-win-legacy` | 1.0.0 | import（zip；platforms=win32，minApp 0.9.4）**已下架**（`delisted: true`；原包原路径保留） | `packages/mediaProxy-win-1.0.0.zip` |
 | Node.js 运行时 | `nodejs` | 1.0.0 | import（zip；platforms=android） | `packages/nodejs-1.0.0.zip` |
 | Node.js 运行时（32 位设备） | `nodejs-arm32` | 1.0.0 | import（zip；abis=armeabi-v7a 补位包，minApp 1.1.11；platforms=android） | `packages/nodejs-arm32-1.0.0.zip` |
 | Node.js 运行时（Windows） | `nodejs-win` | 1.0.0 | import（zip；platforms=win32，minApp 0.9.4） | `packages/nodejs-win-1.0.0.zip` |
