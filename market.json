@@ -2,24 +2,24 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-24T08:00:09+08:00",
+  "updatedAt": "2026-12-24T17:48:04+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
       "name": "媒体代理服务",
       "author": "hjdhnx",
       "desc": "Go 媒体代理服务，支持 HTTP Range 与流式分段，可由 DsPlayer 作为子进程启动。",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "type": "import",
-      "size": 2030744,
-      "url": "packages/mediaProxy-1.2.3.zip",
+      "size": 2858334,
+      "url": "packages/mediaProxy-1.2.4.zip",
       "icon": "icons/mediaProxy.png",
       "tags": [
         "网络",
         "服务"
       ],
-      "changelog": "v1.2.3：将最先收到的媒体数据立即交给播放器，后续保留分段预读，减轻慢源起播等待；修复分段响应异常时可能重复或跳过数据的问题。沿用原服务地址与参数，1.2.2 保留作回滚备用。",
-      "md5": "c427e5d9142c749a847f7ea60c89df3c",
+      "changelog": "v1.2.4：支持新版 DsPlayer 的网盘外部 Go 加速；普通文件使用受管本机播放会话，按设置分段并发。旧版 DsPlayer 和原服务接口保持兼容。v1.2.3：首批媒体数据及时输出，并加强分段数据连续性。",
+      "md5": "c1d1586b7061efc1d2363475e11f3001",
       "platforms": [
         "android"
       ],
@@ -30,6 +30,51 @@
       "name": "媒体代理服务（Windows）",
       "author": "hjdhnx",
       "desc": "Go 媒体代理服务，支持 HTTP Range 与流式分段，可由 DsPlayer 作为子进程启动。",
+      "version": "1.0.2",
+      "type": "import",
+      "size": 3224275,
+      "url": "packages/mediaProxy-win-1.0.2.zip",
+      "icon": "icons/mediaProxy.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.0.2：同步 Android 版，支持新版 DsPlayer 的网盘外部 Go 加速；普通文件使用受管本机播放会话，按设置分段并发。旧版 DsPlayer 和原服务接口保持兼容。v1.0.1：首批媒体数据及时输出，并加强分段数据连续性。",
+      "md5": "b9d23d51b974ef977c4ebfcd87ce34e6",
+      "platforms": [
+        "win32"
+      ],
+      "minApp": "0.9.4",
+      "category": "env"
+    },
+    {
+      "id": "mediaProxy-1.2.3-legacy",
+      "name": "媒体代理服务（1.2.3 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "Android 版媒体代理服务 1.2.3，仅供回滚，不在市场展示。",
+      "version": "1.2.3",
+      "type": "import",
+      "size": 2030744,
+      "url": "packages/mediaProxy-1.2.3.zip",
+      "icon": "icons/mediaProxy.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.2.3：首批媒体数据及时输出，并加强分段数据连续性。",
+      "md5": "c427e5d9142c749a847f7ea60c89df3c",
+      "platforms": [
+        "android"
+      ],
+      "category": "env",
+      "delisted": true,
+      "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy 条目。"
+    },
+    {
+      "id": "mediaProxy-win-1.0.1-legacy",
+      "name": "媒体代理服务（Windows，1.0.1 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "Windows 版媒体代理服务 1.0.1，仅供回滚，不在市场展示。",
       "version": "1.0.1",
       "type": "import",
       "size": 2379913,
@@ -39,13 +84,15 @@
         "网络",
         "服务"
       ],
-      "changelog": "v1.0.1：与 Android 版同步，将最先收到的媒体数据立即交给播放器，后续保留分段预读，减轻慢源起播等待；修复分段响应异常时可能重复或跳过数据的问题。沿用原服务地址与参数，1.0.0 保留作回滚备用。",
+      "changelog": "v1.0.1：首批媒体数据及时输出，并加强分段数据连续性。",
       "md5": "2d9e4dbed74ee1044aaddcf5b6f6ad5e",
       "platforms": [
         "win32"
       ],
       "minApp": "0.9.4",
-      "category": "env"
+      "category": "env",
+      "delisted": true,
+      "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy-win 条目。"
     },
     {
       "id": "mediaProxy-legacy",
