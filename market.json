@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-25T18:30:00+08:00",
+  "updatedAt": "2026-12-27T16:30:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -340,18 +340,18 @@
       "id": "mpv",
       "name": "MPV 播放内核",
       "author": "hjdhnx",
-      "desc": "提供全功能 MPV 内核（v1.2.6）：新增 DASH（MPD）原生播放支持、PGS 图形字幕、超分 shader、截图、广协议支持。导入后以应用内组件形态生效，可在「插件」页切换播放内核。",
-      "version": "1.0.5",
+      "desc": "提供全功能 MPV 内核（libmpv mpv 0.42.0）：新增 DASH（MPD）原生播放支持、PGS 图形字幕、超分 shader、截图、广协议支持。导入后以应用内组件形态生效，可在「插件」页切换播放内核。",
+      "version": "1.0.7",
       "type": "import",
-      "size": 16734271,
-      "url": "packages/mpv-1.0.5.apk",
+      "size": 16921987,
+      "url": "packages/mpv-1.0.7.apk",
       "icon": "icons/mpv.png",
       "tags": [
         "内核"
       ],
-      "md5": "48b34f3a90ae0c406d6f1e1511ec9f27",
+      "md5": "c4d32201a296fbc43483ce3840df3596",
       "category": "env",
-      "changelog": "1.0.5 换 2026-11-19 libmpv 构建（开源仓 build-20261119-bc71e09）：补 PGS 图形字幕解码——蓝光原盘 hdmv_pgs_subtitle 字幕轨此前 MPV 下不出字（Exo 正常）；bv2C/DASH 等既有能力不变，libmpv 导出符号面未动。小米真机 mpv 内核起播回归通过。1.0.4 修复 1.0.3 的 bytevc2 私有 codec id 两雷：0x21002 撞官方 VNULL（连续枚举自动值）、desc 表按 id 升序 bsearch 下表尾插小值必失配——定稿 0x21004（ANULL 后空位）+ desc 表尾插入；真机 mpv 内核 Selected decoder: bytevc2 全片播放验证。1.0.3 首版接入 ByteVC2 软解。",
+      "changelog": "1.0.7 libmpv 升 mpv 0.42.0 + libplacebo 7.387.0（FFmpeg 9.0.3 不变，开源仓 build-20261226-bccefd9）：mpv 0.42 起 tls-verify 默认行为变化，本体已适配以保持现有播放行为；PGS 图形字幕 / bv2C 软解 / DASH 能力不变。建议搭配 DsPlayer 1.4.3 及以上版本使用。1.0.3 的 bytevc2 私有 codec id 两雷：0x21002 撞官方 VNULL（连续枚举自动值）、desc 表按 id 升序 bsearch 下表尾插小值必失配——定稿 0x21004（ANULL 后空位）+ desc 表尾插入；真机 mpv 内核 Selected decoder: bytevc2 全片播放验证。1.0.3 首版接入 ByteVC2 软解。",
       "abis": [
         "arm64-v8a",
         "x86_64"
@@ -365,17 +365,17 @@
       "name": "MPV 播放内核（32 位设备）",
       "author": "hjdhnx",
       "desc": "MPV 播放内核的 32 位（armeabi-v7a）构建，供 32 位安卓设备/老电视使用；导入后以应用内组件形态生效，可在「插件」页切换播放内核。64 位设备请装「MPV 播放内核」。不含 DASH（MPD）与 bv2C 软解（32 位无相应解码库，MPD 自动回落 Exo 内核）。",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "type": "import",
-      "size": 7220816,
-      "url": "packages/mpv-arm32-1.0.0.apk",
+      "size": 7785797,
+      "url": "packages/mpv-arm32-1.0.1.apk",
       "icon": "icons/mpv.png",
       "tags": [
         "内核"
       ],
-      "md5": "7027dd4911891b67c9445463bab41187",
+      "md5": "5d329b48d7674076671b1b8b66145e88",
       "category": "env",
-      "changelog": "首版（arm32 补位包，版本独立线）：三件套 so 单源取 media_kit_libs_android_video 钉定的 libmpv-android-video-build 20260824 v7a 构建（mpv v0.41.0，与 64 位包 helper/event_loop 同源同字节；fork 的 bytevc2 版 v7a 硬链 32 位缺失的解码库故不可用）。需 DsPlayer 1.1.10+（插件中心 ABI 矩阵开放 v7a）。",
+      "changelog": "1.0.1 同步升 libmpv mpv 0.42.0（v7a 构建 build-20261226-bccefd9，与 64 位包同源同版本）。建议搭配 DsPlayer 1.4.3 及以上版本使用。首版（arm32 补位包，版本独立线）：三件套 so 单源取 media_kit_libs_android_video 钉定的 libmpv-android-video-build 20260824 v7a 构建（mpv v0.41.0，与 64 位包 helper/event_loop 同源同字节；fork 的 bytevc2 版 v7a 硬链 32 位缺失的解码库故不可用）。需 DsPlayer 1.1.10+（插件中心 ABI 矩阵开放 v7a）。",
       "abis": [
         "armeabi-v7a"
       ],
@@ -388,18 +388,18 @@
       "id": "mpv-win",
       "name": "MPV 内核（Windows）",
       "author": "hjdhnx",
-      "desc": "libmpv-2.dll（Windows x64，mpv v0.41.0 + ffmpeg N-124868 + libplacebo v7.365）——PC 端 MPV 播放内核。自 0.9.5 起 release 本体不含 libmpv，按需安装本插件；缺省内核为 MDK（内置），MPV 为可选内核（画质增强/高级配置场景）。",
-      "version": "1.0.0",
+      "desc": "libmpv-2.dll（Windows x64，mpv v0.42.0 + FFmpeg n9.0.3 + libplacebo v7.387.0）——PC 端 MPV 播放内核。自 0.9.5 起 release 本体不含 libmpv，按需安装本插件；缺省内核为 MDK（内置），MPV 为可选内核（画质增强/高级配置场景）。",
+      "version": "1.1.0",
       "type": "import",
-      "size": 15497186,
-      "url": "packages/mpv-win-1.0.0.zip",
+      "size": 19772609,
+      "url": "packages/mpv-win-1.1.0.zip",
       "icon": "icons/mpv.png",
       "tags": [
         "引擎",
         "内核"
       ],
-      "changelog": "首发：与历史内置 libmpv-2.dll 同源同字节（fork mpv-winbuild-cmake 20260607 构建，含 D3D11/NVDEC/Vulkan 硬解与 DASH/MPD 能力面）。需 DsPlayer 0.9.5+（native-lib 消费模式 + 延迟加载）。",
-      "md5": "f78d8e291750f3cc5b6da81bd95b1304",
+      "changelog": "1.1.0 libmpv-2.dll 升 mpv 0.42.0 + FFmpeg n9.0.3 + libplacebo 7.387.0（fork mpv-winbuild-cmake 分支 dsplayer/mpv-0.42 CI 构建，Release libmpv-0.42.0-20261227）。建议搭配 DsPlayer 1.4.3 及以上版本使用。首发：与历史内置 libmpv-2.dll 同源同字节（fork mpv-winbuild-cmake 20260607 构建，含 D3D11/NVDEC/Vulkan 硬解与 DASH/MPD 能力面）。需 DsPlayer 0.9.5+（native-lib 消费模式 + 延迟加载）。",
+      "md5": "c9cfd73d5282de4983602c5e1919be8f",
       "platforms": [
         "win32"
       ],
@@ -411,6 +411,50 @@
       "name": "IJK 播放内核",
       "author": "hjdhnx",
       "desc": "IJKPlayer 播放内核插件（CarGuo 修正版 ijkplayer，FFmpeg 全协议 + MediaCodec 硬解 + HTTPS/16K page size + bytevc2 私有编码软解）。安装后在设置「播放器内核」或播放器底栏切换 IJK；与 Exo/MPV 三内核任切。v1.1.0 起支持刷剧无缝切集（双播放器预载，需 DsPlayer 1.2.1+）。桥接式插件（必须 APK 安装，不支持 zip 导入）。",
+      "version": "1.2.0",
+      "type": "apk",
+      "size": 7240656,
+      "url": "packages/ijk-1.2.0.apk",
+      "icon": "icons/ijk.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "50728e20ea2627bed54a538e16a604b8",
+      "category": "env",
+      "changelog": "v1.2.0 ex_so 13.2.1→15.0.0（FFmpeg n4.3→n6.1.7 + OpenSSL 3.5.10）；arm64 三件套换为自编 bytevc2 版——整套替换，请勿与旧版 so 混装。建议搭配 DsPlayer 1.4.3 及以上版本使用。v1.1.1：内嵌字幕轨——轨道枚举/切换（getTracks/selectTrack，旧宿主自动跳过）+ 内嵌字幕 cue 直通（timedText 事件 → Dart 自绘层）；起播默认关闭内嵌字幕（防与外挂双显）。v1.1.0：无缝换集（双实例预载首帧后对调）。需 DsPlayer 1.2.2+。",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "ijk-arm32",
+      "name": "IJK 播放内核（32 位设备）",
+      "author": "hjdhnx",
+      "desc": "IJKPlayer 播放内核的 32 位（armeabi-v7a）构建（CarGuo 修正版，FFmpeg 全协议 + MediaCodec 硬解）。安装后在设置「播放器内核」或播放器底栏切换 IJK；与 Exo/MPV 三内核任切。v1.1.0 起支持刷剧无缝切集（代码与 64 位线同源同能力，需 DsPlayer 1.2.2+）。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「IJK 播放内核」。不含 bv2C 软解（32 位无该解码库）。",
+      "version": "1.2.0",
+      "type": "apk",
+      "size": 6037730,
+      "url": "packages/ijk-arm32-1.2.0.apk",
+      "icon": "icons/ijk.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "24d575ccd7ad3239da31c63cecee1e0c",
+      "category": "env",
+      "changelog": "v1.2.0 与主线同步：ex_so 13.2.1→15.0.0（FFmpeg n4.3→n6.1.7 + OpenSSL 3.5.10）。建议搭配 DsPlayer 1.4.3 及以上版本使用。v1.1.1：内嵌字幕轨（同主线）；32 位补位包无 bv2C 软解。v1.1.0：无缝换集。需 DsPlayer 1.2.2+。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.1.10",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "ijk-legacy",
+      "name": "IJK 播放内核（1.1.2 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "IJK 播放内核 1.1.2 回滚备用包，仅在 1.2.0 出问题时供临时回退，不在市场展示。保留原 arm64 安装包，正常请使用 `ijk` 条目。",
       "version": "1.1.2",
       "type": "apk",
       "size": 4234008,
@@ -424,13 +468,15 @@
       "changelog": "v1.1.2：修复无缝换集预载实例未默认关闭内嵌字幕的问题，避免换集后与外挂字幕双显；仍可手动选择内嵌字幕轨。v1.1.1：内嵌字幕轨——轨道枚举/切换（getTracks/selectTrack，旧宿主自动跳过）+ 内嵌字幕 cue 直通（timedText 事件 → Dart 自绘层）；起播默认关闭内嵌字幕（防与外挂双显）。v1.1.0：无缝换集（双实例预载首帧后对调）。需 DsPlayer 1.2.2+。",
       "platforms": [
         "android"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.1.1 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 ijk 1.1.2；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
     },
     {
-      "id": "ijk-arm32",
-      "name": "IJK 播放内核（32 位设备）",
+      "id": "ijk-arm32-legacy",
+      "name": "IJK 播放内核（1.1.2 回滚备用）（32 位设备）",
       "author": "hjdhnx",
-      "desc": "IJKPlayer 播放内核的 32 位（armeabi-v7a）构建（CarGuo 修正版，FFmpeg 全协议 + MediaCodec 硬解）。安装后在设置「播放器内核」或播放器底栏切换 IJK；与 Exo/MPV 三内核任切。v1.1.0 起支持刷剧无缝切集（代码与 64 位线同源同能力，需 DsPlayer 1.2.2+）。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「IJK 播放内核」。不含 bv2C 软解（32 位无该解码库）。",
+      "desc": "IJK 播放内核 1.1.2 回滚备用包，仅在 1.2.0 出问题时供临时回退，不在市场展示。保留原 armeabi-v7a 安装包，正常请使用 `ijk-arm32` 条目。",
       "version": "1.1.2",
       "type": "apk",
       "size": 4103622,
@@ -442,52 +488,6 @@
       "md5": "2023b2656ab1d76e0e81b247bfe65bc4",
       "category": "env",
       "changelog": "v1.1.2：修复无缝换集预载实例未默认关闭内嵌字幕的问题（同主线），避免换集后与外挂字幕双显；仍可手动选择内嵌字幕轨。v1.1.1：内嵌字幕轨（同主线）；32 位补位包无 bv2C 软解。v1.1.0：无缝换集。需 DsPlayer 1.2.2+。",
-      "abis": [
-        "armeabi-v7a"
-      ],
-      "minApp": "1.1.10",
-      "platforms": [
-        "android"
-      ]
-    },
-    {
-      "id": "ijk-legacy",
-      "name": "IJK 播放内核（1.1.1 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "IJK 播放内核 1.1.1 回滚备用包，仅在 1.1.2 出问题时供临时回退，不在市场展示。保留原 arm64 安装包，正常请使用 ijk 条目。",
-      "version": "1.1.1",
-      "type": "apk",
-      "size": 4233984,
-      "url": "packages/ijk-1.1.1.apk",
-      "icon": "icons/ijk.png",
-      "tags": [
-        "内核"
-      ],
-      "md5": "60715a4716367fcf10788a46bd6a6ee5",
-      "category": "env",
-      "changelog": "v1.1.1：内嵌字幕轨——轨道枚举/切换（getTracks/selectTrack，旧宿主自动跳过）+ 内嵌字幕 cue 直通（timedText 事件 → Dart 自绘层）；起播默认关闭内嵌字幕（防与外挂双显）。v1.1.0：无缝换集（双实例预载首帧后对调）。需 DsPlayer 1.2.2+。",
-      "platforms": [
-        "android"
-      ],
-      "delisted": true,
-      "delistedNote": "回滚备用档：原 1.1.1 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 ijk 1.1.2；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
-    },
-    {
-      "id": "ijk-arm32-legacy",
-      "name": "IJK 播放内核（32 位设备，1.1.1 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "IJK 播放内核 1.1.1 的 32 位（armeabi-v7a）回滚备用包，仅在 1.1.2 出问题时供临时回退，不在市场展示。保留原安装包，无 bv2C 软解，正常请使用 ijk-arm32 条目。",
-      "version": "1.1.1",
-      "type": "apk",
-      "size": 4103594,
-      "url": "packages/ijk-arm32-1.1.1.apk",
-      "icon": "icons/ijk.png",
-      "tags": [
-        "内核"
-      ],
-      "md5": "492afd90c21bf6e1952cc460851963a5",
-      "category": "env",
-      "changelog": "v1.1.1：内嵌字幕轨（同主线）；32 位补位包无 bv2C 软解。v1.1.0：无缝换集。需 DsPlayer 1.2.2+。",
       "abis": [
         "armeabi-v7a"
       ],
