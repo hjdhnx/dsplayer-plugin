@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-29T18:53:00+08:00",
+  "updatedAt": "2026-12-29T20:50:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1799,6 +1799,34 @@
       "name": "海阔小程序",
       "author": "hjdhnx",
       "desc": "海阔小程序完整运行时（159 API、60 栅格渲染、规则订阅、历史收藏）：Android 独立应用插件（自带引擎，与本体同源 miniapp_core），播放/音乐/下载经深链回 DsPlayer 本体；Windows/iOS 已随本体内置，无需安装。依赖 QJS 爬虫引擎（qjs so 跨包 dlopen，未装会引导安装）。",
+      "version": "1.0.1",
+      "type": "apk",
+      "category": "app",
+      "subCategory": "resource",
+      "pkg": "com.dsplayer.plugin.miniapp",
+      "size": 20528779,
+      "url": "packages/miniapp-1.0.1.apk",
+      "icon": "icons/miniapp.png",
+      "tags": [
+        "小程序",
+        "海阔",
+        "规则"
+      ],
+      "md5": "9f74fb68e45b09ba65e1f5e42d2677da",
+      "minApp": "1.4.4",
+      "changelog": "1.0.1：补启动器图标；小程序 tab/桌面快捷入口不再绕桩直达内置 UI（入口拆分闭环）；1.0.0 版同包体瘦身（20.3MB→19.5MB，本体资产包剔除）。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    {
+      "id": "miniapp-legacy",
+      "name": "海阔小程序（1.0.0 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "海阔小程序 1.0.0 原包，仅供回滚，不在市场展示。",
       "version": "1.0.0",
       "type": "apk",
       "category": "app",
@@ -1814,19 +1842,47 @@
       ],
       "md5": "878cd032b48303703dec22a7fbbdd806",
       "minApp": "1.4.4",
-      "changelog": "1.0.0：自 DsPlayer 本体拆分独立上架（Android）——自带引擎应用形态，首启从本体桩导出迁移规则/历史/收藏；Windows/iOS 仍为本体内置。上架当日包体瘦身重发（同版本覆盖）：--obfuscate 混淆 + 剔非 arm64 残留 so，21.4MB→20.3MB。本体资产包拆分再瘦身（同版本覆盖）：本体专属资产（Anime4K 着色器/示例源/网关网页等）随本体资产包从插件包剔除，20.3MB→19.5MB，功能无变化。",
+      "changelog": "1.0.0：自 DsPlayer 本体拆分独立上架（Android）+ 上架当日包体瘦身重发 + 本体资产包拆分再瘦身（20.3MB→19.5MB）。",
       "platforms": [
         "android"
       ],
       "abis": [
         "arm64-v8a"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.0.0 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 miniapp 1.0.1。"
     },
     {
       "id": "vpm-runtime",
       "name": "VPM 模块运行时",
       "author": "hjdhnx",
       "desc": "VPM 模块（.vpm）运行时插件：原生 vpm/SDK/catvod 自本体拆为独立 APK（纯 Kotlin 单包双 ABI，无 so）。装 .vpm 模块（含 catvod 源）需先装本运行时——未装时降级页直达本条目，装完自动续装暂存包；PC/iOS 硬屏蔽不可见。",
+      "version": "1.0.1",
+      "type": "apk",
+      "category": "env",
+      "pkg": "com.dsplayer.plugin.vpm",
+      "size": 1620885,
+      "url": "packages/vpm-runtime-1.0.1.apk",
+      "icon": "icons/vpm-runtime.png",
+      "tags": [
+        "运行时"
+      ],
+      "md5": "883a49f608c27d23a93076150fc3687b",
+      "minApp": "1.4.4",
+      "changelog": "1.0.1：补启动器图标；debug 本体被运行时白名单误拒致 runtime_missing 修复（白名单补 .debug + 绑定失败因人话化）；1.0.0 自 DsPlayer 本体拆分独立上架（feat/vpm-runtime-split 批 9）——本体删原生 vpm/SDK/catvod 留 Gate 桩，跨应用 Binder 协议通信。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ]
+    },
+    {
+      "id": "vpm-runtime-legacy",
+      "name": "VPM 模块运行时（1.0.0 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "VPM 模块运行时 1.0.0 原包，仅供回滚，不在市场展示。",
       "version": "1.0.0",
       "type": "apk",
       "category": "env",
@@ -1846,7 +1902,9 @@
       "abis": [
         "arm64-v8a",
         "armeabi-v7a"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.0.0 双 ABI 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 vpm-runtime 1.0.1。"
     }
   ]
 }
