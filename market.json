@@ -1804,7 +1804,7 @@
       "category": "app",
       "subCategory": "resource",
       "pkg": "com.dsplayer.plugin.miniapp",
-      "size": 24532607,
+      "size": 24532467,
       "url": "packages/miniapp-1.0.6.apk",
       "icon": "icons/miniapp.png",
       "tags": [
@@ -1812,7 +1812,7 @@
         "海阔",
         "规则"
       ],
-      "md5": "e7dd59a2b75364ec9fb9ec283dd8ef83",
+      "md5": "df9e8e5f25ef828fa20d1c18aafaf240",
       "minApp": "1.4.4",
       "changelog": "1.0.6：插件内补齐主题/皮肤/全局背景/本地化/Toast，内置 QJS so 免另装引擎，自带图片通道/存储权限回落，播放/Web/下载/投屏/音乐经深链回 DsPlayer 本体，首启自动导入宿主迁移的规则/历史/收藏。1.0.5：图标换新。1.0.4：桌面不显示图标，由 DsPlayer 小程序标签页拉起。1.0.3：修复弹层无响应。1.0.2：修复独立应用打开空白/Hive 报错。1.0.1：补启动器图标。1.0.0：拆分独立上架 + 资产包瘦身。",
       "platforms": [
