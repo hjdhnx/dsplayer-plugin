@@ -55,8 +55,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | 验证码识别服务 | `captcha-bypass` | 1.1.3 | import（zip；binary 运行时服务；platforms=android，abis=arm64-v8a，minApp 1.0.6）**大体积走 GitHub Release 分发** | `captcha-bypass-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.3/captcha-bypass-1.1.3.zip)） |
 | 验证码识别服务（Windows） | `captcha-bypass-win` | 1.1.3 | import（zip；binary 运行时服务；platforms=win32，minApp 0.9.4）**大体积走 GitHub Release 分发** | `captcha-bypass-win-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.3/captcha-bypass-win-1.1.3.zip)） |
 
-| VPM 模块运行时 | `vpm-runtime` | 1.0.1 | apk（Android 应用插件；纯 Kotlin 单包双 ABI arm64+v7a 无 so；装 .vpm 模块（含 catvod 源）需先装运行时——原生 vpm/SDK/catvod 自本体拆出，装完自动续装暂存包；platforms=android，minApp 1.4.4） | `packages/vpm-runtime-1.0.1.apk` |
-| ~~VPM 模块运行时（1.0.0 回滚备用）~~ | `vpm-runtime-legacy` | 1.0.0 | apk（Android 应用插件；platforms=android）**已下架**（`delisted: true`——仅作回滚备用，不对外展示；原包原路径保留） | `packages/vpm-runtime-1.0.0.apk` |
+| VPM 模块运行时 | `vpm-runtime` | 1.0.3 | apk（Android 应用插件；纯 Kotlin 单包双 ABI arm64+v7a 无 so；装 .vpm 模块（含 catvod 源）需先装运行时——原生 vpm/SDK/catvod 自本体拆出，装完自动续装暂存包；platforms=android，minApp 1.4.4） | `packages/vpm-runtime-1.0.3.apk` |
+| ~~VPM 模块运行时（1.0.1 回滚备用）~~ | `vpm-runtime-legacy` | 1.0.1 | apk（Android 应用插件；platforms=android）**已下架**（`delisted: true`——仅作回滚备用，不对外展示；原包原路径保留） | `packages/vpm-runtime-1.0.1.apk` |
 
 ### 资源（app · resource）
 

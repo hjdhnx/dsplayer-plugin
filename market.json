@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-29T23:10:00+08:00",
+  "updatedAt": "2026-12-30T00:10:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1857,6 +1857,32 @@
       "name": "VPM 模块运行时",
       "author": "hjdhnx",
       "desc": "VPM 模块（.vpm）运行时插件：原生 vpm/SDK/catvod 自本体拆为独立 APK（纯 Kotlin 单包双 ABI，无 so）。装 .vpm 模块（含 catvod 源）需先装本运行时——未装时降级页直达本条目，装完自动续装暂存包；PC/iOS 硬屏蔽不可见。",
+      "version": "1.0.3",
+      "type": "apk",
+      "category": "env",
+      "pkg": "com.dsplayer.plugin.vpm",
+      "size": 1621269,
+      "url": "packages/vpm-runtime-1.0.3.apk",
+      "icon": "icons/vpm-runtime.png",
+      "tags": [
+        "运行时"
+      ],
+      "md5": "72e6924fbe0dced373da2843e9f10a2a",
+      "minApp": "1.4.4",
+      "changelog": "1.0.3：修复打开模块页报「模块运行时未就绪」/「模块未启用」——打开前先 bind :vpm 服务并补一次 enable。1.0.1：补启动器图标；debug 本体白名单修复。1.0.0：自 DsPlayer 本体拆分独立上架。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ]
+    },
+    {
+      "id": "vpm-runtime-legacy",
+      "name": "VPM 模块运行时（1.0.1 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "VPM 模块运行时 1.0.1 原包，仅供回滚，不在市场展示。",
       "version": "1.0.1",
       "type": "apk",
       "category": "env",
@@ -1869,33 +1895,7 @@
       ],
       "md5": "883a49f608c27d23a93076150fc3687b",
       "minApp": "1.4.4",
-      "changelog": "1.0.1：补启动器图标；debug 本体被运行时白名单误拒致 runtime_missing 修复（白名单补 .debug + 绑定失败因人话化）；1.0.0 自 DsPlayer 本体拆分独立上架（feat/vpm-runtime-split 批 9）——本体删原生 vpm/SDK/catvod 留 Gate 桩，跨应用 Binder 协议通信。",
-      "platforms": [
-        "android"
-      ],
-      "abis": [
-        "arm64-v8a",
-        "armeabi-v7a"
-      ]
-    },
-    {
-      "id": "vpm-runtime-legacy",
-      "name": "VPM 模块运行时（1.0.0 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "VPM 模块运行时 1.0.0 原包，仅供回滚，不在市场展示。",
-      "version": "1.0.0",
-      "type": "apk",
-      "category": "env",
-      "pkg": "com.dsplayer.plugin.vpm",
-      "size": 1581173,
-      "url": "packages/vpm-runtime-1.0.0.apk",
-      "icon": "icons/vpm-runtime.png",
-      "tags": [
-        "运行时"
-      ],
-      "md5": "fa9c0246ddb1758f4e0a1075316137c4",
-      "minApp": "1.4.4",
-      "changelog": "1.0.0：自 DsPlayer 本体拆分独立上架（feat/vpm-runtime-split 批 9）——本体删原生 vpm/SDK/catvod 留 Gate 桩，跨应用 Binder 协议通信。",
+      "changelog": "1.0.1：补启动器图标；debug 本体白名单修复；1.0.0 自 DsPlayer 本体拆分独立上架。",
       "platforms": [
         "android"
       ],
@@ -1904,7 +1904,7 @@
         "armeabi-v7a"
       ],
       "delisted": true,
-      "delistedNote": "回滚备用档：原 1.0.0 双 ABI 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 vpm-runtime 1.0.1。"
+      "delistedNote": "回滚备用档：原 1.0.1 双 ABI 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 vpm-runtime 1.0.3。"
     }
   ]
 }
