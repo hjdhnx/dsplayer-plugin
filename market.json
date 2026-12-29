@@ -1778,7 +1778,7 @@
       "category": "app",
       "subCategory": "resource",
       "pkg": "com.dsplayer.plugin.miniapp",
-      "size": 21250230,
+      "size": 20468511,
       "url": "packages/miniapp-1.0.0.apk",
       "icon": "icons/miniapp.png",
       "tags": [
@@ -1786,9 +1786,9 @@
         "海阔",
         "规则"
       ],
-      "md5": "3c93d2ec64ca35de7b4c983940908d4f",
+      "md5": "878cd032b48303703dec22a7fbbdd806",
       "minApp": "1.4.4",
-      "changelog": "1.0.0：自 DsPlayer 本体拆分独立上架（Android）——自带引擎应用形态，首启从本体桩导出迁移规则/历史/收藏；Windows/iOS 仍为本体内置。上架当日包体瘦身重发（同版本覆盖）：--obfuscate 混淆 + 剔非 arm64 残留 so，21.4MB→20.3MB。",
+      "changelog": "1.0.0：自 DsPlayer 本体拆分独立上架（Android）——自带引擎应用形态，首启从本体桩导出迁移规则/历史/收藏；Windows/iOS 仍为本体内置。上架当日包体瘦身重发（同版本覆盖）：--obfuscate 混淆 + 剔非 arm64 残留 so，21.4MB→20.3MB。本体资产包拆分再瘦身（同版本覆盖）：本体专属资产（Anime4K 着色器/示例源/网关网页等）随本体资产包从插件包剔除，20.3MB→19.5MB，功能无变化。",
       "platforms": [
         "android"
       ],
