@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-29T20:50:00+08:00",
+  "updatedAt": "2026-12-29T22:50:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1799,6 +1799,34 @@
       "name": "海阔小程序",
       "author": "hjdhnx",
       "desc": "海阔小程序完整运行时（159 API、60 栅格渲染、规则订阅、历史收藏）：Android 独立应用插件（自带引擎，与本体同源 miniapp_core），播放/音乐/下载经深链回 DsPlayer 本体；Windows/iOS 已随本体内置，无需安装。依赖 QJS 爬虫引擎（qjs so 跨包 dlopen，未装会引导安装）。",
+      "version": "1.0.2",
+      "type": "apk",
+      "category": "app",
+      "subCategory": "resource",
+      "pkg": "com.dsplayer.plugin.miniapp",
+      "size": 20529419,
+      "url": "packages/miniapp-1.0.2.apk",
+      "icon": "icons/miniapp.png",
+      "tags": [
+        "小程序",
+        "海阔",
+        "规则"
+      ],
+      "md5": "ef0bfcf04836f4453aa3f6cfb2a6bbd4",
+      "minApp": "1.4.4",
+      "changelog": "1.0.2：修复独立应用打开空白/Hive 报错（启动时初始化路径与 Hive）。1.0.1：补启动器图标；小程序 tab/桌面快捷入口不再绕桩直达内置 UI（入口拆分闭环）。1.0.0：自 DsPlayer 本体拆分独立上架 + 资产包瘦身 20.3MB→19.5MB。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    {
+      "id": "miniapp-legacy",
+      "name": "海阔小程序（1.0.1 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "海阔小程序 1.0.1 原包，仅供回滚，不在市场展示。",
       "version": "1.0.1",
       "type": "apk",
       "category": "app",
@@ -1820,37 +1848,9 @@
       ],
       "abis": [
         "arm64-v8a"
-      ]
-    },
-    {
-      "id": "miniapp-legacy",
-      "name": "海阔小程序（1.0.0 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "海阔小程序 1.0.0 原包，仅供回滚，不在市场展示。",
-      "version": "1.0.0",
-      "type": "apk",
-      "category": "app",
-      "subCategory": "resource",
-      "pkg": "com.dsplayer.plugin.miniapp",
-      "size": 20468511,
-      "url": "packages/miniapp-1.0.0.apk",
-      "icon": "icons/miniapp.png",
-      "tags": [
-        "小程序",
-        "海阔",
-        "规则"
-      ],
-      "md5": "878cd032b48303703dec22a7fbbdd806",
-      "minApp": "1.4.4",
-      "changelog": "1.0.0：自 DsPlayer 本体拆分独立上架（Android）+ 上架当日包体瘦身重发 + 本体资产包拆分再瘦身（20.3MB→19.5MB）。",
-      "platforms": [
-        "android"
-      ],
-      "abis": [
-        "arm64-v8a"
       ],
       "delisted": true,
-      "delistedNote": "回滚备用档：原 1.0.0 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 miniapp 1.0.1。"
+      "delistedNote": "回滚备用档：原 1.0.1 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 miniapp 1.0.2。"
     },
     {
       "id": "vpm-runtime",
