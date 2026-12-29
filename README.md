@@ -2,7 +2,7 @@
 
 DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（74 个条目 = 环境 38 + 资源 20 + 应用 16）
+## 当前收录（76 个条目 = 环境 39 + 资源 21 + 应用 16）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用。**2026-12-18 应用拆「资源/应用」**：`category` 保持 `env`/`app` 两值不变（**旧版 DsPlayer 只认 category，资源类条目仍归「应用」可见，不会漏条**）；`category=app` 的条目用 `subCategory` 细分：`resource`=资源（服务/源码/资源包等与 DsPlayer 强相关、要走 dsplayer 目录或服务链路）；`app`=应用（独立第三方 APK，与 DsPlayer 无直接耦合，按推荐安装）。市场内按类别过滤（全类别/环境/资源/应用），默认展示「环境」。
 
@@ -55,6 +55,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | 验证码识别服务 | `captcha-bypass` | 1.1.3 | import（zip；binary 运行时服务；platforms=android，abis=arm64-v8a，minApp 1.0.6）**大体积走 GitHub Release 分发** | `captcha-bypass-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.3/captcha-bypass-1.1.3.zip)） |
 | 验证码识别服务（Windows） | `captcha-bypass-win` | 1.1.3 | import（zip；binary 运行时服务；platforms=win32，minApp 0.9.4）**大体积走 GitHub Release 分发** | `captcha-bypass-win-1.1.3.zip`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.3/captcha-bypass-win-1.1.3.zip)） |
 
+| VPM 模块运行时 | `vpm-runtime` | 1.0.0 | apk（Android 应用插件；纯 Kotlin 单包双 ABI arm64+v7a 无 so；装 .vpm 模块（含 catvod 源）需先装运行时——原生 vpm/SDK/catvod 自本体拆出，装完自动续装暂存包；platforms=android，minApp 1.4.4） | `packages/vpm-runtime-1.0.0.apk` |
+
 ### 资源（app · resource）
 
 | 条目 | id | 版本 | type | 包 |
@@ -80,6 +82,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | Clash Meta 代理内核 | `clash-meta` | 1.19.35 | import（zip；binary 运行时服务；platforms=android） | `packages/clash-meta-1.19.35.zip` |
 | NES 经典游戏合集 | `nes-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/nes/，285 款去重 ROM 按类型 11 目录，配 FCEmu/NES.emu/Lemuroid 游玩，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/nes-games-1.0.0.zip` |
 | J2ME 经典游戏合集 | `j2me-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/j2me/，18 款经典诺基亚时代游戏，配 J2ME Loader/JL-Mod 游玩，已剔非游戏工具、乱码名按 manifest 修复，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/j2me-games-1.0.0.zip` |
+
+| 海阔小程序 | `miniapp` | 1.0.0 | apk（Android 独立应用插件，**自带引擎**；159 API/60 栅格渲染/规则订阅/历史收藏；播放/音乐/下载经深链回 DsPlayer 本体；依赖 QJS 爬虫引擎（so 跨包 dlopen）；platforms=android，minApp 1.4.4；Windows/iOS 随本体内置无需安装） | `packages/miniapp-1.0.0.apk` |
 
 ### 应用（app）
 

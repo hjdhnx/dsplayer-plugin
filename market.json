@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-27T16:30:00+08:00",
+  "updatedAt": "2026-12-29T11:20:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1766,6 +1766,60 @@
       ],
       "abis": [
         "arm64-v8a"
+      ]
+    },
+    {
+      "id": "miniapp",
+      "name": "海阔小程序",
+      "author": "hjdhnx",
+      "desc": "海阔小程序完整运行时（159 API、60 栅格渲染、规则订阅、历史收藏）：Android 独立应用插件（自带引擎，与本体同源 miniapp_core），播放/音乐/下载经深链回 DsPlayer 本体；Windows/iOS 已随本体内置，无需安装。依赖 QJS 爬虫引擎（qjs so 跨包 dlopen，未装会引导安装）。",
+      "version": "1.0.0",
+      "type": "apk",
+      "category": "app",
+      "subCategory": "resource",
+      "pkg": "com.dsplayer.plugin.miniapp",
+      "size": 22440550,
+      "url": "packages/miniapp-1.0.0.apk",
+      "icon": "icons/miniapp.png",
+      "tags": [
+        "小程序",
+        "海阔",
+        "规则"
+      ],
+      "md5": "a11b9d06e821bd00aa64e8efdda15914",
+      "minApp": "1.4.4",
+      "changelog": "1.0.0：自 DsPlayer 本体拆分独立上架（Android）——自带引擎应用形态，首启从本体桩导出迁移规则/历史/收藏；Windows/iOS 仍为本体内置。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    {
+      "id": "vpm-runtime",
+      "name": "VPM 模块运行时",
+      "author": "hjdhnx",
+      "desc": "VPM 模块（.vpm）运行时插件：原生 vpm/SDK/catvod 自本体拆为独立 APK（纯 Kotlin 单包双 ABI，无 so）。装 .vpm 模块（含 catvod 源）需先装本运行时——未装时降级页直达本条目，装完自动续装暂存包；PC/iOS 硬屏蔽不可见。",
+      "version": "1.0.0",
+      "type": "apk",
+      "category": "env",
+      "pkg": "com.dsplayer.plugin.vpm",
+      "size": 1581173,
+      "url": "packages/vpm-runtime-1.0.0.apk",
+      "icon": "icons/vpm-runtime.png",
+      "tags": [
+        "运行时"
+      ],
+      "md5": "fa9c0246ddb1758f4e0a1075316137c4",
+      "minApp": "1.4.4",
+      "changelog": "1.0.0：自 DsPlayer 本体拆分独立上架（feat/vpm-runtime-split 批 9）——本体删原生 vpm/SDK/catvod 留 Gate 桩，跨应用 Binder 协议通信。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
       ]
     }
   ]
