@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-30T02:25:00+08:00",
+  "updatedAt": "2026-12-30T07:35:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1799,6 +1799,34 @@
       "name": "海阔小程序",
       "author": "hjdhnx",
       "desc": "海阔小程序完整运行时（159 API、60 栅格渲染、规则订阅、历史收藏）：Android 独立应用插件（自带引擎，与本体同源 miniapp_core），播放/音乐/下载经深链回 DsPlayer 本体；Windows/iOS 已随本体内置，无需安装。依赖 QJS 爬虫引擎（qjs so 跨包 dlopen，未装会引导安装）。",
+      "version": "1.0.6",
+      "type": "apk",
+      "category": "app",
+      "subCategory": "resource",
+      "pkg": "com.dsplayer.plugin.miniapp",
+      "size": 24532607,
+      "url": "packages/miniapp-1.0.6.apk",
+      "icon": "icons/miniapp.png",
+      "tags": [
+        "小程序",
+        "海阔",
+        "规则"
+      ],
+      "md5": "e7dd59a2b75364ec9fb9ec283dd8ef83",
+      "minApp": "1.4.4",
+      "changelog": "1.0.6：插件内补齐主题/皮肤/全局背景/本地化/Toast，内置 QJS so 免另装引擎，自带图片通道/存储权限回落，播放/Web/下载/投屏/音乐经深链回 DsPlayer 本体，首启自动导入宿主迁移的规则/历史/收藏。1.0.5：图标换新。1.0.4：桌面不显示图标，由 DsPlayer 小程序标签页拉起。1.0.3：修复弹层无响应。1.0.2：修复独立应用打开空白/Hive 报错。1.0.1：补启动器图标。1.0.0：拆分独立上架 + 资产包瘦身。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    {
+      "id": "miniapp-legacy",
+      "name": "海阔小程序（1.0.5 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "海阔小程序 1.0.5 原包，仅供回滚，不在市场展示。",
       "version": "1.0.5",
       "type": "apk",
       "category": "app",
@@ -1814,35 +1842,7 @@
       ],
       "md5": "3953f3f812e332546798cff6cc9b12f9",
       "minApp": "1.4.4",
-      "changelog": "1.0.5：插件 APK 启动器/系统信息图标换用市场新绘图标（海浪播放）。1.0.4：安装后不再在桌面显示独立图标，改为在 DsPlayer 小程序标签页点击直接拉起界面。1.0.3：修复弹层无响应。1.0.2：修复独立应用打开空白/Hive 报错。1.0.1：补启动器图标。1.0.0：拆分独立上架 + 资产包瘦身。",
-      "platforms": [
-        "android"
-      ],
-      "abis": [
-        "arm64-v8a"
-      ]
-    },
-    {
-      "id": "miniapp-legacy",
-      "name": "海阔小程序（1.0.4 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "海阔小程序 1.0.4 原包，仅供回滚，不在市场展示。",
-      "version": "1.0.4",
-      "type": "apk",
-      "category": "app",
-      "subCategory": "resource",
-      "pkg": "com.dsplayer.plugin.miniapp",
-      "size": 20674095,
-      "url": "packages/miniapp-1.0.4.apk",
-      "icon": "icons/miniapp.png",
-      "tags": [
-        "小程序",
-        "海阔",
-        "规则"
-      ],
-      "md5": "d53df0eee77388d0422a75e710725aea",
-      "minApp": "1.4.4",
-      "changelog": "1.0.4：安装后不再在桌面显示独立图标，改为在 DsPlayer 小程序标签页点击直接拉起界面。1.0.3：修复弹层无响应。1.0.2：修复独立应用打开空白/Hive 报错；1.0.1：补启动器图标；1.0.0：拆分独立上架 + 资产包瘦身。",
+      "changelog": "1.0.5：插件 APK 启动器/系统信息图标换用市场新绘图标（海浪播放）。1.0.4：安装后不再在桌面显示独立图标，改为在 DsPlayer 小程序标签页点击直接拉起界面。1.0.3：修复弹层无响应。1.0.2：修复独立应用打开空白/Hive 报错；1.0.1：补启动器图标；1.0.0：拆分独立上架 + 资产包瘦身。",
       "platforms": [
         "android"
       ],
@@ -1850,7 +1850,7 @@
         "arm64-v8a"
       ],
       "delisted": true,
-      "delistedNote": "回滚备用档：原 1.0.4 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 miniapp 1.0.5。"
+      "delistedNote": "回滚备用档：原 1.0.5 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 miniapp 1.0.6。"
     },
     {
       "id": "vpm-runtime",
