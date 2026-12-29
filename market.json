@@ -1857,6 +1857,32 @@
       "name": "VPM 模块运行时",
       "author": "hjdhnx",
       "desc": "VPM 模块（.vpm）运行时插件：原生 vpm/SDK/catvod 自本体拆为独立 APK（纯 Kotlin 单包双 ABI，无 so）。装 .vpm 模块（含 catvod 源）需先装本运行时——未装时降级页直达本条目，装完自动续装暂存包；PC/iOS 硬屏蔽不可见。",
+      "version": "1.0.6",
+      "type": "apk",
+      "category": "env",
+      "pkg": "com.dsplayer.plugin.vpm",
+      "size": 1792213,
+      "url": "packages/vpm-runtime-1.0.6.apk",
+      "icon": "icons/vpm-runtime.png",
+      "tags": [
+        "运行时"
+      ],
+      "md5": "0d6f423522d575be18cfdf5e93be2212",
+      "minApp": "1.4.4",
+      "changelog": "1.0.6：修复插件主进程被系统回收/重启后启用表丢失、打开模块报「模块未启用」（启用表落盘恢复 + 打开页从已验签 module.vpm 兜底重建）。1.0.5：图标换新。1.0.4：修复桌面快捷方式图标。1.0.3：修复模块页未就绪/未启用。1.0.1：补启动器图标。1.0.0：拆分独立上架。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ]
+    },
+    {
+      "id": "vpm-runtime-legacy",
+      "name": "VPM 模块运行时（1.0.5 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "VPM 模块运行时 1.0.5 原包，仅供回滚，不在市场展示。",
       "version": "1.0.5",
       "type": "apk",
       "category": "env",
@@ -1869,33 +1895,7 @@
       ],
       "md5": "9f8f17d9598d2318ab0b5be5b595f2c7",
       "minApp": "1.4.4",
-      "changelog": "1.0.5：插件 APK 启动器/安装器图标换用市场新绘图标（三模块立方）。1.0.4：修复桌面快捷方式图标显示为运行时应用图标。1.0.3：修复模块页「未就绪/未启用」。1.0.1：补启动器图标。1.0.0：拆分独立上架。",
-      "platforms": [
-        "android"
-      ],
-      "abis": [
-        "arm64-v8a",
-        "armeabi-v7a"
-      ]
-    },
-    {
-      "id": "vpm-runtime-legacy",
-      "name": "VPM 模块运行时（1.0.4 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "VPM 模块运行时 1.0.4 原包，仅供回滚，不在市场展示。",
-      "version": "1.0.4",
-      "type": "apk",
-      "category": "env",
-      "pkg": "com.dsplayer.plugin.vpm",
-      "size": 1621693,
-      "url": "packages/vpm-runtime-1.0.4.apk",
-      "icon": "icons/vpm-runtime.png",
-      "tags": [
-        "运行时"
-      ],
-      "md5": "79209635f7b901dfaef7b0a806fbc6fc",
-      "minApp": "1.4.4",
-      "changelog": "1.0.4：修复桌面快捷方式图标显示为运行时应用图标；1.0.3：修复模块页未就绪/未启用；1.0.1：补启动器图标；1.0.0：拆分独立上架。",
+      "changelog": "1.0.5：图标换新（三模块立方）；1.0.4：修复桌面快捷方式图标；1.0.3：修复模块页未就绪/未启用；1.0.1：补启动器图标；1.0.0：拆分独立上架。",
       "platforms": [
         "android"
       ],
@@ -1904,7 +1904,7 @@
         "armeabi-v7a"
       ],
       "delisted": true,
-      "delistedNote": "回滚备用档：原 1.0.4 双 ABI 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 vpm-runtime 1.0.5。"
+      "delistedNote": "回滚备用档：原 1.0.5 双 ABI 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 vpm-runtime 1.0.6。"
     }
   ]
 }
