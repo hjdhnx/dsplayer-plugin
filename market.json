@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-30T20:35:00+08:00",
+  "updatedAt": "2026-12-30T22:20:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1882,6 +1882,32 @@
       "name": "VPM 模块运行时",
       "author": "hjdhnx",
       "desc": "VPM 模块（.vpm）运行时插件：原生 vpm/SDK/catvod 自本体拆为独立 APK（纯 Kotlin 单包双 ABI，无 so）。装 .vpm 模块（含 catvod 源）需先装本运行时——未装时降级页直达本条目，装完自动续装暂存包；PC/iOS 硬屏蔽不可见。",
+      "version": "1.0.8",
+      "type": "apk",
+      "category": "env",
+      "pkg": "com.dsplayer.plugin.vpm",
+      "size": 1793397,
+      "url": "packages/vpm-runtime-1.0.8.apk",
+      "icon": "icons/vpm-runtime.png",
+      "tags": [
+        "运行时"
+      ],
+      "md5": "b5ef06a94c38a7c5c28aa9e11c269cda",
+      "minApp": "1.4.4",
+      "changelog": "1.0.8：桌面快捷方式直达模块页（不再先弹宿主首页）、嘉年华/鲸语等多个模块各自独立任务卡、模块卡片图标走运行时通道恢复显示（moduleIcon）。1.0.7：模块图标通道（moduleIcon）。1.0.6：修复插件主进程被系统回收/重启后启用表丢失、打开模块报「模块未启用」（启用表落盘恢复 + 打开页从已验签 module.vpm 兜底重建）。1.0.5：图标换新。1.0.4：修复桌面快捷方式图标。1.0.3：修复模块页未就绪/未启用。1.0.1：补启动器图标。1.0.0：拆分独立上架。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ]
+    },
+    {
+      "id": "vpm-runtime-legacy",
+      "name": "VPM 模块运行时（1.0.6 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "VPM 模块运行时 1.0.6 原包，仅供回滚，不在市场展示。",
       "version": "1.0.6",
       "type": "apk",
       "category": "env",
@@ -1894,33 +1920,7 @@
       ],
       "md5": "0d6f423522d575be18cfdf5e93be2212",
       "minApp": "1.4.4",
-      "changelog": "1.0.6：修复插件主进程被系统回收/重启后启用表丢失、打开模块报「模块未启用」（启用表落盘恢复 + 打开页从已验签 module.vpm 兜底重建）。1.0.5：图标换新。1.0.4：修复桌面快捷方式图标。1.0.3：修复模块页未就绪/未启用。1.0.1：补启动器图标。1.0.0：拆分独立上架。",
-      "platforms": [
-        "android"
-      ],
-      "abis": [
-        "arm64-v8a",
-        "armeabi-v7a"
-      ]
-    },
-    {
-      "id": "vpm-runtime-legacy",
-      "name": "VPM 模块运行时（1.0.5 回滚备用）",
-      "author": "hjdhnx",
-      "desc": "VPM 模块运行时 1.0.5 原包，仅供回滚，不在市场展示。",
-      "version": "1.0.5",
-      "type": "apk",
-      "category": "env",
-      "pkg": "com.dsplayer.plugin.vpm",
-      "size": 1792057,
-      "url": "packages/vpm-runtime-1.0.5.apk",
-      "icon": "icons/vpm-runtime.png",
-      "tags": [
-        "运行时"
-      ],
-      "md5": "9f8f17d9598d2318ab0b5be5b595f2c7",
-      "minApp": "1.4.4",
-      "changelog": "1.0.5：图标换新（三模块立方）；1.0.4：修复桌面快捷方式图标；1.0.3：修复模块页未就绪/未启用；1.0.1：补启动器图标；1.0.0：拆分独立上架。",
+      "changelog": "1.0.6：修复插件主进程被系统回收/重启后启用表丢失、打开模块报「模块未启用」（启用表落盘恢复 + 打开页从已验签 module.vpm 兜底重建）；1.0.5：图标换新（三模块立方）；1.0.4：修复桌面快捷方式图标；1.0.3：修复模块页未就绪/未启用；1.0.1：补启动器图标；1.0.0：拆分独立上架。",
       "platforms": [
         "android"
       ],
@@ -1929,7 +1929,7 @@
         "armeabi-v7a"
       ],
       "delisted": true,
-      "delistedNote": "回滚备用档：原 1.0.5 双 ABI 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 vpm-runtime 1.0.6。"
+      "delistedNote": "回滚备用档：原 1.0.6 双 ABI 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 vpm-runtime 1.0.8。"
     }
   ]
 }
