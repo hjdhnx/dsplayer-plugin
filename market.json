@@ -1886,13 +1886,13 @@
       "type": "apk",
       "category": "env",
       "pkg": "com.dsplayer.plugin.vpm",
-      "size": 1793397,
+      "size": 1793265,
       "url": "packages/vpm-runtime-1.0.8.apk",
       "icon": "icons/vpm-runtime.png",
       "tags": [
         "运行时"
       ],
-      "md5": "b5ef06a94c38a7c5c28aa9e11c269cda",
+      "md5": "ad01f3bc7da32963f5beb0bfaf015201",
       "minApp": "1.4.4",
       "changelog": "1.0.8：桌面快捷方式直达模块页（不再先弹宿主首页）、嘉年华/鲸语等多个模块各自独立任务卡、模块卡片图标走运行时通道恢复显示（moduleIcon）。1.0.7：模块图标通道（moduleIcon）。1.0.6：修复插件主进程被系统回收/重启后启用表丢失、打开模块报「模块未启用」（启用表落盘恢复 + 打开页从已验签 module.vpm 兜底重建）。1.0.5：图标换新。1.0.4：修复桌面快捷方式图标。1.0.3：修复模块页未就绪/未启用。1.0.1：补启动器图标。1.0.0：拆分独立上架。",
       "platforms": [
