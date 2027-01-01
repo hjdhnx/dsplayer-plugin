@@ -86,8 +86,8 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | NES 经典游戏合集 | `nes-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/nes/，285 款去重 ROM 按类型 11 目录，配 FCEmu/NES.emu/Lemuroid 游玩，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/nes-games-1.0.0.zip` |
 | J2ME 经典游戏合集 | `j2me-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/j2me/，18 款经典诺基亚时代游戏，配 J2ME Loader/JL-Mod 游玩，已剔非游戏工具、乱码名按 manifest 修复，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/j2me-games-1.0.0.zip` |
 
-| 海阔小程序 | `miniapp` | 1.0.6 | apk（Android 独立应用插件，**自带引擎**；159 API/60 栅格渲染/规则订阅/历史收藏；主题/皮肤/背景/本地化/Toast 与本体一致；自带 QJS so 免另装引擎；图片通道/文件选择/存储回落齐备；播放/音乐/下载/投屏经深链回 DsPlayer 本体；无桌面图标，由 DsPlayer 小程序标签页直接拉起；首启自动导入宿主迁移数据；platforms=android，minApp 1.4.4；Windows/iOS 随本体内置无需安装） | `packages/miniapp-1.0.6.apk` |
-| ~~海阔小程序（1.0.5 回滚备用）~~ | `miniapp-legacy` | 1.0.5 | apk（Android 独立应用插件；platforms=android）**已下架**（`delisted: true`——仅作回滚备用，不对外展示；原包原路径保留） | `packages/miniapp-1.0.5.apk` |
+| ~~海阔小程序~~ | `miniapp` | 1.0.6 | apk（Android 独立应用插件；platforms=android，minApp 1.4.4）**已下架**（`delisted: true`——2027-01-02 海阔小程序已恢复内置回 Android 本体，不再需要独立插件；条目与包保留不删，去标记可恢复上架） | `packages/miniapp-1.0.6.apk` |
+| ~~海阔小程序（1.0.5 回滚备用）~~ | `miniapp-legacy` | 1.0.5 | apk（Android 独立应用插件；platforms=android）**已下架**（`delisted: true`——2027-01-02 已恢复内置回本体；原包原路径保留作回滚留档，不对外展示） | `packages/miniapp-1.0.5.apk` |
 
 ### 应用（app）
 
