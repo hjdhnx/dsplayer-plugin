@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-30T23:40:00+08:00",
+  "updatedAt": "2027-01-01T21:00:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -1901,7 +1901,9 @@
       "abis": [
         "arm64-v8a",
         "armeabi-v7a"
-      ]
+      ],
+      "delisted": true,
+      "delistedNote": "已下架（2027-01-01）：VPM 运行时已内置回 DsPlayer Android 本体（随本体 APK 分发），装 .vpm 模块不再需要该独立运行时插件。条目与包保留在仓库不删除，去标记即可恢复上架。"
     },
     {
       "id": "vpm-runtime-legacy",
@@ -1929,7 +1931,7 @@
         "armeabi-v7a"
       ],
       "delisted": true,
-      "delistedNote": "回滚备用档：原 1.0.8 双 ABI 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 vpm-runtime 1.0.9。"
+      "delistedNote": "已下架（2027-01-01）：VPM 运行时已内置回 DsPlayer Android 本体，不再需要独立运行时插件；该 1.0.8 双 ABI 原包保留原路径与内容作回滚留档，不对外展示、不参与更新检查。"
     }
   ]
 }
